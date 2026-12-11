@@ -45,12 +45,16 @@ button,textarea{font:inherit;color:inherit}
 .brand{flex:1;line-height:1.15}.brand b{font:700 1.35em/1.1 Lexend,system-ui,sans-serif;display:block;letter-spacing:-.01em}.brand b span{color:#4ade80}.brand small{font-size:.8em;color:#b9cbe4}
 .tb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:12px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;font-weight:700}
 .tb[aria-pressed=true]{background:#fff;color:var(--nav)}
+.top .brand{flex:1 1 190px;min-width:0}.top .tools{display:flex;gap:8px;margin-left:auto}.tb.acct{font-weight:600;white-space:nowrap}
 </style>
 <header class="top"><div class="wrap">
  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 2h28a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H18l-9 7v-7.3A8 8 0 0 1 2 32V10a8 8 0 0 1 8-8z" fill="#1557b0"/><g transform="rotate(-40 24 21)"><rect x="10" y="15" width="28" height="12" rx="6" fill="#fff"/><path d="M24 15h8a6 6 0 0 1 0 12h-8z" fill="#34d399"/><path d="M15 19.5h5" stroke="#cfe0f7" stroke-width="2" stroke-linecap="round"/></g></svg>
  <div class="brand"><b>Poso<span>logik</span></b><small>Le bon conseil, à la bonne dose · 5 questions par jour</small></div>
+ <div class="tools">
+ <button class="tb acct" id="bAcct" hidden>👤 Se connecter</button>
  <button class="tb" id="bSize" aria-label="Agrandir le texte">A+</button>
  <button class="tb" id="bHc" aria-pressed="false" aria-label="Contraste élevé">◐</button>
+ </div>
 </div></header>
 
 <style>
@@ -426,6 +430,11 @@ function acctBar(){if(!window.PKAUTH)return '';const u=window.PKAUTH.current();
  return u?`<p class="sm mut" style="margin:0 0 12px">Connecté : <b>${esc(u.email)}</b> · <button class="lk" data-a="logout">Se déconnecter</button></p>`:`<p style="margin:0 0 12px"><button class="btn alt sm2" data-a="acct">👤 Se connecter ou créer mon compte Posologik</button></p>`}
 function authErr(e){const c=(e&&e.code)||'';return c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Adresse ou mot de passe incorrect.':c.includes('email-already-in-use')?'Un compte existe déjà avec cette adresse : connectez-vous.':c.includes('weak-password')?'Mot de passe trop court : 6 caractères minimum.':c.includes('invalid-email')?'Adresse email invalide.':c.includes('popup-closed')?'Fenêtre de connexion fermée.':c.includes('too-many-requests')?'Trop de tentatives : réessayez dans quelques minutes.':'La connexion a échoué. Réessayez.'}
 function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
+ const cu=window.PKAUTH.current();
+ if(cu){app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
+ <div class="card"><p style="margin-top:0">Connecté avec <b>${esc(cu.email)}</b>.</p><p class="mut sm">${CLOUD=='ok'?'☁️ Votre progression est sauvegardée sur votre compte et vous suit sur tous vos appareils.':'Votre progression se synchronise avec votre compte.'}</p>
+ <button class="btn alt" id="alo">Se déconnecter</button></div>`;
+ $('#ab').onclick=home;$('#alo').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};return}
  app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
  <p class="mut">Facultatif : il sert à retrouver votre progression (série, semaine, erreurs) sur votre téléphone et votre ordinateur.</p>
  <div class="card edf">
@@ -450,6 +459,8 @@ function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
 /* Accessibilité */
 const root=document.documentElement;
 const applyA=()=>{root.dataset.size=S.size;root.dataset.hc=S.hc;$('#bSize').textContent=['A+','A++','A'][S.size-1];$('#bSize').setAttribute('aria-label','Taille du texte : '+['normale','grande','très grande'][S.size-1]+'. Appuyer pour changer');$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
+function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=window.PKAUTH.current();b.hidden=false;b.textContent=u?'👤 Mon compte':'👤 Se connecter';b.setAttribute('aria-label',u?'Mon compte Posologik ('+u.email+')':'Se connecter ou créer mon compte Posologik')}
+$('#bAcct').onclick=()=>authView();
 $('#bSize').onclick=()=>{S.size=S.size%3+1;save();applyA()};
 $('#bHc').onclick=()=>{S.hc=S.hc?0:1;save();applyA()};
 applyA();
@@ -457,7 +468,7 @@ applyA();
 /* Chargement des questions de la semaine, puis connexion (facultative) pour les errata */
 Promise.all([fetch('questions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),fetch('flash.json',{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))]).then(([j,fj])=>{
  DATA=j;ALL=j.questions||[];DATA.flash={};(fj&&fj.items||[]).forEach(x=>{if(!x||!x.id||!x.date||!Array.isArray(x.o))return;x.c='Actualité';x.flash=true;if(!ALL.some(q=>q.id==x.id))ALL.push(x);DATA.flash[x.date]=x.id});BASE=ALL.slice();rebuild();home();
- if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([db,us])=>{if(!db||!us)return;DB=db;try{db.collection('edits').onSnapshot(snap=>{const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const E={};docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;const id=d.id||(v&&v.id);if(id&&v)E[id]=v});EDITS=E;rebuild();refreshView()},()=>{})}catch(e){}
+ if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([db,us])=>{acctBtn();if(!db||!us)return;DB=db;try{db.collection('edits').onSnapshot(snap=>{const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const E={};docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;const id=d.id||(v&&v.id);if(id&&v)E[id]=v});EDITS=E;rebuild();refreshView()},()=>{})}catch(e){}
   try{UID=await us.id()}catch(e){refreshView();return}
   try{CANEDIT=!!(await us.canEdit())}catch(e){}
   await pullCloud();

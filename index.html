@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Posologik – 5 questions par jour sur le médicament</title>
+<meta name="description" content="Le bon conseil, à la bonne dose : 5 questions par jour sur le médicament, avec l’actualité ANSM et HAS.">
+<meta property="og:title" content="Posologik">
+<meta property="og:description" content="Le bon conseil, à la bonne dose : 5 questions par jour sur le médicament.">
+<meta property="og:image" content="https://posologik.fr/og.png">
+<meta property="og:url" content="https://posologik.fr/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b2545">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Cpath d=%27M10 2h28a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H18l-9 7v-7.3A8 8 0 0 1 2 32V10a8 8 0 0 1 8-8z%27 fill=%27%231557b0%27/%3E%3Cg transform=%27rotate(-40 24 21)%27%3E%3Crect x=%2710%27 y=%2715%27 width=%2728%27 height=%2712%27 rx=%276%27 fill=%27%23fff%27/%3E%3Cpath d=%27M24 15h8a6 6 0 0 1 0 12h-8z%27 fill=%27%2334d399%27/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* VOICE: professionnel et bienveillant — un outil de pro, pas un jeu d'enfant.
+   IDEA: le pilulier du jour : 5 cases à remplir, une par question ; la semaine en 7 petits piluliers.
+   PICTURE: le pilulier lui-même, grand, sous un bandeau bleu nuit.
+   COLOUR and TYPE: bleu médical (action), vert (réussite et santé), orange pour « presque » ; Lexend pour les titres, Atkinson Hyperlegible pour le texte.
+   LAYOUT: une colonne, gros boutons, une question par écran. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fa,#0b1220);--card:light-dark(#fff,#121c2e);--ink:light-dark(#0b2545,#e6eef8);--mut:light-dark(#4a5d78,#9fb0c8);--g:light-dark(#1557b0,#6aa6ff);--gd:light-dark(#0b3a78,#9cc4ff);--nav:#0b2545;--gr:light-dark(#0e9f6e,#34d399);--or:light-dark(#c2410c,#fb923c);--orb:light-dark(#fff1e6,#3a2412);--ok:light-dark(#0e9f6e,#34d399);--ko:light-dark(#c0262d,#ff7b72);--bd:light-dark(#dbe3ee,#253349);--okb:light-dark(#e3f6ee,#0f2f25);--kob:light-dark(#fdecea,#3a1a18);--bb:light-dark(#e8f0fb,#14223a);--sh:0 1px 2px rgba(11,37,69,.06),0 6px 18px rgba(11,37,69,.06);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-size="2"]{--fs:20px}:root[data-size="3"]{--fs:23px}
+:root[data-hc="1"]{--ink:light-dark(#000,#fff);--mut:light-dark(#1a1a1a,#e6e6e6);--bd:light-dark(#000,#fff);--g:light-dark(#005a32,#7dffb8);--card:light-dark(#fff,#000);--bg:light-dark(#fff,#000)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<style>
+.top{background:var(--nav);color:#fff;box-shadow:0 2px 0 var(--gr)}
+:root[data-hc="1"] .top{background:#000}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
+.logo{width:44px;height:44px;flex:none}
+.brand{flex:1;line-height:1.15}.brand b{font:700 1.35em/1.1 Lexend,system-ui,sans-serif;display:block;letter-spacing:-.01em}.brand b span{color:#4ade80}.brand small{font-size:.8em;color:#b9cbe4}
+.tb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:12px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;font-weight:700}
+.tb[aria-pressed=true]{background:#fff;color:var(--nav)}
+</style>
+<header class="top"><div class="wrap">
+ <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 2h28a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H18l-9 7v-7.3A8 8 0 0 1 2 32V10a8 8 0 0 1 8-8z" fill="#1557b0"/><g transform="rotate(-40 24 21)"><rect x="10" y="15" width="28" height="12" rx="6" fill="#fff"/><path d="M24 15h8a6 6 0 0 1 0 12h-8z" fill="#34d399"/><path d="M15 19.5h5" stroke="#cfe0f7" stroke-width="2" stroke-linecap="round"/></g></svg>
+ <div class="brand"><b>Poso<span>logik</span></b><small>Le bon conseil, à la bonne dose · 5 questions par jour</small></div>
+ <button class="tb" id="bSize" aria-label="Agrandir le texte">A+</button>
+ <button class="tb" id="bHc" aria-pressed="false" aria-label="Contraste élevé">◐</button>
+</div></header>
+
+<style>
+main{padding-block:20px 48px}
+h1{font:700 clamp(1.45em,5vw,1.85em)/1.12 Lexend,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+h2{font:600 1.1em/1.2 Lexend,system-ui,sans-serif;margin:30px 0 10px}
+.mut{color:var(--mut)}.sm{font-size:.85em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;box-shadow:var(--sh)}
+.pillbox{border:3px solid transparent;border-radius:22px;padding:10px;margin:16px -13px 6px;background:linear-gradient(180deg,var(--bb),transparent)}
+.pillbox.p5{border-color:var(--ok);background:var(--okb)}.pillbox.pp{border-color:var(--or);background:var(--orb)}.pillbox.p0{border-color:var(--ko);background:var(--kob)}
+.pill{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cell{aspect-ratio:1/1.15;border-radius:16px;border:2px solid var(--bd);background:var(--card);display:grid;place-items:center;position:relative;font-weight:700;color:var(--mut)}
+.cell i{position:absolute;top:6px;left:8px;font-style:normal;font-size:.7em}
+.cell svg.med{width:66%;height:auto;overflow:visible}
+.cell.ok svg.med,.cell.ko svg.med{animation:drop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{from{transform:translateY(-30%) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.cell.ko svg.med .body{filter:grayscale(1);opacity:.45}
+.cell.ok{border-color:var(--ok);background:var(--okb)}
+.cell.ko{border-color:var(--ko);background:var(--kob)}
+.cell.cur{border-color:var(--or);box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 30%,transparent)}
+.verdict{display:flex;align-items:center;gap:8px;font-weight:700;margin:8px 4px 0}
+.pp .verdict{color:var(--or)}.p5 .verdict{color:var(--ok)}.p0 .verdict{color:var(--ko)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{flex:1 1 140px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.stat b{font-family:Lexend,system-ui,sans-serif}
+.stat b{display:block;font-size:1.5em;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 22px;border-radius:14px;border:0;background:var(--g);color:#fff;font-weight:700;cursor:pointer;width:100%;margin-top:10px;font-size:1.05em}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--bd)}
+.btn.sm2{width:auto;min-height:44px;margin:0;font-size:.9em;padding:0 14px}
+.btn:hover{filter:brightness(1.07)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1 1 200px}
+.tag{display:inline-block;font-size:.78em;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bb);color:var(--gd)}
+.tag.actu{background:var(--orb);color:var(--or)}
+.tag.flash{background:var(--g);color:#fff}
+.flashb{display:flex;gap:12px;align-items:center;margin:14px 0 0;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,var(--bb),transparent);border:2px solid var(--g)}
+.flashb .z{flex:none;width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:1.2em}
+.flashb>div{flex:1}.flashb .btn{flex:none}
+.q{font-size:1.2em;font-weight:700;line-height:1.35;margin:12px 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0;cursor:pointer;min-height:56px}
+.opt .l{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--bd);display:grid;place-items:center;font-weight:700;font-size:.9em}
+.opt:hover:not([disabled]){border-color:var(--g)}
+.opt.good{border-color:var(--ok);background:var(--okb)}.opt.good .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--ko);background:var(--kob)}.opt.bad .l{background:var(--ko);border-color:var(--ko);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{border-radius:16px;padding:16px;margin-top:14px;border-left:6px solid}
+.fb.ok{background:var(--okb);border-color:var(--ok)}.fb.ko{background:var(--kob);border-color:var(--ko)}
+.fb h3{margin:0 0 6px;font-size:1.1em}
+.tip{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--card);border-left:4px solid var(--gr)}
+.tip b{color:var(--ok)}
+.src{font-size:.82em;color:var(--mut);margin-top:10px}.src a{color:inherit;text-decoration:underline}.edf label{display:block;font-weight:600;font-size:.9em;margin:10px 0 0}.edf input,.edf textarea,.edf select,#bt,#bc{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--card);color:inherit}#bc{width:auto}.bq{margin-top:10px}.edcard{border:2px solid var(--gr)}.tag+.tag{margin-left:6px}.tag.dif{background:transparent;border:1px solid var(--bd);color:var(--mut)}.tag.d-facile{color:var(--ok);border-color:var(--ok)}.tag.d-difficile{color:var(--ko);border-color:var(--ko)}
+.flag{margin-top:10px}.flag button.lk{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px;padding:0;font-size:.88em}
+.flag textarea{width:100%;min-height:80px;border:2px solid var(--bd);border-radius:12px;padding:10px;background:var(--card);font-size:16px}
+.prog{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--gr));transition:width .3s}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cats button{min-height:56px;border-radius:14px;border:2px solid var(--bd);background:var(--card);cursor:pointer;font-weight:700;padding:10px}
+.cats button span{display:block;font-weight:400;font-size:.8em;color:var(--mut)}
+.news{list-style:none;padding:0;margin:0}.news li{padding:12px 0;border-bottom:1px solid var(--bd)}.news li:last-child{border:0}
+.news time{font-size:.8em;color:var(--or);font-weight:700}
+.org{font-size:.72em;font-weight:700;border:1px solid var(--bd);border-radius:6px;padding:0 6px;margin-left:6px;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{text-align:center;font-size:.75em;color:var(--mut);background:none;border:0;padding:0;font-family:inherit;cursor:pointer;border-radius:10px}
+.wd[disabled]{cursor:default}
+.wd:not([disabled]):hover .mini{box-shadow:0 0 0 3px var(--bb)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;min-height:72px;padding:14px;border-radius:16px;border:2px solid var(--bd);background:var(--card);box-shadow:var(--sh);cursor:pointer}
+.tile .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3em}
+.tile b{display:block}.tile span.s{font-size:.82em;color:var(--mut)}
+.tile.err{border-color:color-mix(in srgb,var(--ko) 45%,var(--bd))}.tile.err .ic{background:var(--kob)}
+.tile.seen .ic{background:var(--bb)}
+.tile[disabled]{opacity:.6;cursor:default}
+.wd .mini{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:6px auto 4px;padding:4px;border-radius:8px;border:2px solid var(--bd);max-width:64px}
+.wd .mini s{display:block;aspect-ratio:1;border-radius:50%;background:var(--bd)}
+.wd .mini s.k{background:var(--ok)}.wd .mini s.x{background:var(--ko)}
+.wd.p5 .mini{border-color:var(--ok)}.wd.pp .mini{border-color:var(--or);background:var(--orb)}.wd.p0 .mini{border-color:var(--ko)}
+.wd.now{color:var(--ink);font-weight:700}
+.btn:not(.alt){box-shadow:0 2px 6px rgba(21,87,176,.25)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8em;color:var(--mut);margin-top:10px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.disc{font-size:.8em;color:var(--mut);margin-top:28px;line-height:1.5}
+.big{font-size:3em;font-weight:700;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--bd);background:var(--card);cursor:pointer;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.fq{margin:18px 0 0}.fq>b{display:block}
+.fin{width:100%;border:2px solid var(--bd);border-radius:12px;padding:10px;background:var(--card);font-size:16px}
+textarea.fin{min-height:96px}
+.erl{border-left:4px solid var(--or);padding:8px 12px;margin:8px 0;background:var(--orb);border-radius:0 10px 10px 0}
+</style>
+<main class="wrap" id="app" aria-live="polite"><p class="mut">Chargement des questions de la semaine…</p></main>
+
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),L='ABCD';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayN=(dt=new Date())=>Math.floor(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5);
+const fromN=n=>new Date(n*864e5);
+const fdate=s=>{const[y,m,d]=String(s).split('-');return new Date(Date.UTC(+y,m-1,+d)).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const JOURS=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+
+let S={days:{},wrong:[],flags:[],size:1,hc:0};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('pharmaj')||'{}'))}catch(e){}
+let CLOUD='off',cloudT=null;
+const save=()=>{S.t=Date.now();try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}if(CLOUD!='off'){clearTimeout(cloudT);cloudT=setTimeout(pushCloud,1200)}};
+/* Progression synchronisée sur le compte Claude du joueur (document privé : data/users/<id>/progress) */
+const progRef=()=>DB&&UID?DB.doc('data/users/'+UID+'/progress'):null;
+function syncable(){const{size,hc,...rest}=S;return JSON.parse(JSON.stringify(rest))}
+async function pushCloud(){const r=progRef();if(!r)return;try{await r.set({s:JSON.stringify(syncable()),t:S.t||Date.now()});CLOUD='ok'}catch(e){CLOUD='err'}showCloud()}
+function mergeProg(R){if(!R||typeof R!='object')return;const newer=(R.t||0)>(S.t||0);const A=newer?R:S,B=newer?S:R;
+ const days=Object.assign({},A.days||{});Object.entries(B.days||{}).forEach(([k,v])=>{const a=days[k];if(!a||(!a.done&&(v.done||((v.res||[]).length>(a.res||[]).length))))days[k]=v});
+ const flags=[...(A.flags||[]),...(B.flags||[])].filter((f,i,arr)=>arr.findIndex(g=>g.t==f.t&&g.qid==f.qid)==i);
+ S=Object.assign(S,{days,wrong:Array.isArray(A.wrong)?A.wrong:[],seen:[...new Set([...(A.seen||[]),...(B.seen||[])])],flags,t:Math.max(R.t||0,S.t||0)})}
+async function pullCloud(){const r=progRef();if(!r)return;try{const s=await r.get();const v=s&&(typeof s.data=='function'?s.data():s);if(v&&v.s){let R=null;try{R=JSON.parse(v.s)}catch(e){}if(R){R.t=v.t||R.t;mergeProg(R)}}CLOUD='ok';try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}await pushCloud()}catch(e){CLOUD='err'}showCloud()}
+function showCloud(){const el=document.getElementById('cloud');if(el)el.innerHTML=cloudMsg()}
+function cloudMsg(){return CLOUD=='ok'?'☁️ Progression sauvegardée sur votre compte : retrouvez-la sur tous vos appareils en vous connectant avec le même compte Claude.':CLOUD=='err'?'⚠️ Sauvegarde en ligne indisponible pour le moment : votre progression reste enregistrée sur cet appareil.':'📱 Progression enregistrée sur cet appareil seulement. Connectez-vous à Claude pour la retrouver sur votre téléphone et votre ordinateur.'}
+
+let DATA=null,ALL=[],BYID={},CATS=[],run=null,DB=null,UID=null,RECEIVED=null,AVIS=null,BASE=[],EDITS={},CANEDIT=false;
+const today=()=>dayN(),wIdx=n=>(fromN(n).getUTCDay()+6)%7;
+const iso=n=>fromN(n).toISOString().slice(0,10);
+const flashId=n=>{const f=DATA.flash||{};return f[iso(n)]||f[iso(n+1)]};
+const pickDay=n=>{const base=(DATA.jours[wIdx(n)]||[]).filter(id=>BYID[id]);const actus=base.filter(id=>BYID[id].c=='Actualité');const seen=new Set(S.seen||[]);const pool=ALL.filter(q=>q.c!='Actualité'&&!q.flash);let fresh=pool.filter(q=>!seen.has(q.id));if(fresh.length<5-actus.length)fresh=pool;return actus.concat(shuffle(fresh,rng(n*7919+13)).slice(0,5-actus.length).map(q=>q.id))};const dayQs=n=>{const X=S.days[n];let ids=(X&&X.ids)?X.ids:pickDay(n);if(!(X&&X.ids)){const fl=flashId(n);if(fl&&BYID[fl]&&!ids.includes(fl))ids[0]=fl}return ids.map(id=>BYID[id]).filter(Boolean)};
+const optsFor=(q,seed)=>q.yn?[{t:'✅ Oui, sans ordonnance',ok:q.ans},{t:'📝 Non, ordonnance obligatoire',ok:!q.ans}]:shuffle(q.o.map((t,i)=>({t,ok:i==0})),rng(seed));
+const good=q=>q.yn?(q.ans?'Oui, délivrable sans ordonnance':'Non, ordonnance obligatoire'):q.o[0];
+const bonusQ=n=>BYID[(DATA.bonus||[])[wIdx(n)]];
+const score=r=>(r||[]).filter(Boolean).length;
+const cls=r=>{const s=score(r);return s==5?'p5':s==0?'p0':'pp'};
+function streak(){let n=0,d=today();if(!(S.days[d]&&S.days[d].done))d--;while(S.days[d]&&S.days[d].done){n++;d--}return n}
+
+/* Petits médicaments du pilulier : gélule, comprimé sécable, comprimé ovale, capsule molle, comprimé losange */
+const MEDS=[
+ '<g transform="rotate(-35 20 20)"><rect x="5" y="13" width="30" height="14" rx="7" fill="#1557b0"/><path d="M20 13h8a7 7 0 0 1 0 14h-8z" fill="#34d399"/><rect x="5" y="13" width="30" height="14" rx="7" fill="none" stroke="#0b2545" stroke-opacity=".25"/><path d="M10 17.5h6" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></g>',
+ '<circle cx="20" cy="21.5" r="13" fill="#c9d3df"/><circle cx="20" cy="20" r="13" fill="#fff" stroke="#b8c4d3"/><path d="M11 20h18" stroke="#b8c4d3" stroke-width="2" stroke-linecap="round"/><path d="M13 13.5a10 10 0 0 1 6-3" stroke="#e8eef6" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ '<g transform="rotate(20 20 20)"><ellipse cx="20" cy="21.5" rx="15" ry="9" fill="#d9a400"/><ellipse cx="20" cy="20" rx="15" ry="9" fill="#fcd34d"/><path d="M10 17.5q4-4 11-4" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>',
+ '<g transform="rotate(-20 20 20)"><ellipse cx="20" cy="20" rx="9.5" ry="15" fill="#f59e0b" fill-opacity=".9"/><ellipse cx="20" cy="20" rx="9.5" ry="15" fill="none" stroke="#b45309" stroke-opacity=".5"/><ellipse cx="16.5" cy="13" rx="2.6" ry="5" fill="#fff" fill-opacity=".65"/></g>',
+ '<path d="M20 6.5l13 13.5-13 13.5L7 20z" fill="#e9a3c0" transform="translate(0 1.5)" opacity=".6"/><path d="M20 6l13 14-13 14L7 20z" fill="#f9c5da" stroke="#d97aa3" stroke-opacity=".6"/><path d="M14 18l6-6" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>'
+];
+const OUT=['<g transform="rotate(-35 20 20)"><rect x="5" y="13" width="30" height="14" rx="7"/></g>','<circle cx="20" cy="20" r="13"/>','<g transform="rotate(20 20 20)"><ellipse cx="20" cy="20" rx="15" ry="9"/></g>','<g transform="rotate(-20 20 20)"><ellipse cx="20" cy="20" rx="9.5" ry="15"/></g>','<path d="M20 6l13 14-13 14L7 20z"/>'];
+function pillSvg(i,x){
+ if(x===true)return `<svg class="med" viewBox="0 0 40 40" aria-hidden="true"><g class="body">${MEDS[i]}</g></svg>`;
+ if(x===false)return `<svg class="med" viewBox="0 0 40 40" aria-hidden="true"><g class="body">${MEDS[i]}</g><circle cx="31" cy="9" r="7" fill="var(--ko)"/><path d="M28.2 6.2l5.6 5.6M33.8 6.2l-5.6 5.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
+ return `<svg class="med" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="var(--bd)" stroke-width="2" stroke-dasharray="3 3">${OUT[i]}</g></svg>`;
+}
+function pill(state,cur,done){const s=score(state);
+ const v=done?(s==5?'✓ Pilulier complet : 5/5':s==0?'0/5 : on reprend demain, vous allez progresser':'● Presque : '+s+'/5, revoyez les cases rouges'):'';
+ return `<div class="pillbox ${done?cls(state):''}"><div class="pill" role="img" aria-label="Progression du jour : ${s} bonnes réponses">${[0,1,2,3,4].map(i=>{const x=state[i];return `<div class="cell ${x===true?'ok':x===false?'ko':''} ${i===cur?'cur':''}"><i>${i+1}</i>${pillSvg(i,x)}</div>`}).join('')}</div>${v?`<div class="verdict">${v}</div>`:''}</div>`}
+
+function srcBox(q){const u=q.u&&/^https:\/\//.test(q.u)?q.u:'';return `<div class="src">Source : ${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(q.s)} ↗</a>`:esc(q.s)}</div>`}
+function editLink(q){return CANEDIT&&Array.isArray(q.o)&&!q.flash?`<button class="lk" data-edit="${esc(q.id)}">✏️ Modifier cette question</button>`:''}
+function flagBox(q){return `<div class="flag" data-f="${esc(q.id)}"><button class="lk" data-open>🚩 Signaler une erreur dans cette question</button></div>`}
+function bindFlags(root){root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editView(b.dataset.edit,'quiz'));root.querySelectorAll('.flag').forEach(f=>{const b=f.querySelector('[data-open]');if(!b)return;b.onclick=()=>{const id=f.dataset.f;
+ f.innerHTML=`<label class="sm" for="ft${esc(id)}">Qu’est-ce qui vous semble faux ? (réponse, posologie, source…)</label><textarea id="ft${esc(id)}"></textarea><div class="row" style="margin-top:6px"><button class="btn sm2" data-send>Envoyer le signalement</button><button class="btn alt sm2" data-x>Annuler</button></div>`;
+ f.querySelector('textarea').focus();
+ f.querySelector('[data-x]').onclick=()=>{f.outerHTML=flagBox(BYID[id]);bindFlags(root)};
+ f.querySelector('[data-send]').onclick=async()=>{const note=f.querySelector('textarea').value.trim();const it={qid:id,q:BYID[id]?BYID[id].q:'',note,t:new Date().toISOString(),semaine:DATA.lundi};
+  S.flags.push(it);save();const ok=await sendFlag(it);
+  f.innerHTML=`<p class="sm" style="color:var(--or);margin:6px 0">🚩 Merci ! ${ok?'Votre signalement a été transmis à l’équipe Posologik.':'Signalement enregistré sur cet appareil (envoi indisponible ici).'} La question sera revérifiée.</p>`}}})}
+async function sendFlag(it){if(!DB||!UID)return false;try{const ref=DB.doc('errata/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}const items=((cur&&cur.items)||[]).concat([it]).slice(-200);await ref.set({items,maj:it.t});return true}catch(e){return false}}
+
+function home(){const d=today(),T=S.days[d],qs=dayQs(d),st=T?T.res:[],done=!!(T&&T.done),sc=score(st);
+ const tot=Object.values(S.days).filter(x=>x.done),good=tot.reduce((a,x)=>a+score(x.res),0),all=tot.length*5;
+ const mon=d-wIdx(d);let wk='';for(let i=0;i<7;i++){const dd=mon+i,X=S.days[dd],dn=X&&X.done;wk+=`<button class="wd ${dn?cls(X.res):''} ${dd==d?'now':''}" data-day="${dd}" ${dn?`aria-label="Rejouer les questions du ${JOURS[i]}"`:'disabled'}>${JOURS[i].slice(0,3)}<div class="mini">${[0,1,2,3,4].map(k=>`<s class="${X&&X.res[k]===true?'k':X&&X.res[k]===false?'x':''}"></s>`).join('')}</div>${dn?score(X.res)+'/5':dd>d?'':'–'}<br>${X&&X.bonus===true?'⭐':X&&X.bonus===false?'☆':'&nbsp;'}</button>`}
+ const bq=bonusQ(d),bd=T?T.bonus:undefined;
+ const bonusCard=bq&&done?(bd===undefined?`<div class="card" style="margin-top:12px;border:2px dashed var(--or)"><b>⭐ Question bonus</b><p class="mut sm" style="margin:4px 0 0">Délivrable sans ordonnance : oui ou non ? Elle ne compte pas dans le pilulier.</p><button class="btn" data-a="bonus" style="background:var(--or)">Jouer la question bonus</button></div>`:`<p class="sm" style="margin:10px 0 0">${bd?'⭐ Bonus du jour réussi !':'☆ Bonus du jour manqué : vous ferez mieux demain.'}</p>`):'';
+ const news=ALL.filter(q=>q.c=='Actualité').sort((a,b)=>b.d.localeCompare(a.d));
+ app.innerHTML=`<h1>${done?(sc==5?'Sans faute aujourd’hui !':'C’est fait pour aujourd’hui'):'Vos 5 questions du '+JOURS[wIdx(d)]}</h1>
+ <p class="mut">${fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})} · 2 actualités ANSM / HAS et 3 fiches médicament · environ 3 minutes</p>
+ ${(()=>{const fl=flashId(d),F=fl&&BYID[fl];if(!F)return '';const inDay=dayQs(d).some(q=>q.id==fl);return `<div class="flashb"><span class="z" aria-hidden="true">⚡</span><div><b>L’Actu-Flash</b> <span class="sm mut">· ${esc(F.org||'')} · ${fdate(F.d)}</span><br>${esc(F.t||F.q)}${inDay?'<br><span class="sm mut">Elle ouvre votre quiz du jour.</span>':''}</div>${inDay?'':'<button class="btn sm2" data-a="flash">Jouer</button>'}</div>`})()}
+ ${pill(st,done?-1:st.length,done)}
+ ${done?`<div class="row"><button class="btn" data-a="review">Revoir les réponses du jour</button>${S.wrong.length?`<button class="btn alt" data-a="errors">Mes erreurs (${S.wrong.length})</button>`:''}</div>${bonusCard}<p class="mut sm">De nouvelles questions vous attendent demain.</p>`
+ :`<button class="btn" data-a="start">${st.length?'Reprendre':'Commencer'}</button>`}
+ <div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>
+ <div class="tiles"><button class="tile err" data-a="err2" ${S.wrong.length?"":"disabled"}><span class="ic">🔁</span><span><b>Refaire mes questions ratées</b><span class="s">${S.wrong.length?S.wrong.length+" question(s) à retravailler":"Aucune erreur pour le moment"}</span></span></button><button class="tile seen" data-a="seen" ${(S.seen||[]).filter(id=>BYID[id]).length?"":"disabled"}><span class="ic">📚</span><span><b>Rejouer les questions déjà vues</b><span class="s">${(S.seen||[]).filter(id=>BYID[id]).length} question(s) · 5 au hasard</span></span></button></div>
+ <p class="sm mut" id="cloud" style="margin:6px 0 12px">${cloudMsg()}</p>
+ <button class="btn alt" data-a="avis">💬 Donner mon avis sur Posologik</button>
+ ${CANEDIT?`<div class="card edcard"><b>✏️ Espace éditeurs</b><p class="mut sm" style="margin:4px 0 8px">${ALL.filter(q=>Array.isArray(q.o)&&!q.flash).length} questions · ${Object.keys(EDITS).length} modification(s) en ligne. Vos changements sont visibles aussitôt sur le site.</p><button class="btn" data-a="bank">Gérer les questions</button></div>`:''}
+ <h2>Ma semaine</h2>
+ <div class="card"><div class="week">${wk}</div><div class="legend"><span><i style="background:var(--ok)"></i>5/5</span><span><i style="background:var(--or)"></i>presque (1 à 4)</span><span><i style="background:var(--ko)"></i>0/5</span></div><p class="mut sm" style="margin:10px 0 0">Questions de la semaine ${esc(DATA.semaine)}, mises à jour le ${fdate(DATA.maj)}. Touchez un jour déjà joué pour refaire ses questions.</p></div>
+ <h2>S’entraîner par thème</h2>
+ <div class="cats">${CATS.map(c=>`<button data-c="${esc(c)}">${esc(c)}<span>${ALL.filter(f=>f.c==c).length} questions</span></button>`).join('')}${S.wrong.length?`<button data-c="__err">Mes erreurs<span>${S.wrong.length} à revoir</span></button>`:''}</div>
+ <h2>L’actu médicament à connaître</h2>
+ <div class="card"><ul class="news">${news.map(a=>`<li><time>${fdate(a.d)}</time><span class="org">${esc(a.org||'')}</span><br>${esc(a.t||a.q)}</li>`).join('')}</ul></div>
+ ${RECEIVED&&RECEIVED.length?`<h2>🚩 Errata reçus (${RECEIVED.length})</h2><div class="card"><p class="mut sm" style="margin-top:0">Visible seulement par vous (propriétaire). Ils sont relus à chaque mise à jour hebdomadaire.</p>${RECEIVED.slice(-30).reverse().map(e=>`<div class="erl"><b>${esc(e.qid)}</b> · <span class="sm mut">${esc(String(e.t).slice(0,10))}</span><br><span class="sm">${esc(e.q)}</span>${e.note?`<br>« ${esc(e.note)} »`:''}</div>`).join('')}</div>`:''}
+ ${AVIS&&AVIS.length?avisSummary():''}
+ ${S.flags.length?`<p class="mut sm">Vous avez signalé ${S.flags.length} erreur(s) possible(s). Merci de faire progresser Posologik.</p>`:''}
+ <p class="disc">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin. Actualités issues de l’ANSM et de la HAS, valables pour la France métropolitaine ; dans les DROM-COM, certaines mesures (contingentements, remplacements) peuvent différer, ce qui est précisé quand l’ANSM l’indique. Une erreur ? Utilisez « Signaler une erreur » sous chaque question.</p>`;
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>b.dataset.c=='__err'?startErrors():startTrain(b.dataset.c));
+ const a=k=>app.querySelector(`[data-a="${k}"]`);
+ if(a('start'))a('start').onclick=startDaily;
+ if(a('review'))a('review').onclick=()=>{run={mode:'review',qs,res:T.res,picks:T.picks||[]};result()};
+ if(a('errors'))a('errors').onclick=startErrors;
+ if(a('bonus'))a('bonus').onclick=startBonus;
+ if(a('avis'))a('avis').onclick=avisView;
+ if(a('err2'))a('err2').onclick=startErrors;
+ if(a('seen'))a('seen').onclick=startSeen;
+ if(a('bank'))a('bank').onclick=bankView;
+ if(a('flash'))a('flash').onclick=()=>{const F=BYID[flashId(d)];if(F){run={mode:'train',cat:'L’Actu-Flash',qs:[F],res:[],picks:[],i:0};quiz()}};
+ app.querySelectorAll('.wd[data-day]:not([disabled])').forEach(b=>b.onclick=()=>startDay(+b.dataset.day));
+}
+
+/* Donner mon avis */
+const AQ=[
+ {k:'facile',t:'Posologik est-elle facile à utiliser ?',o:['1','2','3','4','5'],h:'1 = pas du tout, 5 = très facile'},
+ {k:'niveau',t:'Le niveau des questions vous paraît…',o:['Trop facile','Adapté','Trop difficile']},
+ {k:'lisible',t:'Le texte et les couleurs sont-ils agréables à lire ?',o:['1','2','3','4','5'],h:'1 = difficile à lire, 5 = parfait'},
+ {k:'quotidien',t:'L’utiliseriez-vous chaque jour ?',o:['Oui','Peut-être','Non']},
+ {k:'profil',t:'Vous êtes…',o:['Pharmacien d’officine','Pharmacien hospitalier','Pharmacien industriel','Préparateur','Étudiant','Autre']}
+];
+function avisView(){window.scrollTo(0,0);const F={};
+ app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1>Votre avis compte</h1><p class="mut">2 minutes pour nous aider à améliorer Posologik. Toutes les questions sont facultatives.</p>
+ <div class="card">${AQ.map(q=>`<div class="fq"><b id="l_${q.k}">${esc(q.t)}</b>${q.h?`<span class="mut sm">${esc(q.h)}</span>`:''}<div class="chips" role="group" aria-labelledby="l_${q.k}" data-k="${q.k}">${q.o.map(o=>`<button aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
+ <div class="fq"><label for="f_plus"><b>Ce que vous avez aimé</b></label><textarea class="fin" id="f_plus"></textarea></div>
+ <div class="fq"><label for="f_moins"><b>Ce qui manque ou serait à améliorer</b></label><textarea class="fin" id="f_moins" placeholder="Thèmes, fonctionnalités, présentation…"></textarea></div>
+ <div class="fq"><label for="f_nom"><b>Votre prénom</b> <span class="mut sm">(facultatif)</span></label><input class="fin" id="f_nom" autocomplete="given-name"></div>
+ <button class="btn" id="f_send">Envoyer mon avis</button><p id="f_msg" class="sm" role="status"></p></div>`;
+ app.querySelector('[data-a="home"]').onclick=home;
+ app.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));if(F[g.dataset.k]===b.dataset.v){delete F[g.dataset.k]}else{b.setAttribute('aria-pressed','true');F[g.dataset.k]=b.dataset.v}}));
+ $('#f_send').onclick=async()=>{const it=Object.assign({},F,{plus:$('#f_plus').value.trim(),moins:$('#f_moins').value.trim(),nom:$('#f_nom').value.trim(),t:new Date().toISOString()});
+  if(Object.keys(F).length==0&&!it.plus&&!it.moins){$('#f_msg').textContent='Répondez à au moins une question avant d’envoyer.';return}
+  $('#f_send').disabled=true;S.avis=(S.avis||[]).concat([it]);save();let ok=false;
+  if(DB&&UID){try{const ref=DB.doc('avis/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}await ref.set({items:((cur&&cur.items)||[]).concat([it]).slice(-50),maj:it.t});ok=true}catch(e){}}
+  app.innerHTML=`<h1>Merci ! 💚</h1><p>${ok?'Votre avis a bien été envoyé.':'Votre avis est enregistré sur cet appareil (l’envoi n’est pas disponible ici).'} Il servira directement à améliorer Posologik.</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=home}
+}
+function avisSummary(){const n=AVIS.length,avg=k=>{const v=AVIS.map(a=>+a[k]).filter(x=>x>0);return v.length?(v.reduce((s,x)=>s+x,0)/v.length).toFixed(1)+'/5':'–'},cnt=k=>{const c={};AVIS.forEach(a=>{if(a[k])c[a[k]]=(c[a[k]]||0)+1});return Object.entries(c).map(([v,x])=>esc(v)+' : '+x).join(' · ')||'–'};
+ return `<h2>💬 Avis reçus (${n})</h2><div class="card"><p class="mut sm" style="margin-top:0">Visible seulement par vous (propriétaire).</p>
+ <p style="margin:4px 0"><b>Facilité :</b> ${avg('facile')} · <b>Lisibilité :</b> ${avg('lisible')}</p><p style="margin:4px 0"><b>Niveau :</b> ${cnt('niveau')}</p><p style="margin:4px 0"><b>Chaque jour :</b> ${cnt('quotidien')}</p><p style="margin:4px 0"><b>Profils :</b> ${cnt('profil')}</p>
+ ${AVIS.slice(-20).reverse().filter(a=>a.plus||a.moins).map(a=>`<div class="erl" style="border-color:var(--g);background:var(--okb)"><b>${esc(a.nom||'Anonyme')}</b> <span class="sm mut">${esc(String(a.t).slice(0,10))}</span>${a.plus?`<br>👍 ${esc(a.plus)}`:''}${a.moins?`<br>🔧 ${esc(a.moins)}`:''}</div>`).join('')}</div>`}
+function startBonus(){const q=bonusQ(today());if(!q)return home();run={mode:'bonus',qs:[q],res:[],picks:[],i:0};quiz()}
+
+function startDaily(){const d=today();S.days[d]=S.days[d]||{res:[],picks:[]};const T=S.days[d];if(!T.ids)T.ids=dayQs(d).map(q=>q.id);run={mode:'daily',qs:dayQs(d),res:T.res,picks:T.picks,i:T.res.length};quiz()}
+function startTrain(c){run={mode:'train',cat:c,qs:shuffle(ALL.filter(q=>q.c==c),rng(Date.now())).slice(0,5),res:[],picks:[],i:0};quiz()}
+function startErrors(){const qs=S.wrong.map(id=>BYID[id]).filter(Boolean);if(!qs.length){app.innerHTML=`<h1>Aucune erreur à revoir</h1><p class="mut">Tout est acquis pour l’instant.</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=home;return}run={mode:'train',cat:'Mes erreurs',qs:qs.slice(0,5),res:[],picks:[],i:0};quiz()}
+function startSeen(){const pool=(S.seen||[]).map(id=>BYID[id]).filter(Boolean);if(!pool.length)return home();run={mode:'train',cat:'Questions déjà vues',qs:shuffle(pool,rng(Date.now())).slice(0,5),res:[],picks:[],i:0};quiz()}
+function startDay(dd){const X=S.days[dd];const ids=(X&&X.ids)||(DATA.jours[wIdx(dd)]||[]);const qs=ids.map(id=>BYID[id]).filter(Boolean);if(!qs.length)return home();run={mode:'train',cat:'Journée du '+JOURS[wIdx(dd)]+' (rejouée)',qs,res:[],picks:[],i:0};quiz()}
+
+function quiz(){window.scrollTo(0,0);const q=run.qs[run.i],opts=optsFor(q,today()*31+run.i+q.id.length),isA=q.c=='Actualité',n=run.qs.length;
+ app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p>
+ ${run.mode=='daily'?pill(run.res,run.i,false):run.mode=='bonus'?`<p style="color:var(--or);font-weight:700;margin:12px 0 0">⭐ Question bonus du jour</p>`:`<p class="mut">Entraînement · ${esc(run.cat)} · ${run.i+1}/${n}</p><div class="prog"><i style="width:${run.i/n*100}%"></i></div>`}
+ <div style="margin-top:14px"><span class="tag ${q.flash?'flash':isA?'actu':''}">${q.flash?'⚡ L’Actu-Flash · '+esc(q.org||'')+' · '+fdate(q.d):isA?'Actualité '+esc(q.org||'')+' · '+fdate(q.d):esc(q.c)}</span>${q.th&&!isA&&!q.flash?`<span class="tag">${esc(q.th)}</span>`:''}${q.dif?`<span class="tag dif d-${esc(q.dif.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase())}">${esc(q.dif)}</span>`:''}</div>
+ <div class="q" id="qt">${esc(q.q)}</div>
+ <div role="group" aria-labelledby="qt">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+ <div id="fb"></div>`;
+ app.querySelector('[data-a="home"]').onclick=home;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k,opts,q));
+}
+function answer(k,opts,q){const ok=opts[k].ok;
+ app.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(opts[i].ok)b.classList.add('good');else if(i==k)b.classList.add('bad')});
+ run.res.push(ok);run.picks.push(opts[k].t);
+ S.seen=[...new Set([...(S.seen||[]),q.id])];
+ const w=new Set(S.wrong);ok?w.delete(q.id):w.add(q.id);S.wrong=[...w];
+ const last=run.res.length>=run.qs.length;
+ if(run.mode=='daily'&&last)S.days[today()].done=true;
+ if(run.mode=='bonus'){const d=today();S.days[d]=S.days[d]||{res:[],picks:[]};S.days[d].bonus=ok}
+ save();
+ const fb=$('#fb');fb.innerHTML=`<div class="fb ${ok?'ok':'ko'}" tabindex="-1"><h3>${ok?'✓ Bonne réponse':'✗ Pas tout à fait'}</h3>${ok?'':`<p style="margin:0 0 6px">Réponse : <b>${esc(good(q))}</b></p>`}<p style="margin:0">${esc(q.w)}</p>
+ ${q.tip?`<div class="tip"><b>Au comptoir :</b> ${esc(q.tip)}</div>`:''}${srcBox(q)}${editLink(q)}${flagBox(q)}</div>
+ <button class="btn" id="nx">${run.mode=='bonus'?'Retour à l’accueil':last?'Voir mon résultat':'Question suivante →'}</button>`;
+ bindFlags(fb);fb.querySelector('.fb').focus({preventScroll:true});fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+ $('#nx').onclick=()=>{run.i++;run.mode=='bonus'?home():last?result():quiz()};
+}
+
+function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,daily=run.mode!='train';
+ app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p>
+ <h1>${run.mode=='review'?'Réponses du jour':sc==n?'Bravo : '+sc+'/'+n:'Résultat : '+sc+'/'+n}</h1>
+ ${daily?pill(run.res,-1,true):''}
+ ${run.mode=='daily'?`<p class="mut">${streak()>1?'🔥 '+streak()+' jours d’affilée, continuez !':'Revenez demain pour 5 nouvelles questions.'}</p>${bonusQ(today())&&S.days[today()].bonus===undefined?`<button class="btn" id="bb" style="background:var(--or)">⭐ Question bonus : délivrable sans ordonnance ?</button>`:''}`:''}
+ ${run.qs.map((q,i)=>`<div class="card" style="margin:12px 0;border-left:6px solid var(--${run.res[i]?'ok':'ko'})"><span class="tag ${q.c=='Actualité'?'actu':''}">${esc(q.c)}${q.org?' '+esc(q.org):''}</span>
+ <p style="font-weight:700;margin:8px 0">${run.res[i]?'✓':'✗'} ${esc(q.q)}</p>${run.res[i]?'':`<p class="sm" style="margin:0 0 6px;color:var(--ko)">Votre réponse : ${esc(run.picks[i]||'')}</p>`}<p style="margin:0 0 6px"><b>Bonne réponse :</b> ${esc(good(q))}</p><p class="mut sm" style="margin:0">${esc(q.w)}</p>${q.tip?`<div class="tip sm"><b>Au comptoir :</b> ${esc(q.tip)}</div>`:''}${srcBox(q)}${editLink(q)}${flagBox(q)}</div>`).join('')}
+ <div class="row">${S.wrong.length?`<button class="btn" data-a="errors">Retravailler mes erreurs (${S.wrong.length})</button>`:''}<button class="btn alt" data-a="home">Retour à l’accueil</button></div>`;
+ app.querySelectorAll('[data-a="home"]').forEach(b=>b.onclick=home);
+ const e=app.querySelector('[data-a="errors"]');if(e)e.onclick=startErrors;
+ const bb=$('#bb');if(bb)bb.onclick=startBonus;
+ bindFlags(app);
+}
+
+
+/* Édition collaborative : chaque modification est enregistrée en ligne (edits/<id>) et remplace la question d'origine */
+function cleanQ(v,id){if(!v||typeof v!='object')return null;const s=x=>typeof x=='string'?x.slice(0,2000):'';const o=(Array.isArray(v.o)?v.o:[]).map(s).filter(Boolean).slice(0,4);if(!s(v.q)||o.length<2)return null;
+ const q={id,c:s(v.c)||'Divers',q:s(v.q),o,w:s(v.w),s:s(v.s)};if(s(v.tip))q.tip=s(v.tip);if(s(v.th))q.th=s(v.th);if(s(v.dif))q.dif=s(v.dif);if(/^https:\/\//.test(s(v.u)))q.u=s(v.u);q.ed=s(v.at);return q}
+function rebuild(){const out=[];const seen=new Set();BASE.forEach(b=>{seen.add(b.id);const e=EDITS[b.id];if(e&&e.del)return;const q=e?cleanQ(e,b.id):null;out.push(q?Object.assign({},b.yn||b.flash||b.org?b:{},q):b)});
+ Object.keys(EDITS).forEach(id=>{if(seen.has(id))return;const e=EDITS[id];if(e.del)return;const q=cleanQ(e,id);if(q)out.push(q)});
+ ALL=out;BYID={};ALL.forEach(q=>BYID[q.id]=q);CATS=[...new Set(ALL.map(q=>q.c))]}
+function refreshView(){const f=document.activeElement;if(f&&/INPUT|TEXTAREA|SELECT/.test(f.tagName))return;if(app.querySelector('.week'))home();else if(app.querySelector('#bankList'))bankList()}
+const editable=()=>ALL.filter(q=>Array.isArray(q.o)&&!q.flash);
+let BF={t:'',c:''};
+function bankView(){window.scrollTo(0,0);app.innerHTML=`<p><button class="btn alt sm2" id="bk">← Accueil</button></p><h1>Gérer les questions</h1>
+ <p class="mut sm">Tout ce que vous modifiez ici est enregistré en ligne et visible aussitôt par les autres éditeurs et les joueurs connectés.</p>
+ <div class="row" style="flex-wrap:wrap"><button class="btn" id="bn">＋ Nouvelle question</button></div>
+ <div class="row" style="flex-wrap:wrap;margin-top:10px"><input id="bt" type="search" placeholder="Rechercher (mot, médicament…)" value="${esc(BF.t)}" style="flex:1;min-width:180px"><select id="bc"><option value="">Toutes les catégories</option>${CATS.filter(c=>c!='Actualité').map(c=>`<option ${c==BF.c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+ <div id="bankList"></div>`;
+ $('#bk').onclick=home;$('#bn').onclick=()=>editView(null,'bank');
+ $('#bt').oninput=e=>{BF.t=e.target.value;bankList()};$('#bc').onchange=e=>{BF.c=e.target.value;bankList()};bankList()}
+function bankList(){const L=$('#bankList');if(!L)return;const t=BF.t.trim().toLowerCase();
+ const qs=editable().filter(q=>(!BF.c||q.c==BF.c)&&(!t||[q.q,q.th,q.c,q.w,...q.o].join(' ').toLowerCase().includes(t)));
+ const del=Object.keys(EDITS).filter(id=>EDITS[id].del&&BASE.some(b=>b.id==id));
+ L.innerHTML=`<p class="mut sm">${qs.length} question(s)</p>`+qs.slice(0,200).map(q=>`<div class="card bq"><div class="sm mut">${esc(q.c)}${q.th?' · '+esc(q.th):''}${q.dif?' · '+esc(q.dif):''}${EDITS[q.id]?' · <b style="color:var(--or)">modifiée</b>':''}</div><div style="margin:4px 0 6px;font-weight:600">${esc(q.q)}</div><div class="sm">✓ ${esc(q.o[0])}</div><button class="btn alt sm2" data-e="${esc(q.id)}" style="margin-top:8px">✏️ Modifier</button></div>`).join('')
+ +(del.length?`<h2>Questions supprimées (${del.length})</h2>`+del.map(id=>{const b=BASE.find(x=>x.id==id);return `<div class="card bq"><div class="mut" style="text-decoration:line-through">${esc(b.q)}</div><button class="btn alt sm2" data-r="${esc(id)}" style="margin-top:8px">↩︎ Restaurer</button></div>`}).join(''):'');
+ L.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>editView(b.dataset.e,'bank'));
+ L.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await DB.doc('edits/'+b.dataset.r).delete()}catch(e){b.disabled=false;alertBox('La restauration a échoué. Réessayez.')}})}
+function alertBox(m){const p=document.createElement('p');p.className='sm';p.style.color='var(--ko)';p.textContent=m;app.prepend(p)}
+function editView(id,back){window.scrollTo(0,0);const q=id?BYID[id]:null;const isBase=id&&BASE.some(b=>b.id==id);const v=q||{c:BF.c||'',o:['','','',''],q:'',w:'',s:'',dif:'Moyen'};const o=v.o.concat(['','','','']).slice(0,4);
+ const goBack=()=>back=='bank'?bankView():home();
+ app.innerHTML=`<p><button class="btn alt sm2" id="eb">← Retour</button></p><h1>${q?'Modifier la question':'Nouvelle question'}</h1>
+ <div class="card edf">
+ <label>Catégorie<input id="e_c" list="e_cl" value="${esc(v.c)}"><datalist id="e_cl">${CATS.filter(c=>c!='Actualité').map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+ <div class="row" style="gap:10px"><label style="flex:1">Sous-thème<input id="e_th" value="${esc(v.th||'')}" placeholder="ex. Clozapine"></label><label style="flex:1">Difficulté<select id="e_dif">${['','Facile','Moyen','Difficile'].map(x=>`<option ${x==(v.dif||'')?'selected':''} value="${x}">${x||'—'}</option>`).join('')}</select></label></div>
+ <label>Question<textarea id="e_q" rows="3">${esc(v.q)}</textarea></label>
+ <label>✓ Bonne réponse<input id="e_o0" value="${esc(o[0])}"></label>
+ <label>✗ Mauvaise réponse 1<input id="e_o1" value="${esc(o[1])}"></label>
+ <label>✗ Mauvaise réponse 2 <span class="mut sm">(facultatif)</span><input id="e_o2" value="${esc(o[2])}"></label>
+ <label>✗ Mauvaise réponse 3 <span class="mut sm">(facultatif)</span><input id="e_o3" value="${esc(o[3])}"></label>
+ <label>Explication<textarea id="e_w" rows="3">${esc(v.w)}</textarea></label>
+ <label>Au comptoir <span class="mut sm">(facultatif)</span><textarea id="e_tip" rows="2">${esc(v.tip||'')}</textarea></label>
+ <label>Source<input id="e_s" value="${esc(v.s)}" placeholder="ex. ANSM, 8 sept. 2025"></label>
+ <label>Lien vers la source <span class="mut sm">(https://…)</span><input id="e_u" value="${esc(v.u||'')}"></label>
+ <p id="e_msg" class="sm" style="color:var(--ko)"></p>
+ <div class="row" style="flex-wrap:wrap"><button class="btn" id="e_ok">Enregistrer</button>${q?`<button class="btn alt" id="e_del" style="color:var(--ko)">Supprimer</button>`:''}${q&&isBase&&EDITS[id]?`<button class="btn alt" id="e_rst">Revenir à l’original</button>`:''}</div>
+ </div>`;
+ $('#eb').onclick=goBack;
+ const val=k=>$('#e_'+k).value.trim();const msg=m=>$('#e_msg').textContent=m;
+ const put=async(data)=>{const nid=id||('u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));try{await DB.doc('edits/'+nid).set(Object.assign(data,{by:UID,at:new Date().toISOString()}));return true}catch(e){msg('Enregistrement refusé : vous n’avez peut-être pas les droits de modification sur ce site.');return false}};
+ $('#e_ok').onclick=async()=>{const os=[0,1,2,3].map(i=>val('o'+i)).filter(Boolean);
+  if(!val('q'))return msg('Écrivez la question.');if(!val('o0'))return msg('Indiquez la bonne réponse.');if(os.length<2)return msg('Ajoutez au moins une mauvaise réponse.');if(!val('c'))return msg('Choisissez une catégorie.');
+  if(val('u')&&!/^https:\/\//.test(val('u')))return msg('Le lien doit commencer par https://');
+  $('#e_ok').disabled=true;const ok=await put({c:val('c'),th:val('th'),dif:$('#e_dif').value,q:val('q'),o:os,w:val('w'),tip:val('tip'),s:val('s'),u:val('u')});
+  if(ok){goBack()}else $('#e_ok').disabled=false};
+ if($('#e_del'))$('#e_del').onclick=async()=>{if($('#e_del').dataset.c!='1'){$('#e_del').dataset.c='1';$('#e_del').textContent='Confirmer la suppression';return}
+  if(isBase){if(await put({del:true}))goBack()}else{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){msg('Suppression refusée.')}}};
+ if($('#e_rst'))$('#e_rst').onclick=async()=>{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){msg('Échec, réessayez.')}};
+}
+
+/* Accessibilité */
+const root=document.documentElement;
+const applyA=()=>{root.dataset.size=S.size;root.dataset.hc=S.hc;$('#bSize').textContent=['A+','A++','A'][S.size-1];$('#bSize').setAttribute('aria-label','Taille du texte : '+['normale','grande','très grande'][S.size-1]+'. Appuyer pour changer');$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
+$('#bSize').onclick=()=>{S.size=S.size%3+1;save();applyA()};
+$('#bHc').onclick=()=>{S.hc=S.hc?0:1;save();applyA()};
+applyA();
+
+/* Chargement des questions de la semaine, puis connexion (facultative) pour les errata */
+Promise.all([fetch('questions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),fetch('flash.json',{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))]).then(([j,fj])=>{
+ DATA=j;ALL=j.questions||[];DATA.flash={};(fj&&fj.items||[]).forEach(x=>{if(!x||!x.id||!x.date||!Array.isArray(x.o))return;x.c='Actualité';x.flash=true;if(!ALL.some(q=>q.id==x.id))ALL.push(x);DATA.flash[x.date]=x.id});BASE=ALL.slice();rebuild();home();
+ if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([db,us])=>{if(!db||!us)return;DB=db;try{UID=await us.id()}catch(e){return}
+  try{CANEDIT=!!(await us.canEdit())}catch(e){}
+  await pullCloud();
+  try{db.collection('edits').onSnapshot(snap=>{const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const E={};docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;const id=d.id||(v&&v.id);if(id&&v)E[id]=v});EDITS=E;rebuild();refreshView()},()=>{})}catch(e){}
+  try{const snap=await db.collection('errata').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));RECEIVED=out}catch(e){}
+  try{const snap=await db.collection('avis').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));AVIS=out}catch(e){}
+  if(!run&&!$('#f_send'))home();
+ }).catch(()=>{});
+}).catch(()=>{app.innerHTML='<h1>Questions indisponibles</h1><p class="mut">Le fichier des questions de la semaine n’a pas pu être chargé. Rechargez la page dans un instant.</p>'});
+}
+</script>
+</body>
+</html>

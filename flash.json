@@ -1,0 +1,22 @@
+{
+ "maj": "2026-12-08",
+ "items": [
+  {
+   "id": "x20261208",
+   "date": "2026-12-08",
+   "org": "ANSM",
+   "d": "2026-12-04",
+   "t": "Zypadhera : fin des restrictions",
+   "q": "Le 4 décembre 2026, l’ANSM a annoncé le retour à la normale de l’approvisionnement en Zypadhera (olanzapine injectable à libération prolongée). Qu’est-ce que cela change ?",
+   "o": [
+    "Les médecins peuvent de nouveau commencer des traitements par Zypadhera",
+    "Les nouveaux traitements restent suspendus : seuls les patients déjà traités sont approvisionnés",
+    "Les nouveaux traitements sont autorisés, mais uniquement avec le dosage 210 mg",
+    "Tous les patients doivent quand même passer à l’olanzapine orale avant fin janvier 2027"
+   ],
+   "w": "Depuis juillet 2025, l’ANSM demandait de ne plus démarrer de traitement par Zypadhera et de faire passer les patients à l’olanzapine orale quand c’était possible. Les dosages 300 et 405 mg étaient surtout touchés. Les stocks couvrent maintenant les besoins : les mesures sont levées et les médecins peuvent à nouveau initier ce traitement.",
+   "tip": "Un patient passé à l’olanzapine orale pendant la pénurie ne repasse pas à l’injectable de lui-même : c’est au psychiatre de décider. Rappelez-lui de ne rien modifier sans avis médical.",
+   "s": "ANSM, mise à jour du 04/12/2026"
+  }
+ ]
+}

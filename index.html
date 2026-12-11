@@ -141,6 +141,38 @@ textarea.fin{min-height:96px}
 <main class="wrap" id="app" aria-live="polite"><p class="mut">Chargement des questions de la semaine…</p></main>
 
 <script>
+/* Pont vers Firebase : fournit claude.use('db') et claude.use('user') au code du site */
+window.PK_EDITORS=[];
+window.PK_FB=new Promise(r=>{window.__pkfb=r;setTimeout(()=>r(null),12000)});
+window.claude={use:n=>window.PK_FB.then(f=>f?f.use(n):null)};
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+try{
+const app=initializeApp({apiKey:"AIzaSyDTsbMjc21PGgIom4JaeIPuWP4ez8XrHlI",authDomain:"posologik-49cea.firebaseapp.com",projectId:"posologik-49cea",storageBucket:"posologik-49cea.firebasestorage.app",messagingSenderId:"558122022266",appId:"1:558122022266:web:da4f3fcb25be842ad192c3"});
+const auth=getAuth(app);auth.languageCode='fr';const fs=getFirestore(app);
+const wrap=d=>({id:d.id,data:()=>d.data()});
+const db={
+ collection:p=>({onSnapshot:(cb,er)=>onSnapshot(collection(fs,p),s=>cb({docs:s.docs.map(wrap)}),er||(()=>{})),get:async()=>{const s=await getDocs(collection(fs,p));return {docs:s.docs.map(wrap)}}}),
+ doc:p=>{const r=doc(fs,p);return {get:async()=>{const s=await getDoc(r);return s.exists()?wrap(s):null},set:v=>setDoc(r,v),delete:()=>deleteDoc(r)}}
+};
+const isEditor=u=>!!(u&&u.email&&u.emailVerified&&window.PK_EDITORS.includes(u.email.toLowerCase()));
+const user={id:async()=>{if(!auth.currentUser)throw Error('signed-out');return auth.currentUser.uid},canEdit:async()=>isEditor(auth.currentUser)};
+window.PKAUTH={
+ current:()=>auth.currentUser?{email:auth.currentUser.email||''}:null,
+ google:()=>signInWithPopup(auth,new GoogleAuthProvider()),
+ signIn:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+ signUp:(e,p)=>createUserWithEmailAndPassword(auth,e,p),
+ reset:e=>sendPasswordResetEmail(auth,e),
+ signOut:()=>signOut(auth)
+};
+let first=true;
+onAuthStateChanged(auth,()=>{if(first){first=false;window.__pkfb({use:n=>n=='db'?db:n=='user'?user:null})}});
+}catch(e){window.__pkfb(null)}
+</script>
+<script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),L='ABCD';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -165,7 +197,7 @@ function mergeProg(R){if(!R||typeof R!='object')return;const newer=(R.t||0)>(S.t
  S=Object.assign(S,{days,wrong:Array.isArray(A.wrong)?A.wrong:[],seen:[...new Set([...(A.seen||[]),...(B.seen||[])])],flags,t:Math.max(R.t||0,S.t||0)})}
 async function pullCloud(){const r=progRef();if(!r)return;try{const s=await r.get();const v=s&&(typeof s.data=='function'?s.data():s);if(v&&v.s){let R=null;try{R=JSON.parse(v.s)}catch(e){}if(R){R.t=v.t||R.t;mergeProg(R)}}CLOUD='ok';try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}await pushCloud()}catch(e){CLOUD='err'}showCloud()}
 function showCloud(){const el=document.getElementById('cloud');if(el)el.innerHTML=cloudMsg()}
-function cloudMsg(){return CLOUD=='ok'?'☁️ Progression sauvegardée sur votre compte : retrouvez-la sur tous vos appareils en vous connectant avec le même compte Claude.':CLOUD=='err'?'⚠️ Sauvegarde en ligne indisponible pour le moment : votre progression reste enregistrée sur cet appareil.':'📱 Progression enregistrée sur cet appareil seulement. Connectez-vous à Claude pour la retrouver sur votre téléphone et votre ordinateur.'}
+function cloudMsg(){return CLOUD=='ok'?'☁️ Progression sauvegardée sur votre compte Posologik : retrouvez-la sur tous vos appareils.':CLOUD=='err'?'⚠️ Sauvegarde en ligne indisponible pour le moment : votre progression reste enregistrée sur cet appareil.':'📱 Progression enregistrée sur cet appareil seulement.'}
 
 let DATA=null,ALL=[],BYID={},CATS=[],run=null,DB=null,UID=null,RECEIVED=null,AVIS=null,BASE=[],EDITS={},CANEDIT=false;
 const today=()=>dayN(),wIdx=n=>(fromN(n).getUTCDay()+6)%7;
@@ -223,7 +255,7 @@ function home(){const d=today(),T=S.days[d],qs=dayQs(d),st=T?T.res:[],done=!!(T&
  :`<button class="btn" data-a="start">${st.length?'Reprendre':'Commencer'}</button>`}
  <div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>
  <div class="tiles"><button class="tile err" data-a="err2" ${S.wrong.length?"":"disabled"}><span class="ic">🔁</span><span><b>Refaire mes questions ratées</b><span class="s">${S.wrong.length?S.wrong.length+" question(s) à retravailler":"Aucune erreur pour le moment"}</span></span></button><button class="tile seen" data-a="seen" ${(S.seen||[]).filter(id=>BYID[id]).length?"":"disabled"}><span class="ic">📚</span><span><b>Rejouer les questions déjà vues</b><span class="s">${(S.seen||[]).filter(id=>BYID[id]).length} question(s) · 5 au hasard</span></span></button></div>
- <p class="sm mut" id="cloud" style="margin:6px 0 12px">${cloudMsg()}</p>
+ <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
  <button class="btn alt" data-a="avis">💬 Donner mon avis sur Posologik</button>
  ${CANEDIT?`<div class="card edcard"><b>✏️ Espace éditeurs</b><p class="mut sm" style="margin:4px 0 8px">${ALL.filter(q=>Array.isArray(q.o)&&!q.flash).length} questions · ${Object.keys(EDITS).length} modification(s) en ligne. Vos changements sont visibles aussitôt sur le site.</p><button class="btn" data-a="bank">Gérer les questions</button></div>`:''}
  <h2>Ma semaine</h2>
@@ -243,6 +275,8 @@ function home(){const d=today(),T=S.days[d],qs=dayQs(d),st=T?T.res:[],done=!!(T&
  if(a('errors'))a('errors').onclick=startErrors;
  if(a('bonus'))a('bonus').onclick=startBonus;
  if(a('avis'))a('avis').onclick=avisView;
+ if(a('acct'))a('acct').onclick=authView;
+ if(a('logout'))a('logout').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};
  if(a('err2'))a('err2').onclick=startErrors;
  if(a('seen'))a('seen').onclick=startSeen;
  if(a('bank'))a('bank').onclick=bankView;
@@ -381,6 +415,33 @@ function editView(id,back){window.scrollTo(0,0);const q=id?BYID[id]:null;const i
  if($('#e_rst'))$('#e_rst').onclick=async()=>{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){msg('Échec, réessayez.')}};
 }
 
+
+/* Compte Posologik (connexion facultative, via Firebase) */
+function acctBar(){if(!window.PKAUTH)return '';const u=window.PKAUTH.current();
+ return u?`<p class="sm mut" style="margin:0 0 12px">Connecté : <b>${esc(u.email)}</b> · <button class="lk" data-a="logout">Se déconnecter</button></p>`:`<p style="margin:0 0 12px"><button class="btn alt sm2" data-a="acct">👤 Se connecter ou créer mon compte Posologik</button></p>`}
+function authErr(e){const c=(e&&e.code)||'';return c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Adresse ou mot de passe incorrect.':c.includes('email-already-in-use')?'Un compte existe déjà avec cette adresse : connectez-vous.':c.includes('weak-password')?'Mot de passe trop court : 6 caractères minimum.':c.includes('invalid-email')?'Adresse email invalide.':c.includes('popup-closed')?'Fenêtre de connexion fermée.':c.includes('too-many-requests')?'Trop de tentatives : réessayez dans quelques minutes.':'La connexion a échoué. Réessayez.'}
+function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
+ app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
+ <p class="mut">Facultatif : il sert à retrouver votre progression (série, semaine, erreurs) sur votre téléphone et votre ordinateur.</p>
+ <div class="card edf">
+ <button class="btn" id="ag" style="width:100%">Continuer avec Google</button>
+ <p class="mut sm" style="text-align:center;margin:14px 0 4px">ou avec votre adresse email</p>
+ <label>Adresse email<input id="ae" type="email" autocomplete="email"></label>
+ <label>Mot de passe<input id="ap" type="password" autocomplete="current-password" minlength="6"></label>
+ <p id="am" class="sm" role="status" style="color:var(--ko)"></p>
+ <div class="row" style="flex-wrap:wrap"><button class="btn" id="ai">Se connecter</button><button class="btn alt" id="au">Créer mon compte</button></div>
+ <p style="margin-top:10px"><button class="lk" id="ar">Mot de passe oublié ?</button></p>
+ </div>
+ <p class="sm mut">Nous enregistrons uniquement votre adresse email et votre progression dans le quiz. Aucune donnée de santé.</p>`;
+ const m=t=>$('#am').textContent=t,ok=()=>location.reload();
+ $('#ab').onclick=home;
+ $('#ag').onclick=async()=>{try{await window.PKAUTH.google();ok()}catch(e){m(authErr(e))}};
+ const ev=()=>[$('#ae').value.trim(),$('#ap').value];
+ $('#ai').onclick=async()=>{const[e,p]=ev();if(!e||!p)return m('Indiquez votre email et votre mot de passe.');try{await window.PKAUTH.signIn(e,p);ok()}catch(x){m(authErr(x))}};
+ $('#au').onclick=async()=>{const[e,p]=ev();if(!e||p.length<6)return m('Indiquez votre email et un mot de passe de 6 caractères minimum.');try{await window.PKAUTH.signUp(e,p);ok()}catch(x){m(authErr(x))}};
+ $('#ar').onclick=async()=>{const[e]=ev();if(!e)return m('Indiquez d’abord votre adresse email.');try{await window.PKAUTH.reset(e);$('#am').style.color='var(--ok)';m('Un email pour choisir un nouveau mot de passe vient de vous être envoyé.')}catch(x){m(authErr(x))}};
+}
+
 /* Accessibilité */
 const root=document.documentElement;
 const applyA=()=>{root.dataset.size=S.size;root.dataset.hc=S.hc;$('#bSize').textContent=['A+','A++','A'][S.size-1];$('#bSize').setAttribute('aria-label','Taille du texte : '+['normale','grande','très grande'][S.size-1]+'. Appuyer pour changer');$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
@@ -391,10 +452,10 @@ applyA();
 /* Chargement des questions de la semaine, puis connexion (facultative) pour les errata */
 Promise.all([fetch('questions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),fetch('flash.json',{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))]).then(([j,fj])=>{
  DATA=j;ALL=j.questions||[];DATA.flash={};(fj&&fj.items||[]).forEach(x=>{if(!x||!x.id||!x.date||!Array.isArray(x.o))return;x.c='Actualité';x.flash=true;if(!ALL.some(q=>q.id==x.id))ALL.push(x);DATA.flash[x.date]=x.id});BASE=ALL.slice();rebuild();home();
- if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([db,us])=>{if(!db||!us)return;DB=db;try{UID=await us.id()}catch(e){return}
+ if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([db,us])=>{if(!db||!us)return;DB=db;try{db.collection('edits').onSnapshot(snap=>{const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const E={};docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;const id=d.id||(v&&v.id);if(id&&v)E[id]=v});EDITS=E;rebuild();refreshView()},()=>{})}catch(e){}
+  try{UID=await us.id()}catch(e){refreshView();return}
   try{CANEDIT=!!(await us.canEdit())}catch(e){}
   await pullCloud();
-  try{db.collection('edits').onSnapshot(snap=>{const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const E={};docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;const id=d.id||(v&&v.id);if(id&&v)E[id]=v});EDITS=E;rebuild();refreshView()},()=>{})}catch(e){}
   try{const snap=await db.collection('errata').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));RECEIVED=out}catch(e){}
   try{const snap=await db.collection('avis').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));AVIS=out}catch(e){}
   if(!run&&!$('#f_send'))home();

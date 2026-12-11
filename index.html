@@ -143,6 +143,7 @@ textarea.fin{min-height:96px}
 .erl{border-left:4px solid var(--or);padding:8px 12px;margin:8px 0;background:var(--orb);border-radius:0 10px 10px 0}
 .soc>span{flex-basis:100%;text-align:center}.soc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:22px 0 6px}.soc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--bd);color:inherit;text-decoration:none;font-weight:600;background:var(--card)}.soc a:hover{border-color:var(--gr)}
 .cats .pbar{display:block;height:8px;border-radius:99px;background:var(--bd);overflow:hidden;margin-top:8px}.cats .pbar i{display:block;height:100%;background:var(--gr);border-radius:99px}.cats .pct{font-weight:600!important;color:var(--ink)!important;margin-top:4px}
+.xpc{margin:12px 0}.xph{display:flex;align-items:center;gap:8px;margin-bottom:8px}.xpb{background:var(--gr);color:#06281a;border-radius:99px;padding:2px 10px;font-weight:700;font-size:.85em}.xpc .pbar{display:block;height:10px;border-radius:99px;background:var(--bd);overflow:hidden}.xpc .pbar i{display:block;height:100%;background:var(--gr);border-radius:99px}.xpg{display:inline-block;margin-left:8px;font-size:.75em;background:var(--gr);color:#06281a;border-radius:99px;padding:2px 8px;vertical-align:middle}.lvup{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--okb);font-size:.75em;font-weight:500}
 </style>
 <main class="wrap" id="app" aria-live="polite"><p class="mut">Chargement des questions de la semaine…</p></main>
 
@@ -191,6 +192,8 @@ const JOURS=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
 
 let S={days:{},wrong:[],flags:[],size:1,hc:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('pharmaj')||'{}'))}catch(e){}
+/* Reprise de l'expérience pour les joueurs déjà inscrits avant les niveaux */
+if(S.xp===undefined&&Object.keys(S.days||{}).length){let x=0;Object.values(S.days).forEach(D=>{if(!D||!D.done)return;const s=(D.res||[]).filter(v=>v===true).length;x+=s+(s==5?3:0)+(D.bonus===true?2:0);if(s==5)D.perfect=true});S.xp=x;const w=new Set(S.wrong||[]);S.xpIds=(S.seen||[]).filter(id=>!w.has(id))}
 let CLOUD='off',cloudT=null;
 const save=()=>{S.t=Date.now();try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}if(CLOUD!='off'){clearTimeout(cloudT);cloudT=setTimeout(pushCloud,1200)}};
 /* Progression synchronisée sur le compte Claude du joueur (document privé : data/users/<id>/progress) */
@@ -200,7 +203,7 @@ async function pushCloud(){const r=progRef();if(!r)return;try{await r.set({s:JSO
 function mergeProg(R){if(!R||typeof R!='object')return;const newer=(R.t||0)>(S.t||0);const A=newer?R:S,B=newer?S:R;
  const days=Object.assign({},A.days||{});Object.entries(B.days||{}).forEach(([k,v])=>{const a=days[k];if(!a||(!a.done&&(v.done||((v.res||[]).length>(a.res||[]).length))))days[k]=v});
  const flags=[...(A.flags||[]),...(B.flags||[])].filter((f,i,arr)=>arr.findIndex(g=>g.t==f.t&&g.qid==f.qid)==i);
- S=Object.assign(S,{days,wrong:Array.isArray(A.wrong)?A.wrong:[],seen:[...new Set([...(A.seen||[]),...(B.seen||[])])],flags,t:Math.max(R.t||0,S.t||0)})}
+ S=Object.assign(S,{days,wrong:Array.isArray(A.wrong)?A.wrong:[],seen:[...new Set([...(A.seen||[]),...(B.seen||[])])],flags,t:Math.max(R.t||0,S.t||0),xp:Math.max(A.xp||0,B.xp||0),xpIds:[...new Set([...(A.xpIds||[]),...(B.xpIds||[])])]})}
 async function pullCloud(){const r=progRef();if(!r)return;try{const s=await r.get();const v=s&&(typeof s.data=='function'?s.data():s);if(v&&v.s){let R=null;try{R=JSON.parse(v.s)}catch(e){}if(R){R.t=v.t||R.t;mergeProg(R)}}CLOUD='ok';try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}await pushCloud()}catch(e){CLOUD='err'}showCloud()}
 function showCloud(){const el=document.getElementById('cloud');if(el)el.innerHTML=cloudMsg()}
 function cloudMsg(){return CLOUD=='ok'?'☁️ Progression sauvegardée sur votre compte Posologik : retrouvez-la sur tous vos appareils.':CLOUD=='err'?'⚠️ Sauvegarde en ligne indisponible pour le moment : votre progression reste enregistrée sur cet appareil.':'📱 Progression enregistrée sur cet appareil seulement.'}
@@ -259,6 +262,7 @@ function home(){const d=today(),T=S.days[d],qs=dayQs(d),st=T?T.res:[],done=!!(T&
  ${pill(st,done?-1:st.length,done)}
  ${done?`<div class="row"><button class="btn" data-a="review">Revoir les réponses du jour</button>${S.wrong.length?`<button class="btn alt" data-a="errors">Mes erreurs (${S.wrong.length})</button>`:''}</div>${bonusCard}<p class="mut sm">De nouvelles questions vous attendent demain.</p>`
  :`<button class="btn" data-a="start">${st.length?'Reprendre':'Commencer'}</button>`}
+ ${xpCard()}
  <div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>
  <div class="tiles"><button class="tile err" data-a="err2" ${S.wrong.length?"":"disabled"}><span class="ic">🔁</span><span><b>Refaire mes questions ratées</b><span class="s">${S.wrong.length?S.wrong.length+" question(s) à retravailler":"Aucune erreur pour le moment"}</span></span></button><button class="tile seen" data-a="seen" ${(S.seen||[]).filter(id=>BYID[id]).length?"":"disabled"}><span class="ic">📚</span><span><b>Rejouer les questions déjà vues</b><span class="s">${(S.seen||[]).filter(id=>BYID[id]).length} question(s) · 5 au hasard</span></span></button></div>
  <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
@@ -339,6 +343,13 @@ function quiz(){window.scrollTo(0,0);const q=run.qs[run.i],opts=optsFor(q,today(
  app.querySelector('[data-a="home"]').onclick=home;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k,opts,q));
 }
+/* Niveaux et points d'expérience */
+const LV=[[0,'Moldu'],[30,'Petit potard'],[90,'Potard'],[180,'Grand potard'],[320,'Apothicaire'],[500,'Alchimiste'],[750,'Maître apothicaire'],[1100,'Gardien des poisons'],[1700,'Sage de l’officine'],[2500,'Maître du comptoir']];
+const lvl=x=>{let i=0;LV.forEach((l,k)=>{if(x>=l[0])i=k});return i};
+function xpCard(){const x=S.xp||0,i=lvl(x),nx=LV[i+1],cur=LV[i][0],p=nx?Math.round((x-cur)*100/(nx[0]-cur)):100;
+ return `<div class="card xpc"><div class="xph"><span class="xpb">Niv. ${i+1}</span><b>${esc(LV[i][1])}</b><span class="mut sm" style="margin-left:auto">${x} XP</span></div><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Progression vers le niveau suivant"><i style="width:${p}%"></i></span><p class="mut sm" style="margin:6px 0 0">${nx?`Encore ${nx[0]-x} XP pour devenir <b>${esc(nx[1])}</b>`:'Niveau maximum atteint : bravo !'}</p></div>`}
+function gainXP(n){if(!n)return '';const before=lvl(S.xp||0);S.xp=(S.xp||0)+n;const after=lvl(S.xp);
+ return `<span class="xpg">+${n} XP</span>${after>before?`<div class="lvup">🎉 Niveau ${after+1} atteint : vous êtes maintenant <b>${esc(LV[after][1])}</b> !</div>`:''}`}
 function answer(k,opts,q){const ok=opts[k].ok;
  app.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(opts[i].ok)b.classList.add('good');else if(i==k)b.classList.add('bad')});
  run.res.push(ok);run.picks.push(opts[k].t);
@@ -346,9 +357,12 @@ function answer(k,opts,q){const ok=opts[k].ok;
  const w=new Set(S.wrong);ok?w.delete(q.id):w.add(q.id);S.wrong=[...w];
  const last=run.res.length>=run.qs.length;
  if(run.mode=='daily'&&last)S.days[today()].done=true;
+ let xg=0;const xi=new Set(S.xpIds||[]);if(ok&&!xi.has(q.id)&&run.mode!='review'){xg+=run.mode=='bonus'?2:1;xi.add(q.id);S.xpIds=[...xi]}
+ if(run.mode=='daily'&&last&&score(run.res)==run.qs.length&&!S.days[today()].perfect){S.days[today()].perfect=true;xg+=3}
+ const xpHtml=gainXP(xg);
  if(run.mode=='bonus'){const d=today();S.days[d]=S.days[d]||{res:[],picks:[]};S.days[d].bonus=ok}
  save();
- const fb=$('#fb');fb.innerHTML=`<div class="fb ${ok?'ok':'ko'}" tabindex="-1"><h3>${ok?'✓ Bonne réponse':'✗ Pas tout à fait'}</h3>${ok?'':`<p style="margin:0 0 6px">Réponse : <b>${esc(good(q))}</b></p>`}<p style="margin:0">${esc(q.w)}</p>
+ const fb=$('#fb');fb.innerHTML=`<div class="fb ${ok?'ok':'ko'}" tabindex="-1"><h3>${ok?'✓ Bonne réponse':'✗ Pas tout à fait'} ${xpHtml}</h3>${ok?'':`<p style="margin:0 0 6px">Réponse : <b>${esc(good(q))}</b></p>`}<p style="margin:0">${esc(q.w)}</p>
  ${q.tip?`<div class="tip"><b>Au comptoir :</b> ${esc(q.tip)}</div>`:''}${srcBox(q)}${editLink(q)}${flagBox(q)}</div>
  <button class="btn" id="nx">${run.mode=='bonus'?'Retour à l’accueil':last?'Voir mon résultat':'Question suivante →'}</button>`;
  bindFlags(fb);fb.querySelector('.fb').focus({preventScroll:true});fb.scrollIntoView({behavior:'smooth',block:'nearest'});

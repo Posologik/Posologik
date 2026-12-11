@@ -193,7 +193,7 @@ const JOURS=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
 let S={days:{},wrong:[],flags:[],size:1,hc:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('pharmaj')||'{}'))}catch(e){}
 /* Reprise de l'expérience pour les joueurs déjà inscrits avant les niveaux */
-if(S.xp===undefined&&Object.keys(S.days||{}).length){let x=0;Object.values(S.days).forEach(D=>{if(!D||!D.done)return;const s=(D.res||[]).filter(v=>v===true).length;x+=s+(s==5?3:0)+(D.bonus===true?2:0);if(s==5)D.perfect=true});S.xp=x;const w=new Set(S.wrong||[]);S.xpIds=(S.seen||[]).filter(id=>!w.has(id))}
+if(S.xp===undefined&&Object.keys(S.days||{}).length){let x=0;Object.values(S.days).forEach(D=>{if(!D||!D.done)return;const s=(D.res||[]).filter(v=>v===true).length;x+=s+(D.bonus===true?1:0)+(s==5&&D.bonus===true?1:0);if(s==5&&D.bonus===true)D.perfect=true});S.xp=x;const w=new Set(S.wrong||[]);S.xpIds=(S.seen||[]).filter(id=>!w.has(id))}
 let CLOUD='off',cloudT=null;
 const save=()=>{S.t=Date.now();try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}if(CLOUD!='off'){clearTimeout(cloudT);cloudT=setTimeout(pushCloud,1200)}};
 /* Progression synchronisée sur le compte Claude du joueur (document privé : data/users/<id>/progress) */
@@ -357,8 +357,9 @@ function answer(k,opts,q){const ok=opts[k].ok;
  const w=new Set(S.wrong);ok?w.delete(q.id):w.add(q.id);S.wrong=[...w];
  const last=run.res.length>=run.qs.length;
  if(run.mode=='daily'&&last)S.days[today()].done=true;
- let xg=0;const xi=new Set(S.xpIds||[]);if(ok&&!xi.has(q.id)&&run.mode!='review'){xg+=run.mode=='bonus'?2:1;xi.add(q.id);S.xpIds=[...xi]}
- if(run.mode=='daily'&&last&&score(run.res)==run.qs.length&&!S.days[today()].perfect){S.days[today()].perfect=true;xg+=3}
+ let xg=0;const xi=new Set(S.xpIds||[]);if(ok&&!xi.has(q.id)&&run.mode!='review'){xg+=1;xi.add(q.id);S.xpIds=[...xi]}
+ {const D=S.days[today()],dayOk=D&&D.done&&(D.res||[]).filter(v=>v===true).length==5,hasB=!!bonusQ(today());
+  if(D&&!D.perfect&&dayOk&&((run.mode=='bonus'&&ok)||(run.mode=='daily'&&last&&!hasB))){D.perfect=true;xg+=1}}
  const xpHtml=gainXP(xg);
  if(run.mode=='bonus'){const d=today();S.days[d]=S.days[d]||{res:[],picks:[]};S.days[d].bonus=ok}
  save();

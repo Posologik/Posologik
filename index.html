@@ -344,7 +344,7 @@ function quiz(){window.scrollTo(0,0);const q=run.qs[run.i],opts=optsFor(q,today(
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k,opts,q));
 }
 /* Niveaux et points d'expérience */
-const LV=[[0,'Moldu'],[30,'Bizut'],[90,'Potard'],[180,'Herboriste'],[320,'Apothicaire'],[500,'Alchimiste'],[750,'Maître apothicaire'],[1100,'Gardien des poisons'],[1700,'Sage de l’officine'],[2500,'Maître du comptoir']];
+const LV=[[0,'Moldu'],[30,'Bizut'],[90,'Potard'],[180,'Alchimiste'],[320,'Herboriste'],[500,'Apothicaire'],[750,'Maître apothicaire'],[1100,'Gardien des poisons'],[1700,'Sage de l’officine'],[2500,'Maître du comptoir']];
 const lvl=x=>{let i=0;LV.forEach((l,k)=>{if(x>=l[0])i=k});return i};
 function xpCard(){const x=S.xp||0,i=lvl(x),nx=LV[i+1],cur=LV[i][0],p=nx?Math.round((x-cur)*100/(nx[0]-cur)):100;
  return `<div class="card xpc"><div class="xph"><span class="xpb">Niv. ${i+1}</span><b>${esc(LV[i][1])}</b><span class="mut sm" style="margin-left:auto">${x} XP</span></div><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Progression vers le niveau suivant"><i style="width:${p}%"></i></span><p class="mut sm" style="margin:6px 0 0">${nx?`Encore ${nx[0]-x} XP pour devenir <b>${esc(nx[1])}</b>`:'Niveau maximum atteint : bravo !'}</p></div>`}

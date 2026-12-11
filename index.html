@@ -137,6 +137,7 @@ h2{font:600 1.1em/1.2 Lexend,system-ui,sans-serif;margin:30px 0 10px}
 .fin{width:100%;border:2px solid var(--bd);border-radius:12px;padding:10px;background:var(--card);font-size:16px}
 textarea.fin{min-height:96px}
 .erl{border-left:4px solid var(--or);padding:8px 12px;margin:8px 0;background:var(--orb);border-radius:0 10px 10px 0}
+.soc>span{flex-basis:100%;text-align:center}.soc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:22px 0 6px}.soc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--bd);color:inherit;text-decoration:none;font-weight:600;background:var(--card)}.soc a:hover{border-color:var(--gr)}
 </style>
 <main class="wrap" id="app" aria-live="polite"><p class="mut">Chargement des questions de la semaine…</p></main>
 
@@ -267,6 +268,10 @@ function home(){const d=today(),T=S.days[d],qs=dayQs(d),st=T?T.res:[],done=!!(T&
  ${RECEIVED&&RECEIVED.length?`<h2>🚩 Errata reçus (${RECEIVED.length})</h2><div class="card"><p class="mut sm" style="margin-top:0">Visible seulement par vous (propriétaire). Ils sont relus à chaque mise à jour hebdomadaire.</p>${RECEIVED.slice(-30).reverse().map(e=>`<div class="erl"><b>${esc(e.qid)}</b> · <span class="sm mut">${esc(String(e.t).slice(0,10))}</span><br><span class="sm">${esc(e.q)}</span>${e.note?`<br>« ${esc(e.note)} »`:''}</div>`).join('')}</div>`:''}
  ${AVIS&&AVIS.length?avisSummary():''}
  ${S.flags.length?`<p class="mut sm">Vous avez signalé ${S.flags.length} erreur(s) possible(s). Merci de faire progresser Posologik.</p>`:''}
+ <div class="soc"><span class="sm mut">Suivez Posologik</span>
+  <a href="https://www.instagram.com/posologik/" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur Instagram"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+  <a href="https://www.tiktok.com/@posologik" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur TikTok"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.3c0-3.4 2.8-5.9 6.3-5.6v3.3c-.3-.1-.6-.1-.9-.1-1.5 0-2.6 1.1-2.6 2.5s1.1 2.5 2.5 2.5c1.5 0 2.6-1.1 2.6-2.7V3h3.7z"/></svg><span>TikTok</span></a>
+ </div>
  <p class="disc">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin. Actualités issues de l’ANSM et de la HAS, valables pour la France métropolitaine ; dans les DROM-COM, certaines mesures (contingentements, remplacements) peuvent différer, ce qui est précisé quand l’ANSM l’indique. Une erreur ? Utilisez « Signaler une erreur » sous chaque question.</p>`;
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>b.dataset.c=='__err'?startErrors():startTrain(b.dataset.c));
  const a=k=>app.querySelector(`[data-a="${k}"]`);

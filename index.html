@@ -213,7 +213,16 @@ let DATA=null,ALL=[],BYID={},CATS=[],run=null,DB=null,UID=null,RECEIVED=null,AVI
 const today=()=>dayN(),wIdx=n=>(fromN(n).getUTCDay()+6)%7;
 const iso=n=>fromN(n).toISOString().slice(0,10);
 const flashId=n=>{const f=DATA.flash||{};return f[iso(n)]||f[iso(n+1)]};
-const pickDay=n=>{const base=(DATA.jours[wIdx(n)]||[]).filter(id=>BYID[id]);const actus=base.filter(id=>BYID[id].c=='Actualité');const seen=new Set(S.seen||[]);const pool=ALL.filter(q=>q.c!='Actualité'&&!q.flash);let fresh=pool.filter(q=>!seen.has(q.id));if(fresh.length<5-actus.length)fresh=pool;return actus.concat(shuffle(fresh,rng(n*7919+13)).slice(0,5-actus.length).map(q=>q.id))};const dayQs=n=>{const X=S.days[n];let ids=(X&&X.ids)?X.ids:pickDay(n);if(!(X&&X.ids)){const fl=flashId(n);if(fl&&BYID[fl]&&!ids.includes(fl))ids[0]=fl}return ids.map(id=>BYID[id]).filter(Boolean)};
+const pickDay=n=>{const R=rng(n*7919+13),seen=new Set(S.seen||[]),fl=flashId(n),hasF=!!(fl&&BYID[fl]);
+ let actus=(DATA.jours[wIdx(n)]||[]).filter(id=>BYID[id]&&BYID[id].c=='Actualité');if(hasF)actus=[fl].concat(actus.filter(x=>x!=fl));
+ const nA=Math.min(actus.length,R()<.5?1:2);actus=actus.slice(0,nA);
+ const used=new Set(actus),pool=ALL.filter(q=>q.c!='Actualité'&&!q.flash&&!q.yn&&Array.isArray(q.o)),isP=q=>q.c=='Posologie';
+ const pref=a=>{a=a.filter(q=>!used.has(q.id));const f=a.filter(q=>!seen.has(q.id));return shuffle(f.length?f:a,R)};
+ const nP=Math.min(1+Math.floor(R()*3),5-actus.length);const pos=pref(pool.filter(isP)).slice(0,nP).map(q=>q.id);pos.forEach(i=>used.add(i));
+ const rest=[],keys=new Set(),oth=pref(pool.filter(q=>!isP(q)));
+ for(const q of oth){if(rest.length>=5-actus.length-pos.length)break;const k=q.th||q.c;if(keys.has(k))continue;keys.add(k);rest.push(q.id);used.add(q.id)}
+ for(const q of oth){if(rest.length>=5-actus.length-pos.length)break;if(!used.has(q.id)){rest.push(q.id);used.add(q.id)}}
+ return shuffle(actus.concat(pos,rest),R)};const dayQs=n=>{const X=S.days[n];const ids=(X&&X.ids)?X.ids:pickDay(n);return ids.map(id=>BYID[id]).filter(Boolean)};
 const optsFor=(q,seed)=>q.yn?[{t:'✅ Oui, sans ordonnance',ok:q.ans},{t:'📝 Non, ordonnance obligatoire',ok:!q.ans}]:shuffle(q.o.map((t,i)=>({t,ok:i==0})),rng(seed));
 const good=q=>q.yn?(q.ans?'Oui, délivrable sans ordonnance':'Non, ordonnance obligatoire'):q.o[0];
 const bonusQ=n=>BYID[(DATA.bonus||[])[wIdx(n)]];

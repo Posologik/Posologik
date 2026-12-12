@@ -46,15 +46,64 @@ button,textarea{font:inherit;color:inherit}
 .tb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:12px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;font-weight:700}
 .tb[aria-pressed=true]{background:#fff;color:var(--nav)}
 .top .brand{flex:1 1 190px;min-width:0}.top .tools{display:flex;gap:8px;margin-left:auto}.tb.acct{font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}.amd{display:inline-flex;margin:-6px 0}
+
+.top .wrap{position:relative}
+.menu{position:absolute;right:12px;top:calc(100% - 4px);z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--bd);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:8px;width:min(300px,calc(100vw - 24px));display:flex;flex-direction:column;gap:2px}
+.menu[hidden]{display:none}
+.menu .mi{text-align:left;background:none;border:0;padding:12px 12px;border-radius:10px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px}
+.menu .mi:hover{background:var(--bb,#eef4ff)}
+.menu .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid var(--bd)}
+.menu .mrow .tb{background:var(--bb,#eef4ff);color:var(--ink);border:1px solid var(--bd)}
+.menu .mrow a{font-weight:600}
+.menu .msep{border:0;border-top:1px solid var(--bd);margin:4px 0}
+.acc{scroll-margin-top:12px}
+.legal{text-align:center;margin:8px 0 24px}
+.legalc h2{font-size:1em;margin:16px 0 4px}.legalc h2:first-child{margin-top:0}.legalc p{margin:0 0 6px;line-height:1.5}
+#app button.lk{background:none;border:0;padding:6px 2px;font:inherit;font-weight:600;color:var(--blue,#1557b0);text-decoration:underline;cursor:pointer;min-height:44px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b2545;color:#fff;padding:10px 16px;border-radius:12px;z-index:60}
+.acc{margin:16px 0}
+.top .wrap{flex-wrap:nowrap!important;padding-block:8px!important;gap:10px!important}
+.top .logo{width:34px;height:34px}
+.top .brand b{font-size:1.2em}
+.top .brand small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .tools{flex:none}
+.tb.acct.ico{padding:0;width:44px;justify-content:center}
+.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:1.05em;padding:16px 18px;background:var(--card);border:1px solid var(--bd);border-radius:18px;min-height:44px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:'▾';transition:transform .2s;color:var(--mut)}
+.acc[open]>summary::after{transform:rotate(180deg)}
+.acc[open]>summary{margin-bottom:14px}
+.cats{gap:16px!important}
+.cats button{padding:16px 12px!important;border-width:1px!important}
+.tiles{gap:14px!important}
+.stats{gap:12px!important;margin:18px 0!important}
+.stat{flex:1 1 0!important;min-width:0}
+.xpc{margin:18px 0!important}
+#app>.btn{margin-top:14px}
+#app>h1:first-child{margin-top:22px}
 </style>
 <header class="top"><div class="wrap">
  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 2h28a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H18l-9 7v-7.3A8 8 0 0 1 2 32V10a8 8 0 0 1 8-8z" fill="#1557b0"/><g transform="rotate(-40 24 21)"><rect x="10" y="15" width="28" height="12" rx="6" fill="#fff"/><path d="M24 15h8a6 6 0 0 1 0 12h-8z" fill="#34d399"/><path d="M15 19.5h5" stroke="#cfe0f7" stroke-width="2" stroke-linecap="round"/></g></svg>
- <div class="brand"><b>Poso<span>logik</span></b><small>Le bon conseil, à la bonne dose · 5 questions par jour</small></div>
+ <div class="brand"><b>Poso<span>logik</span></b><small>Le bon conseil, à la bonne dose</small></div>
  <div class="tools">
- <button class="tb acct" id="bAcct" hidden>Se connecter</button>
- <button class="tb" id="bSize" aria-label="Agrandir le texte">A+</button>
- <button class="tb" id="bHc" aria-pressed="false" aria-label="Contraste élevé">◐</button>
+ <button class="tb acct ico" id="bAcct" hidden aria-label="Se connecter" title="Se connecter"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
+ <button class="tb menub" id="bMenu" aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button>
  </div>
+ <nav class="menu" id="menu" hidden>
+  <button class="mi" data-m="s:acc-wk">📅 Ma semaine</button>
+  <button class="mi" data-m="s:acc-th">🎯 S’entraîner par thème</button>
+  <button class="mi" data-m="s:acc-rv">🔁 Réviser</button>
+  <button class="mi" data-m="s:acc-nw">📰 L’actu médicament</button>
+  <hr class="msep">
+  <button class="mi" data-m="med">🏅 Mes médailles</button>
+  <button class="mi" data-m="err">🔁 Refaire mes questions ratées</button>
+  <button class="mi" data-m="seen">📚 Rejouer les questions déjà vues</button>
+  <button class="mi" data-m="avis">💬 Donner mon avis</button>
+  <button class="mi" data-m="legal">⚖️ Mentions légales</button>
+  <div class="mrow"><span>Taille du texte</span><button class="tb" id="bSize" aria-label="Agrandir le texte">A+</button></div>
+  <div class="mrow"><span>Contraste élevé</span><button class="tb" id="bHc" aria-pressed="false" aria-label="Contraste élevé">◐</button></div>
+  <div class="mrow"><a href="https://www.instagram.com/posologik/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@posologik" target="_blank" rel="noopener noreferrer">TikTok</a></div>
+ </nav>
 </div></header>
 
 <style>
@@ -267,23 +316,19 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  const bonusCard=bq&&done?(bd===undefined?`<div class="card" style="margin-top:12px;border:2px dashed var(--or)"><b>⭐ Question bonus</b><p class="mut sm" style="margin:4px 0 0">Délivrable sans ordonnance : oui ou non ? Elle ne compte pas dans le pilulier.</p><button class="btn" data-a="bonus" style="background:var(--or)">Jouer la question bonus</button></div>`:`<p class="sm" style="margin:10px 0 0">${bd?'⭐ Bonus du jour réussi !':'☆ Bonus du jour manqué : vous ferez mieux demain.'}</p>`):'';
  const news=ALL.filter(q=>q.c=='Actualité').sort((a,b)=>b.d.localeCompare(a.d));
  app.innerHTML=`<h1>${done?(sc==5?'Sans faute aujourd’hui !':'C’est fait pour aujourd’hui'):'Vos 5 questions du '+JOURS[wIdx(d)]}</h1>
- <p class="mut">${fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})} · 2 actualités ANSM / HAS et 3 fiches médicament · environ 3 minutes</p>
+ <p class="mut">${fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})} · actu, posologie, conseils… · environ 3 minutes</p>
  ${(()=>{const fl=flashId(d),F=fl&&BYID[fl];if(!F)return '';const inDay=dayQs(d).some(q=>q.id==fl);return `<div class="flashb"><span class="z" aria-hidden="true">⚡</span><div><b>L’Actu-Flash</b> <span class="sm mut">· ${esc(F.org||'')} · ${fdate(F.d)}</span><br>${esc(F.t||F.q)}${inDay?'<br><span class="sm mut">Elle ouvre votre quiz du jour.</span>':''}</div>${inDay?'':'<button class="btn sm2" data-a="flash">Jouer</button>'}</div>`})()}
  ${pill(st,done?-1:st.length,done)}
  ${done?`<div class="row"><button class="btn" data-a="review">Revoir les réponses du jour</button>${S.wrong.length?`<button class="btn alt" data-a="errors">Mes erreurs (${S.wrong.length})</button>`:''}</div>${bonusCard}<p class="mut sm">De nouvelles questions vous attendent demain.</p>`
  :`<button class="btn" data-a="start">${st.length?'Reprendre':'Commencer'}</button>`}
  ${xpCard()}
  <div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>
- <div class="tiles"><button class="tile err" data-a="err2" ${S.wrong.length?"":"disabled"}><span class="ic">🔁</span><span><b>Refaire mes questions ratées</b><span class="s">${S.wrong.length?S.wrong.length+" question(s) à retravailler":"Aucune erreur pour le moment"}</span></span></button><button class="tile seen" data-a="seen" ${(S.seen||[]).filter(id=>BYID[id]).length?"":"disabled"}><span class="ic">📚</span><span><b>Rejouer les questions déjà vues</b><span class="s">${(S.seen||[]).filter(id=>BYID[id]).length} question(s) · 5 au hasard</span></span></button></div>
  <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
- <button class="btn alt" data-a="avis">💬 Donner mon avis sur Posologik</button>
  ${CANEDIT?`<div class="card edcard"><b>✏️ Espace éditeurs</b><p class="mut sm" style="margin:4px 0 8px">${ALL.filter(q=>Array.isArray(q.o)&&!q.flash).length} questions · ${Object.keys(EDITS).length} modification(s) en ligne. Vos changements sont visibles aussitôt sur le site.</p><button class="btn" data-a="bank">Gérer les questions</button></div>`:''}
- <h2>Ma semaine</h2>
- <div class="card"><div class="week">${wk}</div><div class="legend"><span><i style="background:var(--ok)"></i>5/5</span><span><i style="background:var(--or)"></i>presque (1 à 4)</span><span><i style="background:var(--ko)"></i>0/5</span></div><p class="mut sm" style="margin:10px 0 0">Questions de la semaine ${esc(DATA.semaine)}, mises à jour le ${fdate(DATA.maj)}. Touchez un jour déjà joué pour refaire ses questions.</p></div>
- <h2>S’entraîner par thème</h2>
- <div class="cats">${CATS.map(c=>{const qs=ALL.filter(f=>f.c==c),n=qs.length,sn=new Set(S.seen||[]),wr=new Set(S.wrong||[]),vu=qs.filter(f=>sn.has(f.id)).length,ok=qs.filter(f=>sn.has(f.id)&&!wr.has(f.id)).length,p=n?Math.round(ok*100/n):0;return `<button data-c="${esc(c)}" aria-label="${esc(c)} : ${p} % maîtrisé, ${vu} questions vues sur ${n}">${esc(c)}<span>${n} question${n>1?"s":""} · ${vu} vue${vu>1?"s":""}</span><span class="pbar" aria-hidden="true"><i style="width:${p}%"></i></span><span class="pct">${p} % maîtrisé</span></button>`}).join('')}${S.wrong.length?`<button data-c="__err">Mes erreurs<span>${S.wrong.length} à revoir</span></button>`:''}</div>
- <h2>L’actu médicament à connaître</h2>
- <div class="card"><ul class="news">${news.map(a=>`<li><time>${fdate(a.d)}</time><span class="org">${esc(a.org||'')}</span><br>${esc(a.t||a.q)}</li>`).join('')}</ul></div>
+ <details class="acc" id="acc-wk"><summary>📅 Ma semaine</summary><div class="card"><div class="week">${wk}</div><div class="legend"><span><i style="background:var(--ok)"></i>5/5</span><span><i style="background:var(--or)"></i>presque (1 à 4)</span><span><i style="background:var(--ko)"></i>0/5</span></div><p class="mut sm" style="margin:10px 0 0">Questions de la semaine ${esc(DATA.semaine)}, mises à jour le ${fdate(DATA.maj)}. Touchez un jour déjà joué pour refaire ses questions.</p></div></details>
+ <details class="acc" id="acc-th"><summary>🎯 S’entraîner par thème</summary><div class="cats">${CATS.map(c=>{const qs=ALL.filter(f=>f.c==c),n=qs.length,sn=new Set(S.seen||[]),wr=new Set(S.wrong||[]),vu=qs.filter(f=>sn.has(f.id)).length,ok=qs.filter(f=>sn.has(f.id)&&!wr.has(f.id)).length,p=n?Math.round(ok*100/n):0;return `<button data-c="${esc(c)}" aria-label="${esc(c)} : ${p} % maîtrisé, ${vu} questions vues sur ${n}">${esc(c)}<span>${n} question${n>1?"s":""} · ${vu} vue${vu>1?"s":""}</span><span class="pbar" aria-hidden="true"><i style="width:${p}%"></i></span><span class="pct">${p} % maîtrisé</span></button>`}).join('')}${S.wrong.length?`<button data-c="__err">Mes erreurs<span>${S.wrong.length} à revoir</span></button>`:''}</div></details>
+ <details class="acc" id="acc-rv"><summary>🔁 Réviser</summary><div class="tiles"><button class="tile err" data-a="err2" ${S.wrong.length?"":"disabled"}><span class="ic">🔁</span><span><b>Refaire mes questions ratées</b><span class="s">${S.wrong.length?S.wrong.length+" question(s) à retravailler":"Aucune erreur pour le moment"}</span></span></button><button class="tile seen" data-a="seen" ${(S.seen||[]).filter(id=>BYID[id]).length?"":"disabled"}><span class="ic">📚</span><span><b>Rejouer les questions déjà vues</b><span class="s">${(S.seen||[]).filter(id=>BYID[id]).length} question(s) · 5 au hasard</span></span></button></div></details>
+ <details class="acc" id="acc-nw"><summary>📰 L’actu médicament</summary><div class="card"><ul class="news">${news.map(a=>`<li><time>${fdate(a.d)}</time><span class="org">${esc(a.org||'')}</span><br>${esc(a.t||a.q)}</li>`).join('')}</ul></div></details>
  ${RECEIVED&&RECEIVED.length?`<h2>🚩 Errata reçus (${RECEIVED.length})</h2><div class="card"><p class="mut sm" style="margin-top:0">Visible seulement par vous (propriétaire). Ils sont relus à chaque mise à jour hebdomadaire.</p>${RECEIVED.slice(-30).reverse().map(e=>`<div class="erl"><b>${esc(e.qid)}</b> · <span class="sm mut">${esc(String(e.t).slice(0,10))}</span><br><span class="sm">${esc(e.q)}</span>${e.note?`<br>« ${esc(e.note)} »`:''}</div>`).join('')}</div>`:''}
  ${AVIS&&AVIS.length?avisSummary():''}
  ${S.flags.length?`<p class="mut sm">Vous avez signalé ${S.flags.length} erreur(s) possible(s). Merci de faire progresser Posologik.</p>`:''}
@@ -291,7 +336,8 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
   <a href="https://www.instagram.com/posologik/" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur Instagram"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
   <a href="https://www.tiktok.com/@posologik" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur TikTok"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.3c0-3.4 2.8-5.9 6.3-5.6v3.3c-.3-.1-.6-.1-.9-.1-1.5 0-2.6 1.1-2.6 2.5s1.1 2.5 2.5 2.5c1.5 0 2.6-1.1 2.6-2.7V3h3.7z"/></svg><span>TikTok</span></a>
  </div>
- <p class="disc">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin. Actualités issues de l’ANSM et de la HAS, valables pour la France métropolitaine ; dans les DROM-COM, certaines mesures (contingentements, remplacements) peuvent différer, ce qui est précisé quand l’ANSM l’indique. Une erreur ? Utilisez « Signaler une erreur » sous chaque question.</p>`;
+ <p class="disc">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin. Actualités issues de l’ANSM et de la HAS, valables pour la France métropolitaine ; dans les DROM-COM, certaines mesures (contingentements, remplacements) peuvent différer, ce qui est précisé quand l’ANSM l’indique. Une erreur ? Utilisez « Signaler une erreur » sous chaque question.</p>
+ <p class="legal"><button class="lk" data-a="legal">Mentions légales et confidentialité</button></p>`;
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>b.dataset.c=='__err'?startErrors():startTrain(b.dataset.c));
  const a=k=>app.querySelector(`[data-a="${k}"]`);
  if($('#bMed'))$('#bMed').onclick=medalsView;
@@ -300,6 +346,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  if(a('errors'))a('errors').onclick=startErrors;
  if(a('bonus'))a('bonus').onclick=startBonus;
  if(a('avis'))a('avis').onclick=avisView;
+ if(a('legal'))a('legal').onclick=legalView;
  if(a('acct'))a('acct').onclick=authView;
  if(a('logout'))a('logout').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};
  if(a('err2'))a('err2').onclick=startErrors;
@@ -361,11 +408,36 @@ const MT=i=>i<3?['#e7a56b','#b8692f','Bronze']:i<6?['#e9eef3','#9aa7b4','Argent'
 function medal(i,on,sz){sz=sz||64;const [a,b]=MT(i),g='mg'+i+(on?'o':'f')+sz;
  return `<svg class="mdl${on?'':' off'}" width="${sz}" height="${Math.round(sz*1.25)}" viewBox="0 0 64 80" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path d="M18 0h12l6 22H24z" fill="#0b2545"/><path d="M34 0h12l-6 22H28z" fill="#4ade80"/><circle cx="32" cy="48" r="26" fill="url(#${g})" stroke="${b}" stroke-width="3"/><circle cx="32" cy="48" r="19" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><text x="32" y="57" text-anchor="middle" font-size="24">${on?MD[i]:'🔒'}</text></svg>`}
 function medalGrid(){const i=lvl(S.xp||0);return `<div class="mdg">${LV.map((l,k)=>`<div class="mdi">${medal(k,k<=i,56)}<b>${esc(l[1])}</b><span class="mut sm">${k<=i?MT(k)[2]+' · obtenue':l[0]+' XP'}</span></div>`).join('')}</div>`}
+
+function legalView(){window.scrollTo(0,0);app.innerHTML=`<p><button class="btn alt sm2" id="lb">← Accueil</button></p>
+<h1>Mentions légales</h1>
+<div class="card legalc">
+<h2>Éditeur du site</h2>
+<p>posologik.fr est édité à titre non professionnel par une personne physique qui, conformément à la loi pour la confiance dans l’économie numérique (article 1-1), a choisi de préserver son anonymat ; ses informations d’identification ont été communiquées à l’hébergeur.<br>Contact : <a href="mailto:contact.posologik@gmail.com">contact.posologik@gmail.com</a></p>
+<h2>Hébergeur</h2>
+<p>GitHub, Inc. (GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br><a href="https://support.github.com" target="_blank" rel="noopener noreferrer">support.github.com</a></p>
+<h2>Nature du service</h2>
+<p>Posologik est un outil gratuit de révision sur le médicament. Il ne remplace ni le RCP, ni la notice, ni l’avis d’un pharmacien ou d’un médecin. Les questions s’appuient sur des sources officielles (ANSM, HAS, base de données publique des médicaments…), citées sous chaque réponse. Une erreur ? Utilisez « Signaler une erreur » sous la question ou écrivez-nous.</p>
+<h2>Propriété intellectuelle</h2>
+<p>Le nom, le logo, les textes et les questions de Posologik sont protégés. Toute reproduction sans autorisation est interdite.</p>
+</div>
+<h1>Confidentialité</h1>
+<div class="card legalc">
+<h2>Sans compte</h2>
+<p>Votre progression (réponses, XP, série) est enregistrée uniquement dans votre navigateur, sur votre appareil.</p>
+<h2>Avec un compte Posologik</h2>
+<p>Si vous créez un compte, nous enregistrons votre adresse email, votre progression, vos signalements d’erreurs et vos avis, afin de synchroniser votre progression entre vos appareils. Ces données sont hébergées par Google Firebase et ne sont ni vendues ni utilisées à des fins publicitaires.</p>
+<h2>Statistiques de visite</h2>
+<p>Nous mesurons l’audience avec GoatCounter, un outil sans cookies qui ne collecte pas de données personnelles permettant de vous identifier.</p>
+<h2>Vos droits</h2>
+<p>Vous pouvez demander l’accès, la rectification ou la suppression de vos données (et de votre compte) en écrivant à <a href="mailto:contact.posologik@gmail.com">contact.posologik@gmail.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).</p>
+</div>
+<p class="mut sm">Dernière mise à jour : 12 décembre 2026.</p>`;$('#lb').onclick=home}
 function medalsView(){window.scrollTo(0,0);const i=lvl(S.xp||0);
  app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>🏅 Mes médailles</h1><p class="mut">${i+1} médaille${i?'s':''} sur ${LV.length} · ${S.xp||0} XP. Chaque niveau atteint débloque un nouveau trophée.</p>${medalGrid()}`;$('#ab').onclick=home}
 const lvl=x=>{let i=0;LV.forEach((l,k)=>{if(x>=l[0])i=k});return i};
 function xpCard(){const x=S.xp||0,i=lvl(x),nx=LV[i+1],cur=LV[i][0],p=nx?Math.round((x-cur)*100/(nx[0]-cur)):100;
- return `<div class="card xpc"><div class="xph"><span class="xmd">${medal(i,true,40)}</span><span class="xpb">Niv. ${i+1}</span><b>${esc(LV[i][1])}</b><span class="mut sm" style="margin-left:auto">${x} XP</span></div><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Progression vers le niveau suivant"><i style="width:${p}%"></i></span><p class="mut sm" style="margin:6px 0 0">${nx?`Encore ${nx[0]-x} XP pour devenir <b>${esc(nx[1])}</b>`:'Niveau maximum atteint : bravo !'}</p><button class="btn alt sm2" id="bMed" style="margin-top:10px">🏅 Mes médailles (${i+1}/${LV.length})</button></div>`}
+ return `<div class="card xpc"><div class="xph"><span class="xmd">${medal(i,true,40)}</span><span class="xpb">Niv. ${i+1}</span><b>${esc(LV[i][1])}</b><span class="mut sm" style="margin-left:auto">${x} XP</span></div><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Progression vers le niveau suivant"><i style="width:${p}%"></i></span><p class="mut sm" style="margin:6px 0 0">${nx?`Encore ${nx[0]-x} XP pour devenir <b>${esc(nx[1])}</b>`:'Niveau maximum atteint : bravo !'}</p><button class="lk" id="bMed" style="margin-top:6px">🏅 Voir mes médailles (${i+1}/${LV.length})</button></div>`}
 function gainXP(n){if(!n)return '';const before=lvl(S.xp||0);S.xp=(S.xp||0)+n;const after=lvl(S.xp);
  return `<span class="xpg">+${n} XP</span>${after>before?`<div class="lvup">${medal(after,true,48)}<br>🎉 Nouvelle médaille ! Niveau ${after+1} atteint : vous êtes maintenant <b>${esc(LV[after][1])}</b> !</div>`:''}`}
 function answer(k,opts,q){const ok=opts[k].ok;
@@ -493,8 +565,12 @@ function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
 /* Accessibilité */
 const root=document.documentElement;
 const applyA=()=>{root.dataset.size=S.size;root.dataset.hc=S.hc;$('#bSize').textContent=['A+','A++','A'][S.size-1];$('#bSize').setAttribute('aria-label','Taille du texte : '+['normale','grande','très grande'][S.size-1]+'. Appuyer pour changer');$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
-function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=window.PKAUTH.current();b.hidden=false;b.innerHTML=`<span class="amd">${medal(lvl(S.xp||0),true,20)}</span>${u?'Mon compte':'Se connecter'}`;b.setAttribute('aria-label',u?'Mon compte Posologik ('+u.email+')':'Se connecter ou créer mon compte Posologik')}
+function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=window.PKAUTH.current();b.hidden=false;b.classList.add('ico');b.setAttribute('aria-label',u?'Mon compte':'Se connecter');b.title=u?'Mon compte':'Se connecter';b.innerHTML=u?`<span class="amd">${medal(lvl(S.xp||0),true,22)}</span>`:`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;b.setAttribute('aria-label',u?'Mon compte Posologik ('+u.email+')':'Se connecter ou créer mon compte Posologik')}
 $('#bAcct').onclick=()=>authView();
+$('#bMenu').onclick=()=>{const m=$('#menu'),o=m.hidden;m.hidden=!o;$('#bMenu').setAttribute('aria-expanded',o)};
+document.addEventListener('click',ev=>{const m=$('#menu');if(!m.hidden&&!m.contains(ev.target)&&ev.target.id!='bMenu'){m.hidden=true;$('#bMenu').setAttribute('aria-expanded',false)}});
+document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>{$('#menu').hidden=true;const k=b.dataset.m;if(k.startsWith('s:')){if(!document.getElementById(k.slice(2)))home();const d=document.getElementById(k.slice(2));if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)}}else if(k=='med')medalsView();else if(k=='err'){if(S.wrong.length)startErrors();else alertMsg('Aucune erreur pour le moment')}else if(k=='seen'){if((S.seen||[]).length)startSeen();else alertMsg('Aucune question vue pour le moment')}else if(k=='avis')avisView();else if(k=='legal')legalView()});
+function alertMsg(t){const p=document.createElement('div');p.className='toast';p.textContent=t;document.body.appendChild(p);setTimeout(()=>p.remove(),2200)}
 $('#bSize').onclick=()=>{S.size=S.size%3+1;save();applyA()};
 $('#bHc').onclick=()=>{S.hc=S.hc?0:1;save();applyA()};
 applyA();

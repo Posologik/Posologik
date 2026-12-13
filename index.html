@@ -468,7 +468,7 @@ function answer(k,opts,q){const ok=opts[k].ok;
 }
 
 function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,daily=run.mode!='train',canAg=run.mode=='train'&&run.again&&!(run.cat=='Mes erreurs'&&!S.wrong.length);
- app.innerHTML=`<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt sm2" data-a="home">← Accueil</button>${canAg?`<button class="btn sm2" data-a="again">Continuer →</button>`:''}</p>
+ app.innerHTML=`<p style="display:flex;gap:8px;justify-content:space-between;align-items:center"><button class="btn alt sm2" data-a="home">← Accueil</button>${canAg?`<button class="btn sm2" data-a="again" style="margin-left:auto">Continuer →</button>`:''}</p>
  <h1>${run.mode=='review'?'Réponses du jour':sc==n?'Bravo : '+sc+'/'+n:'Résultat : '+sc+'/'+n}</h1>
  ${daily?pill(run.res,-1,true):''}
  ${run.mode=='daily'?`<p class="mut">${streak()>1?'🔥 '+streak()+' jours d’affilée, continuez !':'Revenez demain pour 5 nouvelles questions.'}</p>${bonusQ(today())&&S.days[today()].bonus===undefined?`<button class="btn" id="bb" style="background:var(--or)">⭐ Question bonus : délivrable sans ordonnance ?</button>`:''}`:''}

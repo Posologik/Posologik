@@ -389,12 +389,12 @@ function avisSummary(){const n=AVIS.length,avg=k=>{const v=AVIS.map(a=>+a[k]).fi
 function startBonus(){const q=bonusQ(today());if(!q)return home();run={mode:'bonus',qs:[q],res:[],picks:[],i:0};quiz()}
 
 function startDaily(){const d=today();S.days[d]=S.days[d]||{res:[],picks:[]};const T=S.days[d];if(!T.ids)T.ids=dayQs(d).map(q=>q.id);run={mode:'daily',qs:dayQs(d),res:T.res,picks:T.picks,i:T.res.length};quiz()}
-function _startTrain(c){run={mode:'train',cat:c,qs:shuffle(ALL.filter(q=>q.c==c),rng(Date.now())).slice(0,5),res:[],picks:[],i:0};quiz()}
+function _startTrain(c,ex){ex=ex||[];const all=ALL.filter(q=>q.c==c),fresh=all.filter(q=>!ex.includes(q.id)),pool=fresh.length>=5?fresh:all;run={mode:'train',cat:c,qs:shuffle(pool,rng(Date.now())).slice(0,5),res:[],picks:[],i:0,ex};run.again=()=>startTrain(c,ex.concat(run.qs.map(q=>q.id)));quiz()}
 function _startErrors(){const qs=S.wrong.map(id=>BYID[id]).filter(Boolean);if(!qs.length){app.innerHTML=`<h1>Aucune erreur à revoir</h1><p class="mut">Tout est acquis pour l’instant.</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=home;return}run={mode:'train',cat:'Mes erreurs',qs:qs.slice(0,5),res:[],picks:[],i:0};quiz()}
 function _startSeen(){const pool=(S.seen||[]).map(id=>BYID[id]).filter(Boolean);if(!pool.length)return home();run={mode:'train',cat:'Questions déjà vues',qs:shuffle(pool,rng(Date.now())).slice(0,5),res:[],picks:[],i:0};quiz()}
 const isLog=()=>!!(window.PKAUTH&&window.PKAUTH.current());
 const gate=fn=>(...x)=>isLog()?fn(...x):lockView();
-const startTrain=gate(_startTrain),startErrors=gate(_startErrors),startSeen=gate(_startSeen);
+const startTrain=gate(_startTrain),startErrors=gate((...x)=>{_startErrors(...x);if(run&&run.mode=='train')run.again=()=>S.wrong.length?startErrors():home()}),startSeen=gate((...x)=>{_startSeen(...x);if(run&&run.mode=='train')run.again=()=>startSeen()});
 function lockView(){window.scrollTo(0,0);app.innerHTML=`<div class="lockv"><div class="lic" aria-hidden="true">🔒</div><h1>Réservé aux membres</h1><p class="mut">L’entraînement est inclus avec ton compte gratuit. Le quiz du jour reste ouvert à tous.</p><ul class="lkl"><li>🎯 S’entraîner par thème, sans limite</li><li>🔁 Refaire tes questions ratées et déjà vues</li><li>🏅 Garder tes XP, ton niveau et tes médailles</li><li>📱 Retrouver ta progression sur tous tes appareils</li></ul><button class="btn" id="lkJoin">Créer mon compte gratuit</button><button class="btn alt" id="lkBack">Retour à l’accueil</button></div>`;$('#lkJoin').onclick=()=>authView();$('#lkBack').onclick=home}
 function startDay(dd){const X=S.days[dd];const ids=(X&&X.ids)||(DATA.jours[wIdx(dd)]||[]);const qs=ids.map(id=>BYID[id]).filter(Boolean);if(!qs.length)return home();run={mode:'train',cat:'Journée du '+JOURS[wIdx(dd)]+' (rejouée)',qs,res:[],picks:[],i:0};quiz()}
 
@@ -467,16 +467,17 @@ function answer(k,opts,q){const ok=opts[k].ok;
  $('#nx').onclick=()=>{run.i++;run.mode=='bonus'?home():last?result():quiz()};
 }
 
-function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,daily=run.mode!='train';
- app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p>
+function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,daily=run.mode!='train',canAg=run.mode=='train'&&run.again&&!(run.cat=='Mes erreurs'&&!S.wrong.length);
+ app.innerHTML=`<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt sm2" data-a="home">← Accueil</button>${canAg?`<button class="btn sm2" data-a="again">Continuer →</button>`:''}</p>
  <h1>${run.mode=='review'?'Réponses du jour':sc==n?'Bravo : '+sc+'/'+n:'Résultat : '+sc+'/'+n}</h1>
  ${daily?pill(run.res,-1,true):''}
  ${run.mode=='daily'?`<p class="mut">${streak()>1?'🔥 '+streak()+' jours d’affilée, continuez !':'Revenez demain pour 5 nouvelles questions.'}</p>${bonusQ(today())&&S.days[today()].bonus===undefined?`<button class="btn" id="bb" style="background:var(--or)">⭐ Question bonus : délivrable sans ordonnance ?</button>`:''}`:''}
  ${run.qs.map((q,i)=>`<div class="card" style="margin:12px 0;border-left:6px solid var(--${run.res[i]?'ok':'ko'})"><span class="tag ${q.c=='Actualité'?'actu':''}">${esc(q.c)}${q.org?' '+esc(q.org):''}</span>
  <p style="font-weight:700;margin:8px 0">${run.res[i]?'✓':'✗'} ${esc(q.q)}</p>${run.res[i]?'':`<p class="sm" style="margin:0 0 6px;color:var(--ko)">Votre réponse : ${esc(run.picks[i]||'')}</p>`}<p style="margin:0 0 6px"><b>Bonne réponse :</b> ${esc(good(q))}</p><p class="mut sm" style="margin:0">${esc(q.w)}</p>${q.tip?`<div class="tip sm"><b>Au comptoir :</b> ${esc(q.tip)}</div>`:''}${srcBox(q)}${editLink(q)}${flagBox(q)}</div>`).join('')}
- <div class="row">${S.wrong.length?`<button class="btn" data-a="errors">Retravailler mes erreurs (${S.wrong.length})</button>`:''}<button class="btn alt" data-a="home">Retour à l’accueil</button></div>`;
+ ${canAg?`<button class="btn" data-a="again" style="width:100%;margin:6px 0 4px">Continuer → 5 nouvelles questions</button>`:''}<div class="row">${S.wrong.length?`<button class="btn" data-a="errors">Retravailler mes erreurs (${S.wrong.length})</button>`:''}<button class="btn alt" data-a="home">Retour à l’accueil</button></div>`;
  app.querySelectorAll('[data-a="home"]').forEach(b=>b.onclick=home);
  const e=app.querySelector('[data-a="errors"]');if(e)e.onclick=startErrors;
+ app.querySelectorAll('[data-a="again"]').forEach(b=>b.onclick=()=>run.again());
  const bb=$('#bb');if(bb)bb.onclick=startBonus;
  bindFlags(app);
 }

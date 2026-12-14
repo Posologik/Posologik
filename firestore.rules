@@ -103,6 +103,59 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
+    // ---------- Classement des meilleurs joueurs (classement/{uid}) ----------
+    // Un document public par joueur : pseudo (p, clé k), dernier jour joué (j, en jours
+    // depuis le 1er janvier 1970), points de ce jour (jp) et un compteur par période :
+    // w<lundi>, m<aaaamm>, q<aaaat>, s<aaaas>, y<aaaa>. Garder ce calcul identique à perKeys() de js/app.js.
+    // Le quiz étant corrigé dans le navigateur, on ne peut pas prouver les points :
+    // on les plafonne à 6 par jour (5 questions + bonus), jour courant seulement, sans retour en arrière.
+    // Visible et ouvert à partir du lundi 21 décembre 2026, 6h00 heure de Paris (5h00 UTC).
+    function rankOpen() {
+      return request.time >= timestamp.date(2026, 12, 21) + duration.value(5, 'h');
+    }
+
+    function rankKeys(j) {
+      let t = timestamp.value(j * 86400000);
+      let y = t.year();
+      let m = t.month();
+      return ['w' + string(j - (j + 3) % 7), 'm' + string(y * 100 + m),
+              'q' + string(y * 10 + (m + 2) / 3), 's' + string(y * 10 + (m + 5) / 6),
+              'y' + string(y)];
+    }
+
+    function rankAdds(n, o, K, d) {
+      return n.get(K[0], -1) == o.get(K[0], 0) + d
+        && n.get(K[1], -1) == o.get(K[1], 0) + d
+        && n.get(K[2], -1) == o.get(K[2], 0) + d
+        && n.get(K[3], -1) == o.get(K[3], 0) + d
+        && n.get(K[4], -1) == o.get(K[4], 0) + d;
+    }
+
+    function rankWrite(uid) {
+      let n = request.resource.data;
+      let o = resource == null ? {} : resource.data;
+      let day = request.time.toMillis() / 86400000;
+      let oj = o.get('j', 0);
+      let prev = (n.get('j', -1) == oj) ? o.get('jp', 0) : 0;
+      return isOwner(uid)
+        && rankOpen()
+        && n.j is int && n.jp is int
+        && n.j >= 20808 && n.j >= oj && n.j >= day - 1 && n.j <= day + 1
+        && n.jp >= prev && n.jp <= 6
+        && n.k is string && n.k.matches('^[a-z0-9]{1,16}$')
+        && get(/databases/$(database)/documents/pseudos/$(n.k)).data.uid == request.auth.uid
+        && n.p == get(/databases/$(database)/documents/pseudos/$(n.k)).data.p
+        && n.diff(o).affectedKeys().hasOnly(['p', 'k', 'j', 'jp'].concat(rankKeys(n.j)))
+        && rankAdds(n, o, rankKeys(n.j), n.jp - prev);
+    }
+
+    match /classement/{uid} {
+      allow get: if isOwner(uid) || rankOpen();
+      allow list: if rankOpen() && request.query.limit <= 10;
+      allow create, update: if rankWrite(uid);
+      allow delete: if isOwner(uid) || isEditor();
+    }
+
     // Tout le reste est fermé.
   }
 }

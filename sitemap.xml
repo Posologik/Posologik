@@ -4,4 +4,8 @@
     <loc>https://posologik.fr/</loc>
     <changefreq>daily</changefreq>
   </url>
+  <url>
+    <loc>https://posologik.fr/a-propos.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

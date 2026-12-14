@@ -5,7 +5,9 @@ Deux commandes :
 
   python3 scripts/planning.py verifier
       Vérifie questions.json (et flash.json) : ids uniques, ids du planning
-      existants, pas de doublon dans la semaine, champs obligatoires, etc.
+      existants, pas de doublon dans la semaine, champs obligatoires, et les
+      critères de la tâche « questions de la semaine » (voir CRITÈRES ci-dessous).
+      Les erreurs bloquent (code de sortie 1), les avertissements non.
 
   python3 scripts/planning.py generer 2026-12-21
       Remplace la semaine de questions.json par celle qui commence au lundi
@@ -20,6 +22,24 @@ Règles du planning (mêmes que les semaines précédentes) :
   - aucun id ne revient deux fois dans la semaine ;
   - on évite de répéter un même thème dans la semaine quand c'est possible.
 Le tirage est déterministe : le même lundi donne toujours le même planning.
+
+CRITÈRES vérifiés (repris de la tâche programmée « questions de la semaine ») :
+  erreurs
+  - 7 jours de 5 questions, exactement 2 actualités et 3 fiches par jour,
+    35 ids uniques ; 7 bonus oui/non, au moins 3 « oui » et 3 « non » ;
+  - au plus 4 questions res:true programmées pour la première fois parmi les 21 fiches ;
+  - « prog » contient le lundi pour chaque question programmée, et seulement elles ;
+  - QCM programmés : exactement 4 propositions ;
+  - actualités : org ANSM ou HAS, date « d » valide, titre « t » ;
+  - lien « u » seulement en https:// ;
+  - ids : a… = actualité, b… = bonus oui/non, pas deux questions au texte identique.
+  avertissements
+  - actualités de la semaine plus vieilles que 60 jours, ou déjà programmées ;
+  - semaine sans mélange ANSM / HAS ;
+  - question qui parle de posologie sans c:"Posologie".
+  restent à vérifier à la main : médicaments commercialisés en France,
+  exactitude des faits, bonne réponse en premier, question équivalente
+  formulée autrement.
 """
 import argparse
 import datetime as dt
@@ -35,6 +55,8 @@ FLASH = RACINE / "flash.json"
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
         "août", "septembre", "octobre", "novembre", "décembre"]
 ACTU = "Actualité"
+ORGS = {"ANSM", "HAS"}
+ACTU_MAX_JOURS = 60
 POSO = "Posologie"
 
 
@@ -72,6 +94,10 @@ def est_qcm(q):
     return isinstance(q.get("o"), list) and len(q["o"]) >= 2
 
 
+def est_qcm4(q):
+    return isinstance(q.get("o"), list) and len(q["o"]) == 4
+
+
 def est_bonus(q):
     return q.get("yn") is True and isinstance(q.get("ans"), bool)
 
@@ -79,16 +105,16 @@ def est_bonus(q):
 # ---------------------------------------------------------------- vérification
 
 def verifier(data, flash=None):
-    """Renvoie la liste des erreurs (vide si tout va bien)."""
-    err = []
+    """Renvoie (erreurs, avertissements)."""
+    err, avert = [], []
     for cle in ("semaine", "lundi", "maj", "jours", "bonus", "questions"):
         if cle not in data:
             err.append(f"clé « {cle} » absente")
     if err:
-        return err
+        return err, avert
 
     qs = data["questions"]
-    par_id = {}
+    par_id, textes = {}, {}
     for i, q in enumerate(qs):
         qid = q.get("id")
         if not qid:
@@ -105,6 +131,28 @@ def verifier(data, flash=None):
         prog = q.get("prog", [])
         if not isinstance(prog, list) or len(set(prog)) != len(prog):
             err.append(f"{qid} : « prog » invalide ou avec doublons")
+        if q.get("u") and not str(q["u"]).startswith("https://"):
+            err.append(f"{qid} : lien « u » qui ne commence pas par https://")
+        if qid.startswith("a") and q.get("c") != ACTU:
+            err.append(f"{qid} : id en a… mais c n'est pas « {ACTU} »")
+        if qid.startswith("b") and not est_bonus(q):
+            err.append(f"{qid} : id en b… mais pas une question oui/non")
+        if q.get("c") == ACTU:
+            if q.get("org") not in ORGS:
+                err.append(f"{qid} : actualité sans org ANSM ou HAS")
+            if not q.get("t"):
+                err.append(f"{qid} : actualité sans titre « t »")
+            try:
+                dt.date.fromisoformat(q.get("d", ""))
+            except (TypeError, ValueError):
+                err.append(f"{qid} : actualité sans date « d » valide")
+        texte = " ".join(str(q.get("q", "")).lower().split())
+        if texte in textes:
+            err.append(f"{qid} : même texte que {textes[texte]}")
+        textes.setdefault(texte, qid)
+        if (q.get("c") not in (POSO, ACTU) and not q.get("yn")
+                and "posologie" in f"{q.get('q', '')} {q.get('th', '')}".lower()):
+            avert.append(f"{qid} : parle de posologie mais c = « {q.get('c')} »")
 
     # Lundi et libellé de la semaine
     try:
@@ -127,13 +175,14 @@ def verifier(data, flash=None):
     for n, jour in enumerate(jours):
         if len(jour) != 5:
             err.append(f"jour {n + 1} : {len(jour)} questions au lieu de 5")
-        if not any(par_id.get(i, {}).get("c") == ACTU for i in jour):
-            err.append(f"jour {n + 1} : aucune actualité")
+        nb_actus = sum(par_id.get(i, {}).get("c") == ACTU for i in jour)
+        if nb_actus != 2:
+            err.append(f"jour {n + 1} : {nb_actus} actualité(s) au lieu de 2")
         for qid in jour:
             if qid not in par_id:
                 err.append(f"jour {n + 1} : id inconnu {qid}")
-            elif not est_qcm(par_id[qid]):
-                err.append(f"jour {n + 1} : {qid} n'est pas un QCM")
+            elif not est_qcm4(par_id[qid]):
+                err.append(f"jour {n + 1} : {qid} n'a pas exactement 4 propositions")
             if qid in vus:
                 err.append(f"{qid} programmé deux fois (jours {vus[qid]} et {n + 1})")
             vus[qid] = n + 1
@@ -145,6 +194,29 @@ def verifier(data, flash=None):
         if qid in vus:
             err.append(f"{qid} programmé deux fois dans la semaine")
         vus[qid] = f"bonus {n + 1}"
+    reponses = [par_id[i]["ans"] for i in bonus if i in par_id and est_bonus(par_id[i])]
+    if reponses and min(reponses.count(True), reponses.count(False)) < 3:
+        err.append(f"bonus déséquilibrés : {reponses.count(True)} oui / {reponses.count(False)} non")
+
+    fiches = [par_id[i] for j in jours for i in j if i in par_id and par_id[i].get("c") != ACTU]
+    actus = [par_id[i] for j in jours for i in j if i in par_id and par_id[i].get("c") == ACTU]
+    nouvelles_res = [q["id"] for q in fiches
+                     if q.get("res") and [p for p in q.get("prog", []) if p != data["lundi"]] == []]
+    if len(nouvelles_res) > 4:
+        err.append(f"{len(nouvelles_res)} questions res:true programmées pour la 1re fois "
+                   f"(4 au plus) : {', '.join(nouvelles_res)}")
+    if lundi and actus:
+        if len({q.get("org") for q in actus}) < 2:
+            avert.append("actualités de la semaine sans mélange ANSM / HAS")
+        for q in actus:
+            try:
+                age = (lundi - dt.date.fromisoformat(q.get("d", ""))).days
+            except (TypeError, ValueError):
+                continue
+            if age > ACTU_MAX_JOURS:
+                avert.append(f"{q['id']} : actualité vieille de {age} jours ({q['d']})")
+            if [p for p in q.get("prog", []) if p < data["lundi"]]:
+                avert.append(f"{q['id']} : actualité déjà programmée une semaine précédente")
 
     # Cohérence du champ prog avec la semaine en cours
     if lundi:
@@ -162,7 +234,7 @@ def verifier(data, flash=None):
                 err.append(f"flash.json : l'id {x['id']} existe déjà dans questions.json")
             if not est_qcm(x):
                 err.append(f"flash.json : {x.get('id')} sans réponses « o »")
-    return err
+    return err, avert
 
 
 # ---------------------------------------------------------------- génération
@@ -186,8 +258,14 @@ def generer(data, lundi):
 
     pris, themes = set(), set()
 
+    nouvelles_res = []
+
+    def nouvelle_res(q):
+        return q.get("res") and not [p for p in q.get("prog", []) if p < iso]
+
     def choisir(candidats, nb):
-        restants = [q for q in candidats if q["id"] not in pris]
+        restants = [q for q in candidats if q["id"] not in pris
+                    and not (nouvelle_res(q) and len(nouvelles_res) >= 4)]
         rnd.shuffle(restants)
         out = []
         # Par ancienneté (jamais programmées d'abord, puis les plus anciennes) ;
@@ -201,6 +279,10 @@ def generer(data, lundi):
                     th = q.get("th") or q["c"]
                     if q["id"] in pris or (varie and th in themes):
                         continue
+                    if nouvelle_res(q) and q["c"] != ACTU and not q.get("yn"):
+                        if len(nouvelles_res) >= 4:
+                            continue
+                        nouvelles_res.append(q["id"])
                     out.append(q)
                     pris.add(q["id"])
                     themes.add(th)
@@ -208,12 +290,15 @@ def generer(data, lundi):
             sys.exit(f"Pas assez de questions disponibles ({len(out)}/{nb}).")
         return [q["id"] for q in out]
 
-    qcm = [q for q in qs if est_qcm(q)]
+    qcm = [q for q in qs if est_qcm4(q)]
     actus = choisir([q for q in qcm if q["c"] == ACTU], 14)
     poso = choisir([q for q in qcm if q["c"] == POSO], 7)
     fiches = choisir([q for q in qcm if q["c"] not in (ACTU, POSO) and q["id"].startswith("f")], 7)
     meds = choisir([q for q in qcm if q["c"] not in (ACTU, POSO) and q["id"].startswith("m")], 7)
-    bonus = choisir([q for q in qs if est_bonus(q)], 7)
+    oui = rnd.random() < 0.5
+    bonus = (choisir([q for q in qs if est_bonus(q) and q["ans"] is oui], 4)
+             + choisir([q for q in qs if est_bonus(q) and q["ans"] is not oui], 3))
+    rnd.shuffle(bonus)
 
     jours = [[actus[2 * j], actus[2 * j + 1], poso[j], fiches[j], meds[j]] for j in range(7)]
 
@@ -262,7 +347,9 @@ def main():
         data = generer(data, a.lundi)
         print(resume(data))
 
-    err = verifier(data, flash)
+    err, avert = verifier(data, flash)
+    if avert:
+        print(f"\n⚠ {len(avert)} avertissement(s) :", *avert, sep="\n  - ")
     if err:
         print(f"\n✗ {len(err)} problème(s) :", *err, sep="\n  - ")
         sys.exit(1)
@@ -270,7 +357,7 @@ def main():
         ecrire(QUESTIONS, data)
         print(f"\n✓ questions.json mis à jour pour la semaine du {data['lundi']}.")
     else:
-        print("\n✓ JSON valide : ids uniques, planning complet, pas de doublon.")
+        print("\n✓ JSON valide : critères de la semaine respectés.")
 
 
 if __name__ == "__main__":

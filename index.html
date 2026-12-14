@@ -68,6 +68,10 @@ button,textarea{font:inherit;color:inherit}
 .top .brand small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .tools{flex:none}
 .tb.acct.ico{padding:0;width:44px;justify-content:center}
+.acct.ico.wp{width:auto;padding:0 10px 0 8px;gap:6px}.psd{font-size:.82em;font-weight:700;max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:380px){.psd{max-width:5.5em}}
+.hey{margin:0 0 6px;font-size:1.35em;font-weight:600;color:var(--mut)}.hey b{color:var(--ink);font-weight:800}
+.psm{position:fixed;inset:0;background:rgba(5,15,35,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.psm .card{max-width:420px;width:100%;margin:0}
 .acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:1.05em;padding:16px 18px;background:var(--card);border:1px solid var(--bd);border-radius:18px;min-height:44px}
 .acc>summary::-webkit-details-marker{display:none}
 .acc>summary::after{content:'▾';transition:transform .2s;color:var(--mut)}
@@ -256,7 +260,7 @@ async function pushCloud(){const r=progRef();if(!r)return;try{await r.set({s:JSO
 function mergeProg(R){if(!R||typeof R!='object')return;const newer=(R.t||0)>(S.t||0);const A=newer?R:S,B=newer?S:R;
  const days=Object.assign({},A.days||{});Object.entries(B.days||{}).forEach(([k,v])=>{const a=days[k];if(!a||(!a.done&&(v.done||((v.res||[]).length>(a.res||[]).length))))days[k]=v});
  const flags=[...(A.flags||[]),...(B.flags||[])].filter((f,i,arr)=>arr.findIndex(g=>g.t==f.t&&g.qid==f.qid)==i);
- S=Object.assign(S,{days,wrong:Array.isArray(A.wrong)?A.wrong:[],seen:[...new Set([...(A.seen||[]),...(B.seen||[])])],flags,t:Math.max(R.t||0,S.t||0),xp:Math.max(A.xp||0,B.xp||0),xpIds:[...new Set([...(A.xpIds||[]),...(B.xpIds||[])])]})}
+ S=Object.assign(S,{days,wrong:Array.isArray(A.wrong)?A.wrong:[],seen:[...new Set([...(A.seen||[]),...(B.seen||[])])],flags,t:Math.max(R.t||0,S.t||0),xp:Math.max(A.xp||0,B.xp||0),pseudo:A.pseudo||B.pseudo||'',xpIds:[...new Set([...(A.xpIds||[]),...(B.xpIds||[])])]})}
 async function pullCloud(){const r=progRef();if(!r)return;try{const s=await r.get();const v=s&&(typeof s.data=='function'?s.data():s);if(v&&v.s){let R=null;try{R=JSON.parse(v.s)}catch(e){}if(R){R.t=v.t||R.t;mergeProg(R)}}CLOUD='ok';try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}await pushCloud()}catch(e){CLOUD='err'}showCloud()}
 function showCloud(){const el=document.getElementById('cloud');if(el)el.innerHTML=cloudMsg()}
 function cloudMsg(){return CLOUD=='ok'?'☁️ Progression sauvegardée sur votre compte Posologik : retrouvez-la sur tous vos appareils.':CLOUD=='err'?'⚠️ Sauvegarde en ligne indisponible pour le moment : votre progression reste enregistrée sur cet appareil.':'📱 Progression enregistrée sur cet appareil seulement.'}
@@ -312,13 +316,14 @@ function bindFlags(root){root.querySelectorAll('[data-edit]').forEach(b=>b.oncli
   f.innerHTML=`<p class="sm" style="color:var(--or);margin:6px 0">🚩 Merci ! ${ok?'Votre signalement a été transmis à l’équipe Posologik.':'Signalement enregistré sur cet appareil (envoi indisponible ici).'} La question sera revérifiée.</p>`}}})}
 async function sendFlag(it){if(!DB||!UID)return false;try{const ref=DB.doc('errata/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}const items=((cur&&cur.items)||[]).concat([it]).slice(-200);await ref.set({items,maj:it.t});return true}catch(e){return false}}
 
+function hello(){const u=window.PKAUTH&&window.PKAUTH.current&&window.PKAUTH.current();if(!u)return'';if(S.pseudo)return`<p class="hey">Bonjour <b>${esc(S.pseudo)}</b> 👋</p>`;return`<p class="hey"><button class="lk" data-a="setps">😎 Choisis ton pseudo</button> pour personnaliser ton profil</p>`}
 function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),st=T?T.res:[],done=!!(T&&T.done),sc=score(st);
  const tot=Object.values(S.days).filter(x=>x.done),good=tot.reduce((a,x)=>a+score(x.res),0),all=tot.length*5;
  const mon=d-wIdx(d);let wk='';for(let i=0;i<7;i++){const dd=mon+i,X=S.days[dd],dn=X&&X.done;wk+=`<button class="wd ${dn?cls(X.res):''} ${dd==d?'now':''}" data-day="${dd}" ${dn?`aria-label="Rejouer les questions du ${JOURS[i]}"`:'disabled'}>${JOURS[i].slice(0,3)}<div class="mini">${[0,1,2,3,4].map(k=>`<s class="${X&&X.res[k]===true?'k':X&&X.res[k]===false?'x':''}"></s>`).join('')}</div>${dn?score(X.res)+'/5':dd>d?'':'–'}<br>${X&&X.bonus===true?'⭐':X&&X.bonus===false?'☆':'&nbsp;'}</button>`}
  const bq=bonusQ(d),bd=T?T.bonus:undefined;
  const bonusCard=bq&&done?(bd===undefined?`<div class="card" style="margin-top:12px;border:2px dashed var(--or)"><b>⭐ Question bonus</b><p class="mut sm" style="margin:4px 0 0">Délivrable sans ordonnance : oui ou non ? Elle ne compte pas dans le pilulier.</p><button class="btn" data-a="bonus" style="background:var(--or)">Jouer la question bonus</button></div>`:`<p class="sm" style="margin:10px 0 0">${bd?'⭐ Bonus du jour réussi !':'☆ Bonus du jour manqué : vous ferez mieux demain.'}</p>`):'';
  const news=ALL.filter(q=>q.c=='Actualité').sort((a,b)=>b.d.localeCompare(a.d));
- app.innerHTML=`<h1>${done?(sc==5?'Sans faute aujourd’hui !':'C’est fait pour aujourd’hui'):'Vos 5 questions du '+JOURS[wIdx(d)]}</h1>
+ app.innerHTML=`${hello()}<h1>${done?(sc==5?'Sans faute aujourd’hui !':'C’est fait pour aujourd’hui'):'Vos 5 questions du '+JOURS[wIdx(d)]}</h1>
  <p class="mut">${fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})} · actu, posologie, conseils… · environ 3 minutes</p>
  ${(()=>{const fl=flashId(d),F=fl&&BYID[fl];if(!F)return '';const inDay=dayQs(d).some(q=>q.id==fl);return `<div class="flashb"><span class="z" aria-hidden="true">⚡</span><div><b>L’Actu-Flash</b> <span class="sm mut">· ${esc(F.org||'')} · ${fdate(F.d)}</span><br>${esc(F.t||F.q)}${inDay?'<br><span class="sm mut">Elle ouvre votre quiz du jour.</span>':''}</div>${inDay?'':'<button class="btn sm2" data-a="flash">Jouer</button>'}</div>`})()}
  ${pill(st,done?-1:st.length,done)}
@@ -353,7 +358,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  if(a('acct'))a('acct').onclick=authView;
  if(a('logout'))a('logout').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};
  if(a('err2'))a('err2').onclick=startErrors;
- if(a('join'))a('join').onclick=()=>authView();if(a('join2'))a('join2').onclick=()=>authView();
+ if(a('join'))a('join').onclick=()=>authView();if(a('setps'))a('setps').onclick=()=>{authView();setTimeout(()=>{const i=$('#psIn');if(i){i.scrollIntoView({block:'center'});i.focus()}},60)};if(a('join2'))a('join2').onclick=()=>authView();
  if(a('seen'))a('seen').onclick=startSeen;
  if(a('bank'))a('bank').onclick=bankView;
  if(a('flash'))a('flash').onclick=()=>{const F=BYID[flashId(d)];if(F){run={mode:'train',cat:'L’Actu-Flash',qs:[F],res:[],picks:[],i:0};quiz()}};
@@ -547,11 +552,22 @@ function editView(id,back){window.scrollTo(0,0);const q=id?BYID[id]:null;const i
 function acctBar(){if(!window.PKAUTH)return '';const u=window.PKAUTH.current();
  return u?`<p class="sm mut" style="margin:0 0 12px">Connecté : <b>${esc(u.email)}</b> · <button class="lk" data-a="logout">Se déconnecter</button></p>`:`<p style="margin:0 0 12px"><button class="btn alt sm2" data-a="acct">👤 Se connecter ou créer mon compte Posologik</button></p>`}
 function authErr(e){const c=(e&&e.code)||'';return c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Adresse ou mot de passe incorrect.':c.includes('email-already-in-use')?'Un compte existe déjà avec cette adresse : connectez-vous.':c.includes('weak-password')?'Mot de passe trop court : 6 caractères minimum.':c.includes('invalid-email')?'Adresse email invalide.':c.includes('popup-closed')?'Fenêtre de connexion fermée.':c.includes('too-many-requests')?'Trop de tentatives : réessayez dans quelques minutes.':'La connexion a échoué. Réessayez.'}
+const BADW=['con','conne','connard','connasse','pute','putain','salope','encule','enculé','merde','bite','couille','nique','niquer','pd','pede','pédé','batard','bâtard','fdp','ntm','nazi','hitler','negro','nègre','sexe','porn','admin','posologik','moderateur','modérateur'];
+function pseudoErr(v){if(v.length<3)return'3 caractères minimum.';if(v.length>16)return'16 caractères maximum.';if(!/^[A-Za-zÀ-ÖØ-öø-ÿ0-9_.-]+$/.test(v))return'Lettres, chiffres, point, tiret et _ uniquement (pas d’espace).';const n=v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[0-9_.-]/g,'');if(BADW.some(w=>{const x=w.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return n==x||(x.length>3&&n.includes(x))}))return'Ce pseudo n’est pas autorisé.';return''}
+function pseudoBox(){return`<div class="card" id="psBox"><h2 style="margin-top:0">😎 Mon pseudo</h2><p class="mut sm" style="margin-top:0">Il s’affiche à côté de ta médaille. Évite ton nom complet.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="psIn" maxlength="16" autocomplete="nickname" placeholder="ex. Potard_du_74" value="${esc(S.pseudo||'')}" style="flex:1;min-width:160px;min-height:44px;border-radius:12px;border:1px solid var(--bd);padding:0 12px;font:inherit;background:var(--card);color:inherit" aria-label="Pseudo"><button class="btn" id="psOk" style="margin:0">Enregistrer</button></div><p class="sm" id="psMsg" role="status" style="margin:8px 0 0"></p></div>`}
+function askPseudo(){const u=window.PKAUTH&&window.PKAUTH.current&&window.PKAUTH.current();if(!u||S.pseudo||document.querySelector('.psm'))return;try{if(sessionStorage.getItem('psLater'))return}catch(e){}
+ const w=document.createElement('div');w.className='psm';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Choisis ton pseudo');
+ w.innerHTML=`<div class="card"><h2 style="margin-top:0">😎 Nouveau : choisis ton pseudo</h2><p class="mut sm" style="margin-top:0">Il personnalise ton profil Posologik. Évite ton nom complet.</p><input id="psIn" maxlength="16" autocomplete="nickname" placeholder="ex. Potard_du_74" style="width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid var(--bd);padding:0 12px;font:inherit;background:var(--card);color:inherit" aria-label="Pseudo"><p class="sm" id="psMsg" role="status" style="margin:8px 0"></p><div style="display:flex;gap:8px"><button class="btn alt" id="psLater" style="margin:0;flex:1">Plus tard</button><button class="btn" id="psOk" style="margin:0;flex:1">Valider</button></div></div>`;
+ document.body.appendChild(w);bindPseudo(()=>{w.remove();try{home()}catch(e){}});$('#psLater').onclick=()=>{try{sessionStorage.setItem('psLater','1')}catch(e){}w.remove()};setTimeout(()=>{const i=$('#psIn');if(i)i.focus()},50)}
+const psKey=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+/* Réserve le pseudo pour ce compte. 'pris' = déjà utilisé par un autre ; 'ok' = réservé ; 'hors' = vérification impossible (règles Firebase absentes) */
+async function claimPseudo(v,old){if(!DB||!UID)return'hors';const k=psKey(v);if(!k)return'pris';try{const d=await DB.doc('pseudos/'+k).get();const x=d&&(typeof d.data=='function'?d.data():d);if(x&&x.uid&&x.uid!==UID)return'pris';await DB.doc('pseudos/'+k).set({uid:UID,p:v,t:new Date().toISOString()});if(old&&psKey(old)!==k){try{await DB.doc('pseudos/'+psKey(old)).delete()}catch(e){}}return'ok'}catch(e){return'hors'}}
+function bindPseudo(done){const i=$('#psIn'),b=$('#psOk'),m=$('#psMsg');if(!i)return;const go=()=>{const v=i.value.trim();const e=pseudoErr(v);if(e){m.style.color='var(--ko)';m.textContent=e;return}b.disabled=true;m.style.color='var(--mut)';m.textContent='Vérification…';claimPseudo(v,S.pseudo).then(r=>{b.disabled=false;if(r=='pris'){m.style.color='var(--ko)';m.textContent='Ce pseudo est déjà pris. Essaie une variante, par exemple en ajoutant un chiffre.';return}S.pseudo=v;save();try{acctBtn()}catch(x){}m.style.color='var(--ok)';m.textContent='✅ Pseudo enregistré : '+v;if(done)setTimeout(done,600)})};b.onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()}}
 function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
  const cu=window.PKAUTH.current();
  if(cu){app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
  <div class="card"><p style="margin-top:0">Connecté avec <b>${esc(cu.email)}</b>.</p><p class="mut sm">${CLOUD=='ok'?'☁️ Votre progression est sauvegardée sur votre compte et vous suit sur tous vos appareils.':'Votre progression se synchronise avec votre compte.'}</p>
- <button class="btn alt" id="alo">Se déconnecter</button></div><h2>🏅 Mes médailles</h2>${medalGrid()}`;
+ <button class="btn alt" id="alo">Se déconnecter</button></div>${pseudoBox()}<h2>🏅 Mes médailles</h2>${medalGrid()}`;bindPseudo();
  $('#ab').onclick=home;$('#alo').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};return}
  app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
  <p class="mut">Facultatif : il sert à retrouver votre progression (série, semaine, erreurs) sur votre téléphone et votre ordinateur.</p>
@@ -577,7 +593,7 @@ function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
 /* Accessibilité */
 const root=document.documentElement;
 const applyA=()=>{root.dataset.size=S.size;root.dataset.hc=S.hc;$('#bSize').textContent=['A+','A++','A'][S.size-1];$('#bSize').setAttribute('aria-label','Taille du texte : '+['normale','grande','très grande'][S.size-1]+'. Appuyer pour changer');$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
-function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=window.PKAUTH.current();b.hidden=false;b.classList.add('ico');b.setAttribute('aria-label',u?'Mon compte':'Se connecter');b.title=u?'Mon compte':'Se connecter';b.innerHTML=u?`<span class="amd">${medal(lvl(S.xp||0),true,22)}</span>`:`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;b.setAttribute('aria-label',u?'Mon compte Posologik ('+u.email+')':'Se connecter ou créer mon compte Posologik')}
+function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=window.PKAUTH.current();b.hidden=false;b.classList.add('ico');b.setAttribute('aria-label',u?'Mon compte':'Se connecter');b.title=u?'Mon compte':'Se connecter';b.innerHTML=u?`<span class="amd">${medal(lvl(S.xp||0),true,22)}</span>`:`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;b.setAttribute('aria-label',u?'Mon compte Posologik ('+u.email+')':'Se connecter ou créer mon compte Posologik');if(u)setTimeout(askPseudo,400)}
 $('#bAcct').onclick=()=>authView();
 document.querySelectorAll('.gohome').forEach(el=>{el.onclick=()=>{$('#menu').hidden=true;home()};el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();home()}}});
 $('#bMenu').onclick=()=>{const m=$('#menu'),o=m.hidden;m.hidden=!o;$('#bMenu').setAttribute('aria-expanded',o)};
@@ -595,6 +611,7 @@ Promise.all([fetch('questions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 
   try{UID=await us.id()}catch(e){refreshView();return}
   try{CANEDIT=!!(await us.canEdit())}catch(e){}
   await pullCloud();
+  if(S.pseudo){claimPseudo(S.pseudo).then(r=>{if(r=='pris'){S.pseudo='';save();try{sessionStorage.removeItem('psLater')}catch(e){}try{refreshView();askPseudo()}catch(e){}}})}
   try{const snap=await db.collection('errata').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));RECEIVED=out}catch(e){}
   try{const snap=await db.collection('avis').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));AVIS=out}catch(e){}
   if(!run&&!$('#f_send'))home();

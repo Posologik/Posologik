@@ -1,0 +1,108 @@
+rules_version = '2';
+
+// Règles Firestore de Posologik.
+// Déploiement : voir FIREBASE.md (firebase deploy --only firestore:rules).
+// Le contrôle « éditeur » fait dans index.html (PK_EDITORS) ne sert qu'à
+// afficher ou masquer l'interface : la vraie protection, c'est ce fichier.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Fonctions utilitaires ----------
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Garder cette liste identique à window.PK_EDITORS dans index.html.
+    function isEditor() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['contact.posologik@gmail.com'];
+    }
+
+    function str(v, max) {
+      return v is string && v.size() <= max;
+    }
+
+    // ---------- Questions modifiées par l'équipe (edits/{questionId}) ----------
+    // Lecture publique : le quiz du jour applique ces corrections pour tout le monde.
+    match /edits/{id} {
+      allow read: if true;
+
+      allow create, update: if isEditor()
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.keys().hasOnly(
+             ['c', 'th', 'dif', 'q', 'o', 'w', 'tip', 's', 'u', 'del', 'by', 'at'])
+        && (!('o' in request.resource.data) || (request.resource.data.o is list
+             && request.resource.data.o.size() <= 4))
+        && (!('q' in request.resource.data) || str(request.resource.data.q, 2000))
+        && (!('w' in request.resource.data) || str(request.resource.data.w, 5000));
+
+      allow delete: if isEditor();
+    }
+
+    // ---------- Signalements d'erreurs (errata/{uid}) ----------
+    // Chaque membre écrit uniquement son propre document ; seuls les éditeurs lisent tout.
+    match /errata/{uid} {
+      allow read: if isOwner(uid) || isEditor();
+
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['items', 'maj'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 200;
+
+      allow delete: if isOwner(uid) || isEditor();
+    }
+
+    // ---------- Avis des membres (avis/{uid}) ----------
+    match /avis/{uid} {
+      allow read: if isOwner(uid) || isEditor();
+
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['items', 'maj'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 50;
+
+      allow delete: if isOwner(uid) || isEditor();
+    }
+
+    // ---------- Progression privée (data/users/{uid}/progress) ----------
+    match /data/users/{uid}/{docId} {
+      allow read, delete: if isOwner(uid);
+
+      allow create, update: if isOwner(uid)
+        && docId == 'progress'
+        && request.resource.data.keys().hasOnly(['s', 't'])
+        && str(request.resource.data.s, 900000)
+        && request.resource.data.t is number;
+    }
+
+    // ---------- Pseudos uniques (pseudos/{clé}) ----------
+    // Lecture d'un pseudo précis seulement (pas de liste complète des membres).
+    match /pseudos/{key} {
+      allow get: if signedIn();
+      allow list: if false;
+
+      allow create: if signedIn()
+        && key.matches('^[a-z0-9]{1,16}$')
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'p', 't'])
+        && str(request.resource.data.p, 16);
+
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'p', 't'])
+        && str(request.resource.data.p, 16);
+
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Tout le reste est fermé.
+  }
+}

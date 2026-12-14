@@ -1,66 +1,66 @@
 {
- "semaine": "du lundi 21 au dimanche 27 décembre 2026",
- "lundi": "2026-12-21",
- "maj": "2026-12-14",
+ "semaine": "du lundi 14 au dimanche 20 décembre 2026",
+ "lundi": "2026-12-14",
+ "maj": "2026-12-12",
  "jours": [
   [
-   "a7",
-   "a5",
-   "f53",
-   "f30",
-   "m108"
+   "a15",
+   "a26",
+   "f115",
+   "f120",
+   "f44"
   ],
   [
-   "a8",
-   "a12",
-   "f45",
-   "f110",
-   "m84"
+   "a16",
+   "a25",
+   "f119",
+   "f122",
+   "f106"
   ],
   [
-   "a2",
-   "a6",
-   "f48",
-   "f63",
-   "m33"
+   "a17",
+   "a19",
+   "f117",
+   "f124",
+   "f126"
   ],
   [
-   "a13",
-   "a9",
-   "f49",
-   "f90",
-   "m5"
+   "a18",
+   "a27",
+   "f118",
+   "f121",
+   "f93"
   ],
   [
-   "a14",
-   "a10",
-   "f51",
-   "f69",
-   "m15"
+   "a22",
+   "a28",
+   "f116",
+   "f125",
+   "f65"
   ],
   [
-   "a11",
-   "a4",
-   "f46",
-   "f88",
-   "m148"
+   "a23",
+   "a20",
+   "f127",
+   "f128",
+   "f25"
   ],
   [
-   "a1",
-   "a3",
-   "f50",
-   "f104",
-   "m130"
+   "a24",
+   "a21",
+   "f123",
+   "m69",
+   "f20"
   ]
  ],
  "bonus": [
-  "b15",
-  "b1",
-  "b7",
-  "b5",
-  "b2",
-  "b6",
-  "b3"
+  "b11",
+  "b12",
+  "b8",
+  "b14",
+  "b13",
+  "b10",
+  "b9"
  ],
  "questions": [
   {
@@ -80,8 +80,7 @@
    "tip": "Patient qui ne peut pas avaler ? La gélule peut être ouverte et son contenu mélangé à un peu d’aliment sucré, comme une compote.",
    "s": "ANSM, 27/11/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -101,8 +100,7 @@
    "tip": "Rassurez le patient : ce remplacement ne change rien à l’efficacité de son traitement. Expliquez bien qu’il prendra désormais 2 unités au lieu d’1.",
    "s": "ANSM, 10/11/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -122,8 +120,7 @@
    "tip": "Un diurétique ne s’arrête jamais sans avis médical. Chez l’insuffisant cardiaque, rappelez de surveiller le poids et les œdèmes.",
    "s": "ANSM, 18/11 et 03/12/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -143,8 +140,7 @@
    "tip": "Si un patient cite « ce que l’IA lui a dit », vérifiez avec lui dans la notice ou la base de données publique des médicaments.",
    "s": "ANSM, 25/11/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -164,8 +160,7 @@
    "tip": "Pour un enfant, voyez avec le prescripteur la forme la plus adaptée avant de changer quoi que ce soit.",
    "s": "ANSM, liste du 19/11/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -185,8 +180,7 @@
    "tip": "Rappelez aussi d’éviter les AINS en automédication sous lithium : ils augmentent la lithémie.",
    "s": "ANSM, liste du 19/11/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -206,8 +200,7 @@
    "tip": "Lisez le dosage à voix haute avec le patient au moment de la délivrance.",
    "s": "ANSM, 24/08/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -227,8 +220,7 @@
    "tip": "Délivrez exactement la spécialité prescrite ; en cas d’indisponibilité, contactez le prescripteur.",
    "s": "ANSM, 22/06/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -248,8 +240,7 @@
    "tip": "Conseillez de ne pas arrêter la pilule brutalement sans autre contraception, et d’en parler au médecin ou à la sage-femme.",
    "s": "ANSM, 10/09/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -269,8 +260,7 @@
    "tip": "Parents inquiets du nombre d’injections ? Rassurez-les : la co-administration avec les autres vaccins du calendrier est possible.",
    "s": "HAS, 28/07 et 06/11/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -290,8 +280,7 @@
    "tip": "Profitez d’une vaccination antigrippale pour vérifier le statut pneumocoque des plus de 65 ans.",
    "s": "HAS, 28/07/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -311,8 +300,7 @@
    "tip": "Rage de dent au comptoir : antalgique adapté et orientation rapide vers le dentiste, qui traitera la cause.",
    "s": "HAS, 14/09/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -332,8 +320,7 @@
    "tip": "Bon rappel pour l’équipe officinale elle-même : se faire vacciner, c’est aussi protéger les patients fragiles du comptoir.",
    "s": "HAS, 20/07/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -353,8 +340,7 @@
    "tip": "Profitez du renouvellement pour vérifier la date de péremption et rappeler d’avoir toujours deux stylos sur soi.",
    "s": "ANSM, mise à jour du 04/12/2026",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -828,8 +814,7 @@
    "tip": "Rappelez la dose maximale (3 g/jour sans avis médical chez l’adulte de plus de 50 kg) et vérifiez qu’il ne prend pas déjà un autre produit qui en contient.",
    "s": "ANSM ; RCP paracétamol",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -842,8 +827,7 @@
    "tip": "Pour un rhume banal, qui guérit seul en 7 à 10 jours : lavages de nez au sérum physiologique, paracétamol si besoin, et consultation si cela traîne ou s’aggrave.",
    "s": "ANSM, 10/12/2024",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -856,8 +840,7 @@
    "tip": "Vérifiez que le dosage, la posologie et la durée sont écrits en toutes lettres sur l’ordonnance sécurisée.",
    "s": "ANSM, 26/02/2025",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -883,8 +866,7 @@
    "tip": "Accueil discret et sans jugement ; rappelez le préservatif jusqu’aux règles suivantes et un test de grossesse en cas de retard.",
    "s": "RCP lévonorgestrel",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -897,8 +879,7 @@
    "tip": "Orientez vers le dentiste : la HAS rappelle que la douleur dentaire est le plus souvent inflammatoire, il faut traiter la cause.",
    "s": "ANSM, 26/02/2025",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -911,8 +892,7 @@
    "tip": "Orientez vers le médecin en cas de signe d’alarme : amaigrissement, difficulté à avaler, vomissements, sang, ou symptômes nouveaux après 50 ans.",
    "s": "RCP oméprazole (PMF)",
    "prog": [
-    "2026-12-07",
-    "2026-12-21"
+    "2026-12-07"
    ]
   },
   {
@@ -991,10 +971,7 @@
    "s": "ANSM – Lettre aux professionnels, clozapine (8 sept. 2025)",
    "th": "Clozapine",
    "dif": "Facile",
-   "u": "https://ansm.sante.fr/uploads/2025/09/08/20250908-dhpc-clozapine.pdf",
-   "prog": [
-    "2026-12-21"
-   ]
+   "u": "https://ansm.sante.fr/uploads/2025/09/08/20250908-dhpc-clozapine.pdf"
   },
   {
    "id": "m6",
@@ -1154,10 +1131,7 @@
    "s": "ANSM – Conditions de prescription et délivrance des stupéfiants et assimilés",
    "th": "Stupéfiants – règles générales",
    "dif": "Facile",
-   "u": "https://archive.ansm.sante.fr/content/download/44990/583885/version/2/file/Conditions+de+prescription+et+de+d%C3%A9livrance+des+m%C3%A9dicaments+assimil%C3%A9s+stup%C3%A9fiants.pdf",
-   "prog": [
-    "2026-12-21"
-   ]
+   "u": "https://archive.ansm.sante.fr/content/download/44990/583885/version/2/file/Conditions+de+prescription+et+de+d%C3%A9livrance+des+m%C3%A9dicaments+assimil%C3%A9s+stup%C3%A9fiants.pdf"
   },
   {
    "id": "m16",
@@ -1445,10 +1419,7 @@
    "s": "Meddispar – Tableau des stupéfiants (méthadone)",
    "th": "Stupéfiants – par molécule",
    "dif": "Moyen",
-   "u": "https://www.meddispar.fr/content/download/23330/636620/file/TABLEAU%20STUPEFIANTS%2012042024.pdf",
-   "prog": [
-    "2026-12-21"
-   ]
+   "u": "https://www.meddispar.fr/content/download/23330/636620/file/TABLEAU%20STUPEFIANTS%2012042024.pdf"
   },
   {
    "id": "m34",
@@ -2267,10 +2238,7 @@
    "s": "ANSM – Courrier de liaison acitrétine",
    "th": "Rétinoïdes oraux",
    "dif": "Facile",
-   "u": "https://ansm.sante.fr/uploads/2021/02/05/acitretine-courrierliaisonmedecintraitant-v1-2018-12-1.PDF",
-   "prog": [
-    "2026-12-21"
-   ]
+   "u": "https://ansm.sante.fr/uploads/2021/02/05/acitretine-courrierliaisonmedecintraitant-v1-2018-12-1.PDF"
   },
   {
    "id": "m85",
@@ -2654,10 +2622,7 @@
    "s": "ANSM – Bon usage des médicaments antivitamine K",
    "th": "AVK",
    "dif": "Facile",
-   "u": "https://ansm.sante.fr/uploads/2021/01/13/bon-usage-avk-actualisee-juillet-2012.pdf",
-   "prog": [
-    "2026-12-21"
-   ]
+   "u": "https://ansm.sante.fr/uploads/2021/01/13/bon-usage-avk-actualisee-juillet-2012.pdf"
   },
   {
    "id": "m109",
@@ -3009,10 +2974,7 @@
    "s": "RCP Téralithe (ANSM)",
    "th": "Lithium",
    "dif": "Moyen",
-   "u": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0121511.htm",
-   "prog": [
-    "2026-12-21"
-   ]
+   "u": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0121511.htm"
   },
   {
    "id": "m131",
@@ -3300,10 +3262,7 @@
    "s": "Vidal – Médicaments à prescription restreinte",
    "th": "Prescription restreinte",
    "dif": "Difficile",
-   "u": "https://www.vidal.fr/infos-pratiques/id14185.htm",
-   "prog": [
-    "2026-12-21"
-   ]
+   "u": "https://www.vidal.fr/infos-pratiques/id14185.htm"
   },
   {
    "id": "m149",
@@ -3371,10 +3330,7 @@
    "th": "Interactions médicamenteuses",
    "dif": "Difficile",
    "u": "https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f31",
@@ -3647,10 +3603,7 @@
    "th": "Colchicine",
    "dif": "Moyen",
    "u": "https://ansm.sante.fr/informations-de-securite/prise-en-charge-par-colchicine-de-la-goutte-une-nouvelle-posologie-plus-faible-et-un-message-dalerte-sur-les-boites-pour-reduire-le-risque-de-surdosage",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f46",
@@ -3668,10 +3621,7 @@
    "th": "Colchicine",
    "dif": "Difficile",
    "u": "https://ansm.sante.fr/informations-de-securite/prise-en-charge-par-colchicine-de-la-goutte-une-nouvelle-posologie-plus-faible-et-un-message-dalerte-sur-les-boites-pour-reduire-le-risque-de-surdosage",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f47",
@@ -3707,10 +3657,7 @@
    "th": "Azithromycine",
    "dif": "Moyen",
    "u": "https://base-donnees-publique.medicaments.gouv.fr/extrait.php?specid=67287098",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f49",
@@ -3728,10 +3675,7 @@
    "th": "Antibiotiques enfant",
    "dif": "Facile",
    "u": "https://www.has-sante.fr/jcms/p_3529229/fr/choix-et-durees-d-antibiotherapies-angine-aigue-de-l-enfant",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f50",
@@ -3749,10 +3693,7 @@
    "th": "Antibiotiques enfant",
    "dif": "Difficile",
    "u": "https://www.has-sante.fr/jcms/p_3529229/fr/choix-et-durees-d-antibiotherapies-angine-aigue-de-l-enfant",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f51",
@@ -3770,10 +3711,7 @@
    "th": "Paracétamol",
    "dif": "Moyen",
    "u": "https://ansm.sante.fr/dossiers-thematiques/medicaments-de-la-douleur/le-paracetamol",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f52",
@@ -3809,10 +3747,7 @@
    "th": "Contraception",
    "dif": "Facile",
    "u": "https://base-donnees-publique.medicaments.gouv.fr",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f54",
@@ -3992,10 +3927,7 @@
    "th": "Pansements",
    "dif": "Facile",
    "u": "https://www.has-sante.fr/upload/docs/application/pdf/2009-01/pansements_synthese_rapport.pdf",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f64",
@@ -4106,10 +4038,7 @@
    "th": "Conditions de prescription",
    "dif": "Difficile",
    "u": "https://www.has-sante.fr/upload/docs/evamed/CNEDIMTS-6354_VISMED_15_d%C3%A9cembre_2020_(6354)_avis.pdf",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f70",
@@ -4479,10 +4408,7 @@
    "th": "Conseils de prise",
    "dif": "Moyen",
    "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64829519/extrait",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f89",
@@ -4532,10 +4458,7 @@
    "th": "Oubli et vomissement",
    "dif": "Moyen",
    "u": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0390444.htm",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f91",
@@ -4790,10 +4713,7 @@
    "th": "Contraception orale",
    "dif": "Difficile",
    "u": "https://has-sante.fr/jcms/c_1720982/fr/contraception-hormonale-orale-dispensation-en-officine",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f105",
@@ -4904,10 +4824,7 @@
    "th": "Insulines",
    "dif": "Moyen",
    "u": "https://www.lequotidiendupharmacien.fr/formation/specialites-medicales/insulinotherapie",
-   "res": true,
-   "prog": [
-    "2026-12-21"
-   ]
+   "res": true
   },
   {
    "id": "f111",
@@ -5674,10 +5591,7 @@
    "q": "Pilule au désogestrel 75 µg, première demande sans ordonnance : délivrable sans ordonnance ?",
    "w": "Non. Les pilules contraceptives sont inscrites sur la liste I. Seule exception : le pharmacien peut renouveler exceptionnellement une contraception orale déjà prescrite si l’ordonnance a expiré depuis moins d’un an, pour une durée limitée et une seule fois.",
    "tip": "Pour une première contraception, orientez vers un médecin, une sage-femme ou un centre de santé sexuelle ; proposez la contraception d’urgence si un rapport à risque vient d’avoir lieu.",
-   "s": "Code de la santé publique ; base de données publique des médicaments",
-   "prog": [
-    "2026-12-21"
-   ]
+   "s": "Code de la santé publique ; base de données publique des médicaments"
   }
  ]
 }

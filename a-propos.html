@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>À propos de Posologik – Révisions pharma : QCM et quiz quotidien sur le médicament</title>
-<meta name="description" content="Révisions pharma en 5 minutes : Posologik, c’est 5 questions par jour (QCM) sur le médicament pour les pharmaciens, préparateurs et étudiants en pharmacie : posologie, interactions, délivrance, stupéfiants, actualité ANSM et HAS.">
+<meta name="description" content="Révisions pharma en 5 minutes : Posologik, c’est 5 questions par jour (QCM) sur le médicament pour les pharmaciens, préparateurs, étudiants en pharmacie et en DEUST préparateur / technicien en pharmacie : posologie, interactions, délivrance, stupéfiants, actualité ANSM et HAS.">
 <link rel="canonical" href="https://posologik.fr/a-propos.html">
 <meta property="og:title" content="À propos de Posologik">
 <meta property="og:description" content="Le quiz quotidien sur le médicament pour les équipes officinales.">
@@ -36,6 +36,13 @@ a{color:var(--g)}
 .cta{display:inline-block;background:var(--g);color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 22px;margin:8px 0 4px}
 .mut{color:var(--mut);font-size:.88em}
 footer{margin:32px 0 40px;text-align:center}
+details{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin:12px 0}
+summary{font:700 1.05em/1.3 Lexend,system-ui,sans-serif;padding:16px 20px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";color:var(--mut);transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+.dc{padding:0 20px 12px}.dc .card{border:0;padding:0;margin:0;background:none}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AboutPage","name":"À propos de Posologik","url":"https://posologik.fr/a-propos.html","inLanguage":"fr-FR","isPartOf":{"@id":"https://posologik.fr/#site"},"about":{"@id":"https://posologik.fr/#org"}}
@@ -45,17 +52,17 @@ footer{margin:32px 0 40px;text-align:center}
 <header class="top"><div class="wrap"><a href="/"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 2h28a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H18l-9 7v-7.3A8 8 0 0 1 2 32V10a8 8 0 0 1 8-8z" fill="#1557b0"/><g transform="rotate(-40 24 21)"><rect x="10" y="15" width="28" height="12" rx="6" fill="#fff"/><path d="M24 15h8a6 6 0 0 1 0 12h-8z" fill="#34d399"/></g></svg><span><b>Poso<span>logik</span></b><small>Le bon conseil, à la bonne dose</small></span></a></div></header>
 <main class="wrap">
 <h1>Posologik, le quiz quotidien sur le médicament</h1>
-<p>Posologik aide les <strong>pharmaciens, préparateurs en pharmacie et étudiants en pharmacie</strong> à réviser le médicament en quelques minutes par jour. Chaque jour, 5 questions sous forme de QCM, corrigées et sourcées. Une nouvelle semaine de questions arrive chaque lundi.</p>
+<p>Posologik aide les <strong>pharmaciens, préparateurs en pharmacie, étudiants en pharmacie et étudiants en DEUST préparateur / technicien en pharmacie</strong> à réviser le médicament en quelques minutes par jour. Chaque jour, 5 questions sous forme de QCM, corrigées et sourcées. Une nouvelle semaine de questions arrive chaque lundi.</p>
 <p><a class="cta" href="/">Faire les 5 questions du jour</a></p>
 
 <h2>Des révisions pharma en 5 minutes par jour</h2>
-<p>Que vous prépariez un examen (BP de préparateur, études de pharmacie) ou que vous vouliez simplement garder vos connaissances à jour, Posologik transforme les révisions en une habitude courte et régulière : 5 questions par jour suffisent pour progresser, semaine après semaine.</p>
+<p>Que vous prépariez un examen (DEUST préparateur / technicien en pharmacie, ancien BP de préparateur, études de pharmacie) ou que vous vouliez simplement garder vos connaissances à jour, Posologik transforme les révisions en une habitude courte et régulière : 5 questions par jour suffisent pour progresser, semaine après semaine.</p>
 
-<h2>Un QCM pharma pensé pour le comptoir</h2>
-<p>Les questions portent sur ce qui compte au quotidien à l’officine : la bonne posologie, le bon conseil et la bonne délivrance. Chaque réponse est expliquée et renvoie à sa source officielle (RCP, ANSM, HAS, base de données publique des médicaments).</p>
-
-<h2>Les thèmes abordés</h2>
-<div class="card"><ul>
+<details><summary>Un QCM pharma pensé pour le comptoir</summary>
+<div class="dc"><p>Les questions portent sur ce qui compte au quotidien à l’officine : la bonne posologie, le bon conseil et la bonne délivrance. Chaque réponse est expliquée et renvoie à sa source officielle (RCP, ANSM, HAS, base de données publique des médicaments).</p></div>
+</details>
+<details><summary>Les thèmes abordés</summary>
+<div class="dc"><div class="card"><ul>
 <li>Bon usage du médicament et posologie</li>
 <li>Délivrance et règles de dispensation</li>
 <li>Stupéfiants, assimilés et psychotropes</li>
@@ -63,13 +70,14 @@ footer{margin:32px 0 40px;text-align:center}
 <li>Médicaments tératogènes</li>
 <li>Interactions médicamenteuses et contre-indications</li>
 <li>Actualité du médicament : alertes et ruptures ANSM, recommandations HAS</li>
-</ul></div>
-
-<h2>S’entraîner à son rythme</h2>
-<p>En plus du quiz du jour, on peut s’entraîner par thème, refaire ses erreurs, gagner des XP et débloquer des médailles. Le quiz du jour est gratuit et ouvert à tous, sans installation, sur téléphone comme sur ordinateur.</p>
-
-<h2>Suivre Posologik</h2>
-<p>Retrouvez aussi Posologik sur <a href="https://www.instagram.com/posologik/" rel="noopener">Instagram</a> et sur <a href="https://www.tiktok.com/@posologik" rel="noopener">TikTok</a> pour des conseils et des explications simples sur les traitements.</p>
+</ul></div></div>
+</details>
+<details><summary>S’entraîner à son rythme</summary>
+<div class="dc"><p>En plus du quiz du jour, on peut s’entraîner par thème, refaire ses erreurs, gagner des XP et débloquer des médailles. Le quiz du jour est gratuit et ouvert à tous, sans installation, sur téléphone comme sur ordinateur.</p></div>
+</details>
+<details><summary>Suivre Posologik</summary>
+<div class="dc"><p>Retrouvez aussi Posologik sur <a href="https://www.instagram.com/posologik/" rel="noopener">Instagram</a> et sur <a href="https://www.tiktok.com/@posologik" rel="noopener">TikTok</a> pour des conseils et des explications simples sur les traitements.</p></div>
+</details>
 
 <p class="mut">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin.</p>
 </main>

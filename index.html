@@ -269,8 +269,9 @@ let DATA=null,ALL=[],BYID={},CATS=[],run=null,DB=null,UID=null,RECEIVED=null,AVI
 const today=()=>dayN(),wIdx=n=>(fromN(n).getUTCDay()+6)%7;
 const iso=n=>fromN(n).toISOString().slice(0,10);
 const flashId=n=>{const f=DATA.flash||{};return f[iso(n)]||f[iso(n+1)]};
-const pickDay=n=>{const R=rng(n*7919+13),seen=new Set(S.seen||[]),fl=flashId(n),hasF=!!(fl&&BYID[fl]);
- let actus=(DATA.jours[wIdx(n)]||[]).filter(id=>BYID[id]&&BYID[id].c=='Actualité');if(hasF)actus=[fl].concat(actus.filter(x=>x!=fl));
+const pickDay=n=>{const R=rng(n*7919+13),seen=new Set(S.seen||[]),wrong=new Set(S.wrong||[]),reussie=id=>seen.has(id)&&!wrong.has(id),fl=flashId(n),hasF=!!(fl&&BYID[fl]&&!reussie(fl));
+ /* Actus déjà réussies par le joueur : on ne les repropose pas (s'il n'en reste aucune, la journée n'a pas d'actu) */
+ let actus=(DATA.jours[wIdx(n)]||[]).filter(id=>BYID[id]&&BYID[id].c=='Actualité'&&!reussie(id));if(hasF)actus=[fl].concat(actus.filter(x=>x!=fl));
  const nA=Math.min(actus.length,R()<.5?1:2);actus=actus.slice(0,nA);
  const used=new Set(actus),pool=ALL.filter(q=>q.c!='Actualité'&&!q.flash&&!q.yn&&Array.isArray(q.o)),isP=q=>q.c=='Posologie';
  const pref=a=>{a=a.filter(q=>!used.has(q.id));const f=a.filter(q=>!seen.has(q.id));return shuffle(f.length?f:a,R)};

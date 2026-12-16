@@ -5792,9 +5792,9 @@
     "200 µg/kg matin et soir pendant 3 jours",
     "Une seule prise, jamais renouvelée"
    ],
-   "w": "La dose est de 200 µg/kg en une prise orale. Les recommandations de la Société française de dermatologie prévoient de renouveler la prise une fois, entre le 8e et le 14e jour..",
+   "w": "La dose est de 200 µg/kg en une prise orale, à renouveler une fois entre le 8e et le 14e jour (Société française de dermatologie). Les traitements de la gale ne sont probablement pas efficaces sur les œufs et les larves (Vidal Recos) : la 2e prise vise les parasites apparus depuis la 1re.",
    "tip": "Rappelez que tout l’entourage proche se traite en même temps, et que le linge et la literie se lavent à 60 °C.",
-   "s": "Société française de dermatologie, recommandations gale (algorithme) ; RCP Stromectol (4.2)",
+   "s": "Société française de dermatologie, recommandations gale ; Vidal Recos gale (23/01/2025)",
    "u": "https://document.sfdermato.org/reco/gale/algorithme.pdf"
   },
   {

@@ -152,3 +152,19 @@ textarea.fin{min-height:96px}
 .gohome{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lockn{margin:4px 0 12px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--bd);font-size:.95em;line-height:1.4}
 .lockv{text-align:center;max-width:460px;margin:24px auto}.lockv .lic{font-size:48px}.lockv .lkl{list-style:none;padding:0;margin:18px 0;text-align:left;display:flex;flex-direction:column;gap:10px}.lockv .lkl li{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--bd)}.lockv .btn{display:block;width:100%;margin-top:10px}.xph{display:flex;align-items:center;gap:8px;margin-bottom:8px}.xpb{background:var(--gr);color:#06281a;border-radius:99px;padding:2px 10px;font-weight:700;font-size:.85em}.xpc .pbar{display:block;height:10px;border-radius:99px;background:var(--bd);overflow:hidden}.xpc .pbar i{display:block;height:100%;background:var(--gr);border-radius:99px}.xpg{display:inline-block;margin-left:8px;font-size:.75em;background:var(--gr);color:#06281a;border-radius:99px;padding:2px 8px;vertical-align:middle}.lvup{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--okb);font-size:.75em;font-weight:500}
+/* Classement */
+.mi[hidden]{display:none}
+.tile.rk{width:100%;margin:12px 0 4px;font:inherit;color:inherit}
+.tile.rk .ic{background:var(--orb)}
+.rcard{max-width:520px}
+.rper{margin:0 0 10px;font-size:1.1em}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--bd)}
+.rank li:last-child{border-bottom:0}
+.rank li.me{background:var(--okb);border-radius:10px}
+.rpos{flex:none;width:32px;text-align:center;font-size:1.3em;font-weight:700}
+.rname{flex:1;overflow-wrap:anywhere}
+.rpts{font-weight:700;color:var(--g)}
+.rmine{margin:12px 0 0;color:var(--mut)}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rsel{font:inherit;color:var(--g);background:var(--card);border:3px solid var(--g);border-radius:12px;padding:2px 10px;min-height:48px;cursor:pointer}

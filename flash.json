@@ -1,6 +1,23 @@
 {
- "maj": "2026-12-08",
+ "maj": "2026-12-16",
  "items": [
+  {
+   "id": "x20261216",
+   "date": "2026-12-16",
+   "org": "ANSM",
+   "d": "2026-12-14",
+   "t": "Tamiflu buvable réservé aux tout-petits",
+   "q": "Grippe en hausse : l'ANSM rappelle que Tamiflu 6 mg/ml suspension buvable doit être réservé, dès que possible, aux plus jeunes enfants. Pour un enfant plus grand qui n'arrive pas à avaler une gélule d'oseltamivir, que prévoit l'ANSM ?",
+   "o": [
+    "Ouvrir la gélule et mélanger son contenu à un peu d'aliment sucré, comme une compote",
+    "Délivrer quand même la suspension buvable, quel que soit l'âge",
+    "Remplacer l'oseltamivir par du paracétamol seul",
+    "Écraser la gélule et la diluer dans un grand verre d'eau à boire en plusieurs fois"
+   ],
+   "w": "À cause d'un retard de production, la suspension buvable Tamiflu 6 mg/ml est en stock limité. L'ANSM demande de la réserver, autant que possible, aux enfants de moins d'un an ou de moins de 10 kg (dose inférieure à 30 mg). Les gélules à 30, 45 et 75 mg restent disponibles ; si l'enfant ne peut pas les avaler, on les ouvre et on mélange la poudre à un peu de nourriture sucrée. Le 14/12, l'ANSM précise que la couverture des besoins hivernaux reste assurée malgré la hausse de la grippe, de la bronchiolite et du Covid-19.",
+   "tip": "Face à une ordonnance de suspension pour un enfant plus grand, proposez au prescripteur la gélule au bon dosage et montrez aux parents comment l'ouvrir dans une cuillère de compote, à donner aussitôt.",
+   "s": "ANSM, point hivernal du 14/12/2026 et info Tamiflu du 27/11/2026"
+  },
   {
    "id": "x20261208",
    "date": "2026-12-08",

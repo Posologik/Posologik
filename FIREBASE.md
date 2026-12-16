@@ -58,3 +58,12 @@ ou d'utiliser le pseudo d'un autre.
 Le classement compte les points depuis le lundi 14 décembre 2026 (0h, Paris) : tant que ces règles
 ne sont pas publiées sur Firebase, les points ne sont pas enregistrés (ou, si la base est encore
 en mode test, n'importe qui peut écrire n'importe quoi). Les publier dès que possible.
+
+## Tests automatiques
+
+À chaque PR, GitHub lance `.github/workflows/tests.yml` :
+- `tests/site-smoke.cjs` : données (`questions.json`, `flash.json`), accueil, quiz du jour,
+  signalement sans compte, page À propos, aucune erreur JavaScript ;
+- les tests des règles Firestore ci-dessus, sur l'émulateur.
+
+Une PR en rouge ne doit pas être publiée. En local : `npm install --no-save playwright && node tests/site-smoke.cjs`.

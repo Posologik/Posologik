@@ -89,6 +89,8 @@ function srcBox(q){const u=q.u&&/^https:\/\//.test(q.u)?q.u:'';return `<div clas
 function editLink(q){return CANEDIT&&Array.isArray(q.o)&&!q.flash?`<button class="lk" data-edit="${esc(q.id)}">✏️ Modifier cette question</button>`:''}
 function flagBox(q){return `<div class="flag" data-f="${esc(q.id)}"><button class="lk" data-open>🚩 Signaler une erreur dans cette question</button></div>`}
 function bindFlags(root){root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editView(b.dataset.edit,'quiz'));root.querySelectorAll('.flag').forEach(f=>{const b=f.querySelector('[data-open]');if(!b)return;b.onclick=()=>{const id=f.dataset.f;
+ if(!isLog()){f.innerHTML=`<div class="lockn">🔒 <b>Connecte-toi pour signaler une erreur.</b><br><span class="sm">Ton signalement arrive ainsi à coup sûr à l’équipe (il est relié à ton compte et ne se perd pas si tu changes d’appareil), et nous évitons les signalements anonymes abusifs. Le compte est gratuit, et ta progression du jour est conservée.</span><div class="row" style="margin-top:8px"><button class="btn sm2" data-login>Me connecter</button><button class="btn alt sm2" data-x>Annuler</button></div></div>`;
+  f.querySelector('[data-login]').onclick=()=>authView();f.querySelector('[data-x]').onclick=()=>{f.outerHTML=flagBox(BYID[id]);bindFlags(root)};return}
  f.innerHTML=`<label class="sm" for="ft${esc(id)}">Qu’est-ce qui vous semble faux ? (réponse, posologie, source…)</label><textarea id="ft${esc(id)}"></textarea><div class="row" style="margin-top:6px"><button class="btn sm2" data-send>Envoyer le signalement</button><button class="btn alt sm2" data-x>Annuler</button></div>`;
  f.querySelector('textarea').focus();
  f.querySelector('[data-x]').onclick=()=>{f.outerHTML=flagBox(BYID[id]);bindFlags(root)};

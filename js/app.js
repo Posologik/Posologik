@@ -316,7 +316,7 @@ function editView(id,back){window.scrollTo(0,0);const q=id?BYID[id]:null;const i
    Points : 1 par bonne réponse aux 5 questions du jour, +1 pour la question bonus (6 max par jour).
    Document public classement/<uid> : pseudo + un compteur par période (w<lundi>, m<aaaamm>, q<aaaat>, s<aaaas>, y<aaaa>).
    Les règles Firestore plafonnent les points à 6 par jour et vérifient le pseudo. */
-const RANK_AT=Date.UTC(2026,11,21,5),RANK_DAY=Math.floor(Date.UTC(2026,11,21)/864e5);/* lundi 21 décembre 2026, 6h00 heure de Paris */
+const RANK_AT=Date.UTC(2026,11,13,23),RANK_DAY=Math.floor(Date.UTC(2026,11,14)/864e5);/* points comptés depuis le lundi 14 décembre 2026, 0h heure de Paris */
 const rankOn=()=>Date.now()>=RANK_AT;
 if(rankOn()&&$('#miRank'))$('#miRank').hidden=false;
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -327,13 +327,16 @@ function perLabel(k,j){const t=fromN(j),y=t.getUTCFullYear(),m=t.getUTCMonth();
  if(k=='m')return MOIS[m]+' '+y;if(k=='q'){const q=Math.ceil((m+1)/3);return (q==1?'1er':q+'e')+' trimestre '+y}
  if(k=='s')return (m<6?'1er':'2e')+' semestre '+y;return 'Année '+y}
 const dayPts=D=>D?Math.min(6,score(D.res)+(D.bonus===true?1:0)):0;
-let rankBusy=false,RANKC={},RANKME=null;
-async function pushRank(){if(!DB||!UID||!S.pseudo||rankBusy)return;const d=today();if(d<RANK_DAY)return;rankBusy=true;
+let rankBusy=false,RANKC={};
+async function pushRank(){if(!DB||!UID||!S.pseudo||rankBusy)return;const t=today();if(t<RANK_DAY)return;rankBusy=true;
  try{const ref=DB.doc('classement/'+UID);let o=null;try{const s=await ref.get();o=s&&(typeof s.data=='function'?s.data():s)}catch(e){return}
-  o=o||{};if((o.j||0)>d)return;const prev=o.j===d?(o.jp||0):0,delta=dayPts(S.days[d])-prev;
-  if(delta<0||(delta==0&&(!o.j||o.p===S.pseudo)))return;
-  const n=Object.assign({},o,{p:S.pseudo,k:psKey(S.pseudo),j:d,jp:prev+delta});Object.values(perKeys(d)).forEach(x=>n[x]=(o[x]||0)+delta);
-  await ref.set(n);RANKME=n;RANKC={}}catch(e){}finally{rankBusy=false}}
+  o=o||{};if((o.j||0)>t)return;
+  /* Rattrapage des jours déjà joués de la semaine écoulée (7 jours max), dans l'ordre */
+  for(let d=Math.max(RANK_DAY,o.j||0,t-6);d<=t;d++){const prev=o.j===d?(o.jp||0):0,delta=dayPts(S.days[d])-prev;
+   if(delta<0||(delta==0&&(d<t||!o.j||o.p===S.pseudo)))continue;
+   const n=Object.assign({},o,{p:S.pseudo,k:psKey(S.pseudo),j:d,jp:prev+delta});Object.values(perKeys(d)).forEach(x=>n[x]=(o[x]||0)+delta);
+   await ref.set(n);o=n}
+  RANKC={}}catch(e){}finally{rankBusy=false}}
 async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v;if(!DB||!DB.top)throw Error('hors');const v=(await DB.top('classement',f,5)).filter(x=>x.p&&x[f]>0);RANKC[f]={t:Date.now(),v};return v}
 function rankView(per){window.scrollTo(0,0);per=per||'w';const d=today(),K=perKeys(d),f=K[per],log=isLog();
  app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1 class="rh">🏆 Top 5 <select id="rsel" class="rsel" aria-label="Période du classement">${RK.map(([k,l])=>`<option value="${k}"${k==per?' selected':''}>${l}</option>`).join('')}</select></h1>

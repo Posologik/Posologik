@@ -108,10 +108,10 @@ service cloud.firestore {
     // depuis le 1er janvier 1970), points de ce jour (jp) et un compteur par période :
     // w<lundi>, m<aaaamm>, q<aaaat>, s<aaaas>, y<aaaa>. Garder ce calcul identique à perKeys() de js/app.js.
     // Le quiz étant corrigé dans le navigateur, on ne peut pas prouver les points :
-    // on les plafonne à 6 par jour (5 questions + bonus), jour courant seulement, sans retour en arrière.
-    // Visible et ouvert à partir du lundi 21 décembre 2026, 6h00 heure de Paris (5h00 UTC).
+    // on les plafonne à 6 par jour (5 questions + bonus), sur les 7 derniers jours, sans retour en arrière.
+    // Points comptés depuis le lundi 14 décembre 2026, 0h heure de Paris (13/12 23h00 UTC).
     function rankOpen() {
-      return request.time >= timestamp.date(2026, 12, 21) + duration.value(5, 'h');
+      return request.time >= timestamp.date(2026, 12, 13) + duration.value(23, 'h');
     }
 
     function rankKeys(j) {
@@ -140,7 +140,7 @@ service cloud.firestore {
       return isOwner(uid)
         && rankOpen()
         && n.j is int && n.jp is int
-        && n.j >= 20808 && n.j >= oj && n.j >= day - 1 && n.j <= day + 1
+        && n.j >= 20801 && n.j >= oj && n.j >= day - 7 && n.j <= day + 1
         && n.jp >= prev && n.jp <= 6
         && n.k is string && n.k.matches('^[a-z0-9]{1,16}$')
         && get(/databases/$(database)/documents/pseudos/$(n.k)).data.uid == request.auth.uid

@@ -7,8 +7,8 @@ import {initializeTestEnvironment, assertSucceeds as ok, assertFails as ko} from
 import {doc,setDoc,getDoc,deleteDoc,collection,getDocs,query,orderBy,limit} from 'firebase/firestore';
 import fs from 'node:fs';
 const RULES=fs.readFileSync(process.argv[2],'utf8');
-const OPEN=RULES.replace('timestamp.date(2026, 12, 21)','timestamp.date(2020, 1, 1)').replace('n.j >= 20808','n.j >= 0');
-const ANYDAY=OPEN.replace('n.j >= day - 1 && n.j <= day + 1','true');
+const OPEN=RULES.replace('timestamp.date(2026, 12, 13)','timestamp.date(2020, 1, 1)').replace('n.j >= 20801','n.j >= 0');
+const ANYDAY=OPEN.replace('n.j >= day - 7 && n.j <= day + 1','true');
 if(OPEN==RULES||ANYDAY==OPEN)throw Error('remplacements introuvables dans les règles');
 // Même calcul que perKeys() de js/app.js
 const fromN=n=>new Date(n*864e5);
@@ -22,7 +22,7 @@ async function env(id,rules){const e=await initializeTestEnvironment({projectId:
 const d=Math.floor(Date.now()/864e5);
 
 // 1. Règles réelles : tout est fermé avant le lancement (si on est avant le 21/12/2026 5h00 UTC)
-if(Date.now()<Date.UTC(2026,11,21,5)){const {e,a,anon}=await env('demo-rank-real',RULES);
+if(Date.now()<Date.UTC(2026,11,13,23)){const {e,a,anon}=await env('demo-rank-real',RULES);
  await t('avant lancement : liste refusée',ko(getDocs(query(collection(anon,'classement'),orderBy('y2026','desc'),limit(5)))));
  await t('avant lancement : écriture refusée',ko(setDoc(doc(a,'classement/A'),row({},'Potard','potard',d,5,5))));
  await e.cleanup()}
@@ -37,7 +37,8 @@ if(Date.now()<Date.UTC(2026,11,21,5)){const {e,a,anon}=await env('demo-rank-real
  await t('baisse ses points',ko(setDoc(doc(a,'classement/A'),row(A2,'Potard','potard',d,5,-1))));
  await t('compteurs gonflés',ko(setDoc(doc(a,'classement/A'),{...A2,jp:6,[perKeys(d).y]:50})));
  await t('jour futur',ko(setDoc(doc(a,'classement/A'),row(A2,'Potard','potard',d+5,3,3))));
- await t('jour passé',ko(setDoc(doc(b,'classement/B'),row({},'Bob','bob',d-4,3,3))));
+ await t('jour trop ancien',ko(setDoc(doc(b,'classement/B'),row({},'Bob','bob',d-9,3,3))));
+ await t('rattrapage d’un jour de la semaine',ok(setDoc(doc(b,'classement/B'),row({},'Bob','bob',d-4,3,3))));
  await t('ancienne période modifiée',ko(setDoc(doc(a,'classement/A'),{...A2,w12:30})));
  await t('champ inconnu',ko(setDoc(doc(a,'classement/A'),{...A2,x:1})));
  await t('écrit le doc d’un autre',ko(setDoc(doc(b,'classement/A'),row(A2,'Bob','bob',d,6,0))));

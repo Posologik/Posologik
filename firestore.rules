@@ -145,15 +145,78 @@ service cloud.firestore {
         && n.k is string && n.k.matches('^[a-z0-9]{1,16}$')
         && get(/databases/$(database)/documents/pseudos/$(n.k)).data.uid == request.auth.uid
         && n.p == get(/databases/$(database)/documents/pseudos/$(n.k)).data.p
-        && n.diff(o).affectedKeys().hasOnly(['p', 'k', 'j', 'jp'].concat(rankKeys(n.j)))
+        && (!('o' in n) || n.o == get(/databases/$(database)/documents/membres/$(request.auth.uid)).data.o)
+        && n.diff(o).affectedKeys().hasOnly(['p', 'k', 'j', 'jp', 'o'].concat(rankKeys(n.j)))
         && rankAdds(n, o, rankKeys(n.j), n.jp - prev);
     }
 
+    // Champ facultatif o : l'équipe officinale du joueur (identique à membres/{uid}.o).
+    // Liste : top 10 général, ou les membres d'une équipe (where o == …, 60 max).
     match /classement/{uid} {
       allow get: if isOwner(uid) || rankOpen();
-      allow list: if rankOpen() && request.query.limit <= 10;
+      allow list: if rankOpen() && (request.query.limit <= 10
+        || (signedIn() && request.query.limit <= 60 && resource.data.o is string));
       allow create, update: if rankWrite(uid);
+      // L'éditeur peut seulement retirer un joueur de son équipe (suppression du champ o).
+      allow update: if isEditor()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['o'])
+        && !('o' in request.resource.data);
       allow delete: if isOwner(uid) || isEditor();
+    }
+
+    // ---------- Équipes officinales (concours entre collègues) ----------
+    // Seul l'éditeur crée les officines et leurs codes d'invitation.
+    // Un membre rejoint une équipe avec un code valide ; il peut la quitter à tout moment.
+
+    // officines/{id} : nom affiché (choisi par l'éditeur, pas forcément le vrai nom), ouverte ou non.
+    match /officines/{oid} {
+      allow get: if signedIn();
+      allow list: if isEditor()
+        || (signedIn() && exists(/databases/$(database)/documents/membres/$(request.auth.uid)));
+      allow create, update: if isEditor()
+        && oid.matches('^[a-z0-9]{8,20}$')
+        && request.resource.data.keys().hasOnly(['n', 'on', 't'])
+        && str(request.resource.data.n, 40) && request.resource.data.n.size() >= 2
+        && request.resource.data.on is bool
+        && str(request.resource.data.t, 30);
+      allow delete: if isEditor();
+    }
+
+    // codes/{CODE} : code d'invitation vers une officine. Lecture d'un code précis seulement.
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow list: if isEditor();
+      allow create, update: if isEditor()
+        && code.matches('^[A-Z0-9]{6,12}$')
+        && request.resource.data.keys().hasOnly(['o', 't'])
+        && request.resource.data.o is string
+        && str(request.resource.data.t, 30);
+      allow delete: if isEditor();
+    }
+
+    // membres/{uid} : l'équipe du joueur. Le code doit exister et mener à une officine ouverte.
+    match /membres/{uid} {
+      allow get: if isOwner(uid) || isEditor();
+      allow list: if isEditor();
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['o', 'c', 't'])
+        && request.resource.data.c is string && request.resource.data.c.matches('^[A-Z0-9]{6,12}$')
+        && get(/databases/$(database)/documents/codes/$(request.resource.data.c)).data.o == request.resource.data.o
+        && get(/databases/$(database)/documents/officines/$(request.resource.data.o)).data.on == true
+        && str(request.resource.data.t, 30);
+      allow delete: if isOwner(uid) || isEditor();
+    }
+
+    // concours/{id} : concours sur une période du classement (k = w<lundi>, m<aaaamm>…), lot à gagner.
+    match /concours/{cid} {
+      allow read: if true;
+      allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly(['t', 'k', 'prix', 'on'])
+        && str(request.resource.data.t, 60) && request.resource.data.t.size() >= 2
+        && request.resource.data.k is string && request.resource.data.k.matches('^[wmqsy][0-9]{4,6}$')
+        && str(request.resource.data.prix, 200)
+        && request.resource.data.on is bool;
+      allow delete: if isEditor();
     }
 
     // Tout le reste est fermé.

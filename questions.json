@@ -6119,6 +6119,499 @@
    "tip": "Orientez vers le paracétamol seul, ou vers le médecin si la douleur est importante.",
    "s": "ANSM, lettre aux professionnels de santé codéine (décembre 2015)",
    "u": "https://archive.ansm.sante.fr/content/download/83787/1058293/version/1/file/DHPC_Codeine_21-12-2015.pdf"
+  },
+  {
+   "id": "f162",
+   "c": "Délivrance",
+   "th": "Stupéfiants – par molécule",
+   "dif": "Facile",
+   "q": "Xurta (lisdexamfétamine) : quel statut et quelle durée maximale de prescription ?",
+   "o": [
+    "Stupéfiant, sur ordonnance sécurisée, 28 jours au maximum",
+    "Liste I, 12 mois renouvelables",
+    "Liste II, 3 mois",
+    "Assimilé stupéfiant, 12 semaines"
+   ],
+   "w": "La lisdexamfétamine (Xurta) est un médicament stupéfiant : prescription sur ordonnance sécurisée, limitée à 28 jours.",
+   "tip": "Comme pour tout stupéfiant, vérifiez que le nombre d’unités et la posologie sont écrits en toutes lettres.",
+   "s": "RCP et conditions de délivrance Xurta 20 mg (base de données publique des médicaments)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68136124/extrait"
+  },
+  {
+   "id": "f163",
+   "c": "Délivrance",
+   "th": "Stupéfiants – par molécule",
+   "dif": "Moyen",
+   "q": "Xurta (lisdexamfétamine) : qui peut faire la prescription initiale annuelle ?",
+   "o": [
+    "Un spécialiste en neurologie, en psychiatrie ou en pédiatrie ; les renouvellements ne sont pas restreints",
+    "Tout médecin généraliste",
+    "Uniquement un médecin hospitalier, à chaque renouvellement",
+    "Un cardiologue"
+   ],
+   "w": "La prescription initiale de Xurta est annuelle et réservée aux spécialistes en neurologie, pédiatrie ou psychiatrie. Le renouvellement n’est pas restreint à ces spécialistes.",
+   "tip": "Pour les renouvellements, demandez au patient de présenter aussi l’ordonnance initiale annuelle.",
+   "s": "RCP et conditions de délivrance Xurta 20 mg (base de données publique des médicaments)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68136124/extrait"
+  },
+  {
+   "id": "f164",
+   "c": "Indication",
+   "th": "TDAH",
+   "dif": "Moyen",
+   "q": "Chez l’enfant de 6 ans et plus, quand la lisdexamfétamine (Xurta) est-elle indiquée dans le TDAH ?",
+   "o": [
+    "Quand la réponse au méthylphénidate est jugée cliniquement insuffisante",
+    "En première intention, avant tout autre traitement",
+    "Seulement avant 6 ans",
+    "Uniquement en cas de narcolepsie"
+   ],
+   "w": "Chez l’enfant de 6 ans et plus, Xurta est indiqué dans le TDAH, dans le cadre d’une prise en charge globale, lorsque la réponse au méthylphénidate est jugée cliniquement insuffisante. Chez l’adulte, il est indiqué en cas de TDAH avec des symptômes déjà présents dans l’enfance.",
+   "tip": "Rappelez que le médicament fait partie d’une prise en charge globale, pas d’un traitement isolé.",
+   "s": "RCP et conditions de délivrance Xurta 20 mg (base de données publique des médicaments)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68136124/extrait"
+  },
+  {
+   "id": "f165",
+   "c": "Posologie",
+   "th": "TDAH",
+   "dif": "Moyen",
+   "q": "Lisdexamfétamine (Xurta) : quelle dose de départ et quelle dose maximale ?",
+   "o": [
+    "30 mg une fois par jour le matin (ou 20 mg), jusqu’à 70 mg par jour au maximum",
+    "10 mg 3 fois par jour, jusqu’à 200 mg par jour",
+    "70 mg d’emblée, le soir",
+    "5 mg par jour, sans augmentation possible"
+   ],
+   "w": "Le RCP prévoit 30 mg une fois par jour le matin (20 mg si une dose plus faible est jugée appropriée), puis des paliers de 10 ou 20 mg environ une fois par semaine. La dose maximale recommandée est de 70 mg par jour.",
+   "tip": "Déconseillez la prise l’après-midi : elle expose à des insomnies.",
+   "s": "RCP et conditions de délivrance Xurta 20 mg (base de données publique des médicaments)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68136124/extrait"
+  },
+  {
+   "id": "f166",
+   "c": "Bon usage",
+   "th": "Conseils de prise",
+   "dif": "Moyen",
+   "q": "Un enfant n’arrive pas à avaler sa gélule de Xurta. Que dit le RCP ?",
+   "o": [
+    "La gélule peut être ouverte et son contenu mélangé à un yaourt, de l’eau ou du jus d’orange, à prendre aussitôt",
+    "La gélule ne doit jamais être ouverte",
+    "On peut garder la moitié du mélange pour le lendemain",
+    "Il faut écraser la gélule entière avec sa coque"
+   ],
+   "w": "La gélule peut être avalée entière, ou ouverte et son contenu mélangé à un aliment semi-liquide (yaourt…), à de l’eau ou à du jus d’orange. Le mélange doit être pris immédiatement et en totalité ; la dose d’une gélule ne doit pas être fractionnée.",
+   "tip": "Rappelez de bien racler le fond de la gélule et du verre pour prendre toute la poudre.",
+   "s": "RCP et conditions de délivrance Xurta 20 mg (base de données publique des médicaments)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68136124/extrait"
+  },
+  {
+   "id": "f167",
+   "c": "Contre-indication",
+   "th": "TDAH",
+   "dif": "Difficile",
+   "q": "Lisdexamfétamine (Xurta) : quelle association est contre-indiquée ?",
+   "o": [
+    "Un IMAO, ou un IMAO arrêté depuis moins de 14 jours",
+    "Le paracétamol",
+    "Un antihistaminique en collyre",
+    "La vitamine D"
+   ],
+   "w": "Le RCP contre-indique l’association avec un IMAO ou dans les 14 jours suivant son arrêt (risque de crise hypertensive). Sont aussi contre-indiqués notamment : hyperthyroïdie, maladie cardiovasculaire symptomatique, hypertension modérée à sévère, glaucome et phéochromocytome.",
+   "tip": "Diminution de l’appétit, insomnie, bouche sèche et maux de tête sont des effets très fréquents : prévenez le patient.",
+   "s": "RCP et conditions de délivrance Xurta 20 mg (base de données publique des médicaments)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68136124/extrait"
+  },
+  {
+   "id": "f168",
+   "c": "Délivrance",
+   "th": "Conditions de prescription",
+   "dif": "Difficile",
+   "q": "Xurta remboursé depuis novembre 2026 : quelle condition le pharmacien vérifie-t-il pour le prendre en charge ?",
+   "o": [
+    "Une ordonnance conforme accompagnée du justificatif du médecin dans l’indication remboursable",
+    "Aucune, il est toujours remboursé",
+    "Un accord préalable de la caisse renouvelé chaque mois",
+    "Une ordonnance de médicament d’exception"
+   ],
+   "w": "Xurta est remboursable à 30 % depuis l’arrêté publié au Journal officiel du 3 novembre 2026. Le médecin remplit un formulaire en ligne et édite un justificatif, que le patient présente à chaque dispensation. Sans justificatif, ou s’il est hors de l’indication remboursable, la délivrance est non remboursable (NR).",
+   "tip": "Pensez à demander le justificatif dès la première délivrance pour éviter une facturation NR.",
+   "s": "Vidal, « TDAH : Xurta désormais remboursable sous conditions » (novembre 2026)",
+   "u": "https://www.vidal.fr/actualites/38564-tdah-xurta-desormais-remboursable-sous-conditions.html"
+  },
+  {
+   "id": "f169",
+   "c": "Interaction",
+   "th": "Interactions médicamenteuses",
+   "dif": "Moyen",
+   "q": "Patient sous lévothyroxine qui commence un traitement par oméprazole. Que dit le RCP du Levothyrox ?",
+   "o": [
+    "L’IPP peut diminuer l’absorption de la lévothyroxine : surveiller la thyroïde, la dose devra peut-être être augmentée",
+    "Aucune interaction connue",
+    "L’oméprazole provoque une hyperthyroïdie",
+    "Il suffit de prendre les deux à 5 minutes d’intervalle"
+   ],
+   "w": "Les IPP augmentent le pH de l’estomac, ce qui peut diminuer l’absorption des hormones thyroïdiennes. Le RCP recommande une surveillance régulière de la fonction thyroïdienne et une surveillance clinique pendant l’association ; une augmentation de dose peut être nécessaire.",
+   "tip": "Conseillez au patient de signaler à son médecin qu’il prend un IPP au long cours, pour adapter le contrôle de la TSH.",
+   "s": "RCP Levothyrox 100 µg (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68416845/extrait"
+  },
+  {
+   "id": "f170",
+   "c": "Interaction",
+   "th": "Interactions médicamenteuses",
+   "dif": "Difficile",
+   "q": "Patient sous lévothyroxine et oméprazole au long cours : il arrête l’oméprazole. Faut-il être vigilant ?",
+   "o": [
+    "Oui : l’absorption de la lévothyroxine peut remonter, le RCP demande aussi des précautions à l’arrêt de l’IPP",
+    "Non, l’arrêt de l’IPP n’a aucune conséquence",
+    "Oui, il faut arrêter aussi la lévothyroxine",
+    "Non, il suffit de doubler la dose de lévothyroxine"
+   ],
+   "w": "Le RCP du Levothyrox signale que les IPP peuvent diminuer l’absorption des hormones thyroïdiennes et demande des précautions aussi à l’arrêt de l’IPP : une dose de lévothyroxine augmentée pendant l’association peut devenir trop forte.",
+   "tip": "Un contrôle de la TSH après l’arrêt de l’IPP permet de réajuster la dose.",
+   "s": "RCP Levothyrox 100 µg (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68416845/extrait"
+  },
+  {
+   "id": "f171",
+   "c": "Délivrance",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Topiramate (Epitomax) chez une femme susceptible d’avoir des enfants : quel document doit être présenté pour la délivrance depuis le 6 janvier 2025 ?",
+   "o": [
+    "Une attestation d’information partagée, co-signée chaque année par la patiente et le prescripteur",
+    "Un formulaire d’accord de soins signé une seule fois",
+    "Une ordonnance de médicament d’exception",
+    "Aucun document en plus de l’ordonnance"
+   ],
+   "w": "Depuis le 6 janvier 2025, l’attestation d’information partagée remplace le formulaire d’accord de soins. Elle est co-signée à la prescription initiale puis tous les ans par la patiente et le spécialiste, et la délivrance est conditionnée à sa présentation.",
+   "tip": "Une patiente avec un ancien accord de soins signé reste couverte jusqu’au terme de son année de validité.",
+   "s": "ANSM, mesures de réduction du risque topiramate",
+   "u": "https://ansm.sante.fr/tableau-marr/topiramate"
+  },
+  {
+   "id": "f172",
+   "c": "Délivrance",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Topiramate en traitement préventif de la migraine chez une femme : qui peut renouveler la prescription en cours d’année ?",
+   "o": [
+    "Tout médecin",
+    "Uniquement le neurologue qui l’a initié",
+    "Uniquement un médecin hospitalier",
+    "Le pharmacien, sans ordonnance"
+   ],
+   "w": "Dans la migraine, la prescription initiale annuelle est faite par un neurologue ou un médecin compétent « douleur ». Le renouvellement peut ensuite être fait par tout médecin pendant l’année.",
+   "tip": "Vérifiez que l’attestation présentée date de moins d’un an.",
+   "s": "ANSM, topiramate : évolution des conditions de prescription et de délivrance (13/12/2024)",
+   "u": "https://ansm.sante.fr/actualites/topiramate-epitomax-et-generiques-evolution-des-conditions-de-prescription-et-de-delivrance-pour-ameliorer-lacces-aux-soins-des-femmes-souffrant-de-migraine"
+  },
+  {
+   "id": "f173",
+   "c": "Bon usage",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Délivrance de topiramate à une femme susceptible d’avoir des enfants : quel rôle l’ANSM donne-t-elle au pharmacien ?",
+   "o": [
+    "Vérifier l’attestation de moins d’un an, informer des risques pour l’enfant à naître et remettre la carte patiente",
+    "Aucun rôle particulier",
+    "Prescrire lui-même la contraception",
+    "Faire un test de grossesse au comptoir"
+   ],
+   "w": "Le pharmacien vérifie que la patiente présente une attestation datant de moins d’un an, l’informe des risques pour l’enfant à naître, lui remet la carte patiente et vérifie que le prescripteur lui a remis la brochure d’information.",
+   "tip": "La carte patiente se détache ou se trouve dans la boîte du médicament.",
+   "s": "ANSM, topiramate : évolution des conditions de prescription et de délivrance (13/12/2024)",
+   "u": "https://ansm.sante.fr/actualites/topiramate-epitomax-et-generiques-evolution-des-conditions-de-prescription-et-de-delivrance-pour-ameliorer-lacces-aux-soins-des-femmes-souffrant-de-migraine"
+  },
+  {
+   "id": "f174",
+   "c": "Contre-indication",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Topiramate en traitement préventif de la migraine : chez qui est-il contre-indiqué ?",
+   "o": [
+    "Chez la femme enceinte, et chez la femme susceptible d’avoir des enfants sans contraception hautement efficace",
+    "Chez l’homme de plus de 50 ans",
+    "Chez toute femme, même avec contraception",
+    "Il n’a aucune contre-indication liée à la grossesse"
+   ],
+   "w": "En prévention de la migraine, le topiramate est contre-indiqué pendant la grossesse et chez la femme susceptible d’avoir des enfants qui n’utilise pas de contraception hautement efficace. Dans l’épilepsie, il est contre-indiqué pendant la grossesse sauf nécessité absolue.",
+   "tip": "Une patiente sous topiramate qui envisage une grossesse doit consulter avant d’arrêter sa contraception.",
+   "s": "ANSM, topiramate : évolution des conditions de prescription et de délivrance (13/12/2024)",
+   "u": "https://ansm.sante.fr/actualites/topiramate-epitomax-et-generiques-evolution-des-conditions-de-prescription-et-de-delivrance-pour-ameliorer-lacces-aux-soins-des-femmes-souffrant-de-migraine"
+  },
+  {
+   "id": "f175",
+   "c": "Contre-indication",
+   "th": "TDAH",
+   "dif": "Moyen",
+   "q": "Lisdexamfétamine (Xurta) : laquelle de ces situations est une contre-indication ?",
+   "o": [
+    "Un glaucome",
+    "Un asthme bien contrôlé",
+    "Une myopie",
+    "Un eczéma"
+   ],
+   "w": "Le RCP contre-indique Xurta en cas de glaucome, mais aussi d’hyperthyroïdie ou de thyrotoxicose, d’états d’agitation, de maladie cardiovasculaire symptomatique, d’artériosclérose avancée, d’hypertension modérée à sévère, de phéochromocytome, d’hypersensibilité aux amines sympathomimétiques, et avec un IMAO (ou dans les 14 jours suivant son arrêt).",
+   "tip": "Avant une première délivrance, demandez si le patient a des antécédents cardiaques, une hypertension ou un glaucome.",
+   "s": "RCP Xurta 20 mg (rubriques 4.1 et 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68136124/extrait"
+  },
+  {
+   "id": "f176",
+   "c": "Indication",
+   "th": "TDAH",
+   "dif": "Facile",
+   "q": "Lisdexamfétamine (Xurta) : à partir de quel âge peut-elle être utilisée dans le TDAH ?",
+   "o": [
+    "6 ans",
+    "3 ans",
+    "12 ans",
+    "18 ans uniquement"
+   ],
+   "w": "Xurta est indiqué chez l’enfant de 6 ans et plus (après une réponse insuffisante au méthylphénidate) et chez l’adulte. Il n’est pas utilisé chez l’enfant de moins de 6 ans. Le traitement doit être supervisé par un spécialiste.",
+   "tip": "Le diagnostic de TDAH doit avoir été posé selon les critères officiels (DSM ou CIM) avant tout traitement.",
+   "s": "RCP Xurta 20 mg (rubriques 4.1 et 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68136124/extrait"
+  },
+  {
+   "id": "f177",
+   "c": "Délivrance",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Dépakine (valproate de sodium) dans l’épilepsie chez une fille ou une femme susceptible d’avoir des enfants : qui fait la prescription initiale annuelle ?",
+   "o": [
+    "Un neurologue ou un pédiatre",
+    "Tout médecin généraliste",
+    "Un gynécologue",
+    "Le pharmacien"
+   ],
+   "w": "Dépakine est sur liste II. Chez les filles, adolescentes et femmes susceptibles d’avoir des enfants, la prescription initiale annuelle est réservée aux neurologues ou aux pédiatres, avec une attestation d’information partagée co-signée chaque année, exigée pour la délivrance.",
+   "tip": "Sans attestation co-signée de l’année en cours, la délivrance n’est pas possible.",
+   "s": "RCP Dépakine 500 mg gastro-résistant (conditions de prescription et de délivrance)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60184188/extrait"
+  },
+  {
+   "id": "f178",
+   "c": "Délivrance",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Dépakote (divalproate de sodium) : quel spécialiste fait la prescription initiale, chez l’homme comme chez la femme ?",
+   "o": [
+    "Un psychiatre",
+    "Un neurologue",
+    "Un pédiatre",
+    "Un cardiologue"
+   ],
+   "w": "Dépakote est indiqué dans le trouble bipolaire. Sa prescription initiale est réservée aux spécialistes en psychiatrie (annuelle chez les filles et femmes susceptibles d’avoir des enfants), le renouvellement n’est pas restreint, et une attestation d’information partagée co-signée chaque année est exigée pour la délivrance.",
+   "tip": "Même règle pour Dépamide (valpromide) : prescription réservée aux psychiatres.",
+   "s": "RCP Dépakote 500 mg (conditions de prescription et de délivrance)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60797287/extrait"
+  },
+  {
+   "id": "f179",
+   "c": "Indication",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Dépakote et Dépamide : dans quelle indication sont-ils utilisés chez l’adulte ?",
+   "o": [
+    "Les épisodes maniaques du trouble bipolaire, en cas de contre-indication ou d’intolérance au lithium",
+    "L’épilepsie de l’enfant en première intention",
+    "La migraine",
+    "Les troubles du sommeil"
+   ],
+   "w": "Dépakote (divalproate) et Dépamide (valpromide) sont indiqués chez l’adulte dans les épisodes maniaques du trouble bipolaire, quand le lithium est contre-indiqué ou mal toléré. Ils ne sont pas recommandés avant 18 ans. Dépakine (valproate de sodium) est, lui, un antiépileptique.",
+   "tip": "Les trois appartiennent à la famille du valproate : mêmes règles de prévention de la grossesse.",
+   "s": "RCP Dépakote 500 mg et Dépamide 300 mg (rubrique 4.1)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63737879/extrait"
+  },
+  {
+   "id": "f180",
+   "c": "Posologie",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Dépakine chez l’adolescent et l’adulte épileptique : quelle dose moyenne quotidienne ?",
+   "o": [
+    "20 à 30 mg/kg par jour, en 2 ou 3 prises, de préférence au cours des repas",
+    "5 mg/kg par jour en 1 prise",
+    "100 mg/kg par jour en 4 prises",
+    "500 mg par semaine"
+   ],
+   "w": "Le RCP indique une dose moyenne de 20 à 30 mg/kg par 24 heures chez l’adolescent et l’adulte, et de 30 mg/kg par 24 heures chez le nourrisson et l’enfant, répartie en 2 ou 3 prises, de préférence au cours des repas.",
+   "tip": "Chez l’enfant et le nourrisson, la dose moyenne est de 30 mg/kg par jour.",
+   "s": "RCP Dépakine 500 mg gastro-résistant (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60184188/extrait"
+  },
+  {
+   "id": "f181",
+   "c": "Posologie",
+   "th": "Valproate et topiramate",
+   "dif": "Difficile",
+   "q": "Dépakote dans un épisode maniaque chez l’adulte : quelle dose initiale recommandée ?",
+   "o": [
+    "750 mg par jour",
+    "100 mg par jour",
+    "3 000 mg par jour",
+    "250 mg par semaine"
+   ],
+   "w": "Le RCP recommande une dose initiale de 750 mg par jour, puis une adaptation individuelle à la dose minimale efficace, habituellement entre 1 000 et 2 000 mg par jour. Au-delà de 45 mg/kg par jour, une surveillance attentive est nécessaire. La dose initiale est réduite chez le sujet âgé.",
+   "tip": "Chez le sujet âgé, le RCP prévoit une dose de départ plus faible.",
+   "s": "RCP Dépakote 500 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60797287/extrait"
+  },
+  {
+   "id": "f182",
+   "c": "Interaction",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Patient sous valproate qui veut prendre du millepertuis pour le moral. Que dit le RCP ?",
+   "o": [
+    "Association contre-indiquée : le millepertuis diminue les concentrations de valproate et son efficacité",
+    "Aucun problème, c’est naturel",
+    "Possible à demi-dose",
+    "Seulement déconseillé le soir"
+   ],
+   "w": "Le millepertuis est contre-indiqué avec le valproate : il diminue ses concentrations plasmatiques et donc son efficacité anticonvulsivante, avec un risque de crises.",
+   "tip": "Pensez à demander les produits de phytothérapie à chaque patient sous antiépileptique.",
+   "s": "RCP Dépakine 500 mg gastro-résistant (rubriques 4.3 et 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60184188/extrait"
+  },
+  {
+   "id": "f183",
+   "c": "Contre-indication",
+   "th": "Valproate et topiramate",
+   "dif": "Difficile",
+   "q": "Valproate (Dépakine) : laquelle de ces situations est une contre-indication ?",
+   "o": [
+    "Un trouble connu du cycle de l’urée",
+    "Un asthme",
+    "Un diabète de type 2 équilibré",
+    "Une hypertension contrôlée"
+   ],
+   "w": "Le RCP contre-indique notamment le valproate en cas d’hépatite aiguë ou chronique, d’antécédent personnel ou familial d’hépatite sévère, de porphyrie hépatique, de trouble connu du cycle de l’urée, de déficit en carnitine non corrigé, de trouble mitochondrial lié à POLG, avec le millepertuis, et pendant la grossesse sauf absence d’alternative.",
+   "tip": "Demandez toujours les produits de phytothérapie : le millepertuis fait partie des contre-indications.",
+   "s": "RCP Dépakine 500 mg gastro-résistant (rubrique 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60184188/extrait"
+  },
+  {
+   "id": "f184",
+   "c": "Interaction",
+   "th": "Valproate et topiramate",
+   "dif": "Difficile",
+   "q": "Valproate et lamotrigine : quel risque justifie que l’association soit déconseillée ?",
+   "o": [
+    "Un risque accru de réactions cutanées graves, avec hausse des concentrations de lamotrigine",
+    "Une baisse de l’efficacité du valproate",
+    "Une hypoglycémie",
+    "Un risque de saignement"
+   ],
+   "w": "Le valproate augmente les concentrations de lamotrigine. L’association est déconseillée en raison d’un risque majoré de réactions cutanées graves, comme le syndrome de Lyell.",
+   "tip": "Un patient sous lamotrigine qui débute le valproate doit être signalé au prescripteur.",
+   "s": "RCP Dépakine 500 mg gastro-résistant (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60184188/extrait"
+  },
+  {
+   "id": "f185",
+   "c": "Interaction",
+   "th": "Valproate et topiramate",
+   "dif": "Difficile",
+   "q": "Patient épileptique sous valproate hospitalisé et traité par un carbapénème (méropénème…). Quel risque ?",
+   "o": [
+    "Une chute rapide de la valproatémie, avec un risque de crises convulsives",
+    "Un surdosage en valproate",
+    "Une hyperkaliémie",
+    "Aucun risque"
+   ],
+   "w": "Les carbapénèmes font chuter les concentrations d’acide valproïque de 60 à 100 % en environ deux jours, avec un risque de crises convulsives. L’association est déconseillée.",
+   "tip": "Signalez tout antiépileptique au médecin qui prescrit un antibiotique à l’hôpital.",
+   "s": "RCP Dépakine 500 mg gastro-résistant (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60184188/extrait"
+  },
+  {
+   "id": "f186",
+   "c": "Interaction",
+   "th": "Valproate et topiramate",
+   "dif": "Difficile",
+   "q": "Valproate associé au topiramate : quel effet faut-il surveiller ?",
+   "o": [
+    "Une hyperammoniémie, avec un risque d’encéphalopathie",
+    "Une hypoglycémie",
+    "Une hyperkaliémie",
+    "Une coloration des urines"
+   ],
+   "w": "Le RCP du valproate classe l’association au topiramate en précaution d’emploi, en raison d’un risque d’hyperammoniémie pouvant entraîner une encéphalopathie.",
+   "tip": "Vérifiez qu’un patient sous valproate ne reçoit pas de topiramate sans que le prescripteur en soit informé.",
+   "s": "RCP Dépakine 500 mg gastro-résistant (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60184188/extrait"
+  },
+  {
+   "id": "f187",
+   "c": "Posologie",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Topiramate (Epitomax) en prévention de la migraine chez l’adulte : quelle posologie ?",
+   "o": [
+    "Débuter à 25 mg le soir, augmenter chaque semaine, jusqu’à 100 mg par jour en 2 prises",
+    "400 mg par jour d’emblée",
+    "25 mg une fois par mois",
+    "200 mg matin et soir dès le premier jour"
+   ],
+   "w": "Le RCP prévoit de débuter à 25 mg le soir pendant une semaine, puis d’augmenter de 25 mg par jour chaque semaine. La dose recommandée est de 100 mg par jour en 2 prises ; certains patients sont soulagés avec 50 mg par jour.",
+   "tip": "Rappelez que la dose s’augmente semaine après semaine, selon le schéma prescrit.",
+   "s": "RCP Epitomax 50 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69946106/extrait"
+  },
+  {
+   "id": "f188",
+   "c": "Posologie",
+   "th": "Valproate et topiramate",
+   "dif": "Difficile",
+   "q": "Topiramate en monothérapie dans l’épilepsie de l’adulte : quelle dose cible initiale et quel maximum ?",
+   "o": [
+    "Dose cible de 100 à 200 mg par jour en 2 prises, 500 mg par jour au maximum",
+    "10 mg par jour, 50 mg au maximum",
+    "1 000 mg par jour d’emblée",
+    "50 mg par semaine"
+   ],
+   "w": "Le traitement débute à 25 mg le soir pendant une semaine, puis augmente de 25 ou 50 mg par jour par paliers d’une ou deux semaines, en 2 prises. La dose cible initiale est de 100 à 200 mg par jour, avec un maximum recommandé de 500 mg par jour.",
+   "tip": "En association à d’autres antiépileptiques, la dose usuelle est de 200 à 400 mg par jour en 2 prises.",
+   "s": "RCP Epitomax 50 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69946106/extrait"
+  },
+  {
+   "id": "f189",
+   "c": "Bon usage",
+   "th": "Valproate et topiramate",
+   "dif": "Facile",
+   "q": "Topiramate : quel conseil donner pour limiter le risque de calculs rénaux ?",
+   "o": [
+    "Bien s’hydrater pendant tout le traitement",
+    "Limiter les boissons",
+    "Prendre du calcium à chaque repas",
+    "Aucun conseil particulier"
+   ],
+   "w": "Le RCP indique qu’une hydratation adéquate pendant le traitement est très importante : elle peut diminuer le risque de lithiase rénale (néphrolithiase).",
+   "tip": "Rappelez ce conseil d’hydratation à chaque renouvellement.",
+   "s": "RCP Epitomax 50 mg (rubrique 4.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69946106/extrait"
+  },
+  {
+   "id": "f190",
+   "c": "Interaction",
+   "th": "Valproate et topiramate",
+   "dif": "Moyen",
+   "q": "Patiente épileptique sous topiramate et pilule estroprogestative : que conseille le RCP ?",
+   "o": [
+    "Signaler tout changement des saignements et utiliser aussi une méthode barrière",
+    "Arrêter la pilule",
+    "Doubler la dose de pilule",
+    "Aucune précaution"
+   ],
+   "w": "Le topiramate peut diminuer l’exposition à l’éthinylestradiol (jusqu’à 30 % à 800 mg par jour chez des patientes épileptiques), avec une importance clinique inconnue. Le RCP demande de signaler tout changement des saignements et d’utiliser aussi une méthode barrière.",
+   "tip": "Pour une femme susceptible d’avoir des enfants, le topiramate impose de toute façon une contraception hautement efficace.",
+   "s": "RCP Epitomax 50 mg (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69946106/extrait"
   }
  ]
 }

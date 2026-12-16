@@ -156,9 +156,6 @@ textarea.fin{min-height:96px}
 .mi[hidden]{display:none}
 .tile.rk{width:100%;margin:12px 0 4px;font:inherit;color:inherit}
 .tile.rk .ic{background:var(--orb)}
-.rtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.rtab{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--bd);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.rtab.on{background:var(--g);border-color:var(--g);color:#fff}
 .rcard{max-width:520px}
 .rper{margin:0 0 10px;font-size:1.1em}
 .rank{list-style:none;margin:0;padding:0}
@@ -169,3 +166,5 @@ textarea.fin{min-height:96px}
 .rname{flex:1;overflow-wrap:anywhere}
 .rpts{font-weight:700;color:var(--g)}
 .rmine{margin:12px 0 0;color:var(--mut)}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rsel{font:inherit;color:var(--g);background:var(--card);border:3px solid var(--g);border-radius:12px;padding:2px 10px;min-height:48px;cursor:pointer}

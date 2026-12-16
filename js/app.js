@@ -321,7 +321,7 @@ const rankOn=()=>Date.now()>=RANK_AT;
 if(rankOn()&&$('#miRank'))$('#miRank').hidden=false;
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const perKeys=j=>{const t=fromN(j),y=t.getUTCFullYear(),m=t.getUTCMonth()+1;return {w:'w'+(j-(j+3)%7),m:'m'+(y*100+m),q:'q'+(y*10+Math.ceil(m/3)),s:'s'+(y*10+(m>6?2:1)),y:'y'+y}};
-const RK=[['w','Semaine'],['m','Mois'],['q','Trimestre'],['s','Semestre'],['y','Année']];
+const RK=[['w','de la semaine'],['m','du mois'],['q','du trimestre'],['s','du semestre'],['y','de l’année']];
 function perLabel(k,j){const t=fromN(j),y=t.getUTCFullYear(),m=t.getUTCMonth();
  if(k=='w'){const mon=j-(j+3)%7;return 'Semaine du '+fromN(mon).toLocaleDateString('fr-FR',{day:'numeric',month:'long',timeZone:'UTC'})}
  if(k=='m')return MOIS[m]+' '+y;if(k=='q'){const q=Math.ceil((m+1)/3);return (q==1?'1er':q+'e')+' trimestre '+y}
@@ -336,13 +336,12 @@ async function pushRank(){if(!DB||!UID||!S.pseudo||rankBusy)return;const d=today
   await ref.set(n);RANKME=n;RANKC={}}catch(e){}finally{rankBusy=false}}
 async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v;if(!DB||!DB.top)throw Error('hors');const v=(await DB.top('classement',f,5)).filter(x=>x.p&&x[f]>0);RANKC[f]={t:Date.now(),v};return v}
 function rankView(per){window.scrollTo(0,0);per=per||'w';const d=today(),K=perKeys(d),f=K[per],log=isLog();
- app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1>🏆 Classement</h1>
+ app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1 class="rh">🏆 Top 5 <select id="rsel" class="rsel" aria-label="Période du classement">${RK.map(([k,l])=>`<option value="${k}"${k==per?' selected':''}>${l}</option>`).join('')}</select></h1>
  <p class="mut">Les 5 meilleurs joueurs de Posologik. 1 point par bonne réponse aux questions du jour, +1 point pour la question bonus.</p>
- <div class="rtabs" role="tablist">${RK.map(([k,l])=>`<button role="tab" class="rtab${k==per?' on':''}" aria-selected="${k==per}" data-p="${k}">${l}</button>`).join('')}</div>
  <div class="card rcard"><h2 class="rper">${esc(perLabel(per,d))}</h2><div id="rlist"><p class="mut sm">Chargement du classement…</p></div><div id="rme"></div></div>
  ${!log?`<p class="sm mut">Pour participer, <button class="lk" data-a="acct">connecte-toi ou crée ton compte gratuit</button>, puis choisis un pseudo.</p>`:!S.pseudo?`<p class="sm mut"><button class="lk" data-a="setps">😎 Choisis ton pseudo</button> pour apparaître dans le classement.</p>`:''}`;
  app.querySelector('[data-a="home"]').onclick=home;
- app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>rankView(b.dataset.p));
+ $('#rsel').onchange=e=>rankView(e.target.value);
  if(app.querySelector('[data-a="acct"]'))app.querySelector('[data-a="acct"]').onclick=authView;
  if(app.querySelector('[data-a="setps"]'))app.querySelector('[data-a="setps"]').onclick=()=>{try{sessionStorage.removeItem('psLater')}catch(e){}askPseudo()};
  const M=['🥇','🥈','🥉','4','5'];

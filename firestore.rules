@@ -151,11 +151,12 @@ service cloud.firestore {
     }
 
     // Champ facultatif o : l'équipe officinale du joueur (identique à membres/{uid}.o).
-    // Liste : top 10 général, ou les membres d'une équipe (where o == …, 60 max).
+    // Liste : top 10 général, ou les membres de SA propre équipe (where o == …, 60 max ; tout pour l'éditeur).
     match /classement/{uid} {
       allow get: if isOwner(uid) || rankOpen();
       allow list: if rankOpen() && (request.query.limit <= 10
-        || (signedIn() && request.query.limit <= 60 && resource.data.o is string));
+        || (request.query.limit <= 60 && resource.data.o is string && (isEditor()
+            || (signedIn() && resource.data.o == get(/databases/$(database)/documents/membres/$(request.auth.uid)).data.o))));
       allow create, update: if rankWrite(uid);
       // L'éditeur peut seulement retirer un joueur de son équipe (suppression du champ o).
       allow update: if isEditor()
@@ -171,8 +172,8 @@ service cloud.firestore {
     // officines/{id} : nom affiché (choisi par l'éditeur, pas forcément le vrai nom), ouverte ou non.
     match /officines/{oid} {
       allow get: if signedIn();
-      allow list: if isEditor()
-        || (signedIn() && exists(/databases/$(database)/documents/membres/$(request.auth.uid)));
+      // Liste réservée à l'éditeur : un joueur ne voit que sa propre équipe (lue via son code).
+      allow list: if isEditor();
       allow create, update: if isEditor()
         && oid.matches('^[a-z0-9]{8,20}$')
         && request.resource.data.keys().hasOnly(['n', 'on', 't'])
@@ -209,7 +210,8 @@ service cloud.firestore {
 
     // concours/{id} : concours sur une période du classement (k = w<lundi>, m<aaaamm>…), lot à gagner.
     match /concours/{cid} {
-      allow read: if true;
+      allow read: if isEditor()
+        || (signedIn() && exists(/databases/$(database)/documents/membres/$(request.auth.uid)));
       allow create, update: if isEditor()
         && request.resource.data.keys().hasOnly(['t', 'k', 'prix', 'on'])
         && str(request.resource.data.t, 60) && request.resource.data.t.size() >= 2

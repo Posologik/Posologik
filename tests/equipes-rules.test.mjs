@@ -40,7 +40,8 @@ await t('code inconnu',ko(setDoc(doc(b,'membres/B'),{o:'offlac123',c:'INCONNU1',
 await t('officine fermée',ko(setDoc(doc(b,'membres/B'),{o:'offzzz789',c:'ZZZ2027C',t:T})));
 await t('inscrit quelqu’un d’autre',ko(setDoc(doc(b,'membres/C'),{o:'offmer456',c:'MER2027B',t:T})));
 await t('B rejoint la Mer',ok(setDoc(doc(b,'membres/B'),{o:'offmer456',c:'MER2027B',t:T})));
-await t('membre liste les officines',ok(getDocs(collection(a,'officines'))));
+await t('membre liste les officines',ko(getDocs(collection(a,'officines'))));
+await t('éditeur liste les officines',ok(getDocs(collection(ed,'officines'))));
 await t('lit sa propre adhésion',ok(getDoc(doc(a,'membres/A'))));
 await t('lit l’adhésion d’un autre',ko(getDoc(doc(b,'membres/A'))));
 await t('membre liste les adhésions',ko(getDocs(collection(a,'membres'))));
@@ -54,12 +55,15 @@ await t('équipe sans adhésion',ko(setDoc(doc(c,'classement/C'),row({},'Cleo','
 await t('sans équipe : inchangé',ok(setDoc(doc(c,'classement/C'),row({},'Cleo','cleo',3,3))));
 await t('B avec la Mer',ok(setDoc(doc(b,'classement/B'),row({},'Bob','bob',4,4,'offmer456'))));
 const qT=db=>query(collection(db,'classement'),where('o','==','offlac123'),limit(60));
-await t('liste les membres d’une équipe',ok(getDocs(qT(b))));
+await t('liste sa propre équipe',ok(getDocs(qT(a))));
+await t('liste l’équipe d’une autre officine',ko(getDocs(qT(b))));
+await t('non-membre liste une équipe',ko(getDocs(qT(c))));
+await t('éditeur liste une équipe',ok(getDocs(qT(ed))));
 await t('anonyme liste une équipe',ko(getDocs(qT(anon))));
 await t('liste 100 membres refusée',ko(getDocs(query(collection(a,'classement'),where('o','==','offlac123'),limit(100)))));
 await t('liste 60 sans filtre refusée',ko(getDocs(query(collection(a,'classement'),limit(60)))));
 await t('top 5 général toujours ouvert',ok(getDocs(query(collection(anon,'classement'),orderBy(perKeys(d).y,'desc'),limit(5)))));
-const r=(await getDocs(qT(b))).docs.map(x=>x.id);
+const r=(await getDocs(qT(a))).docs.map(x=>x.id);
 await t('la requête d’équipe ne renvoie que l’équipe',r.length==1&&r[0]=='A'?Promise.resolve():Promise.reject(Error(JSON.stringify(r))));
 
 // L'éditeur retire un membre
@@ -77,9 +81,12 @@ await t('garde l’équipe après départ',ko(setDoc(doc(b,'classement/B'),row(B
 await t('retire l’équipe après départ',ok(setDoc(doc(b,'classement/B'),row(B0,'Bob','bob',4,0))));
 
 // Concours
+await setDoc(doc(a,'membres/A'),{o:'offlac123',c:'LAC2027A',t:T});
 const C={t:'Le défi de février',k:'m202702',prix:'Le titre d’officine championne',on:true};
 await t('éditeur crée un concours',ok(setDoc(doc(ed,'concours/c1'),C)));
-await t('anonyme lit les concours',ok(getDocs(collection(anon,'concours'))));
+await t('anonyme lit les concours',ko(getDocs(collection(anon,'concours'))));
+await t('non-membre lit les concours',ko(getDocs(collection(c,'concours'))));
+await t('membre lit les concours',ok(getDocs(collection(a,'concours'))));
 await t('membre crée un concours',ko(setDoc(doc(a,'concours/c2'),C)));
 await t('période invalide',ko(setDoc(doc(ed,'concours/c3'),{...C,k:'février'})));
 await t('concours semaine',ok(setDoc(doc(ed,'concours/c4'),{...C,k:'w'+perKeys(d).w.slice(1)})));

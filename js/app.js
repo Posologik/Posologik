@@ -114,7 +114,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  ${tot.length?`<div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>`:''}
  ${instCard(done)}
  ${rankOn()?`<button class="tile rk" data-a="rank"><span class="ic">🏆</span><span><b>Classement des meilleurs joueurs</b><span class="s">Top 5 de la semaine, du mois, du trimestre, du semestre et de l’année</span></span></button>`:''}
- ${eqOn()?`<button class="tile rk eqt" data-a="eq"><span class="ic">🏥</span><span><b>${TEAM?'Mon équipe : '+esc(TEAMN):'Concours entre collègues'}</b><span class="s">${TEAM?'Le classement de ton officine':'Rejoins l’équipe de ton officine avec son code'}</span></span></button>`:''}
+ ${eqSee()?`<button class="tile rk eqt" data-a="eq"><span class="ic">🏥</span><span><b>${TEAM?'Mon équipe : '+esc(TEAMN):'Concours entre collègues'}</b><span class="s">${TEAM?'Le classement de ton officine':'Rejoins l’équipe de ton officine avec son code'}</span></span></button>`:''}
  <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
  ${CANEDIT?`<div class="card edcard"><b>✏️ Espace éditeurs</b><p class="mut sm" style="margin:4px 0 8px">${ALL.filter(q=>Array.isArray(q.o)&&!q.flash).length} questions · ${Object.keys(EDITS).length} modification(s) en ligne. Vos changements sont visibles aussitôt sur le site.</p><button class="btn" data-a="bank">Gérer les questions</button> <button class="btn alt" data-a="eqadm">🏥 Officines et concours</button></div>`:''}
  <details class="acc" id="acc-wk"><summary>📅 Ma semaine</summary><div class="card"><div class="week">${wk}</div><div class="legend"><span><i style="background:var(--ok)"></i>5/5</span><span><i style="background:var(--or)"></i>presque (1 à 4)</span><span><i style="background:var(--ko)"></i>0/5</span></div><p class="mut sm" style="margin:10px 0 0">Questions de la semaine ${esc(DATA.semaine)}, mises à jour le ${fdate(DATA.maj)}. Touchez un jour déjà joué pour refaire ses questions.</p></div></details>
@@ -229,7 +229,7 @@ function legalView(){window.scrollTo(0,0);app.innerHTML=`<p><button class="btn a
 <h2>Avec un compte Posologik</h2>
 <p>Si vous créez un compte, nous enregistrons votre adresse email, votre progression, vos signalements d’erreurs et vos avis, afin de synchroniser votre progression entre vos appareils. Ces données sont hébergées par Google Firebase et ne sont ni vendues ni utilisées à des fins publicitaires.</p>
 <h2>Équipes officinales</h2>
-<p>Si vous rejoignez l’équipe de votre officine avec un code d’équipe, votre pseudo et vos points du quiz du jour sont visibles par les autres membres connectés qui participent aux équipes, avec le nom affiché de votre équipe. Votre adresse email n’est jamais montrée. Vous pouvez quitter l’équipe à tout moment depuis la page « Mon équipe officinale ».</p>
+<p>Si vous rejoignez l’équipe de votre officine avec un code d’équipe, votre pseudo et vos points du quiz du jour sont visibles uniquement par les autres membres de votre équipe. Votre adresse email n’est jamais montrée. Vous pouvez quitter l’équipe à tout moment depuis la page « Mon équipe officinale ».</p>
 <h2>Statistiques de visite</h2>
 <p>Nous mesurons l’audience avec GoatCounter, un outil sans cookies qui ne collecte pas de données personnelles permettant de vous identifier.</p>
 <h2>Vos droits</h2>
@@ -387,15 +387,16 @@ const EQ_AT=Date.UTC(2027,0,31,23);/* ouverture au public : lundi 1er février 2
 const eqOn=()=>Date.now()>=EQ_AT||CANEDIT;
 const EQ_INTER=false;/* classement entre officines : prêt, masqué pour l'instant (passer à true pour l'afficher) */
 let TEAM='',TEAMN='',TEAMOK=false,EQC={},CONC=null;
-if(eqOn()&&$('#miEq'))$('#miEq').hidden=false;
-try{const c=new URLSearchParams(location.search).get('equipe');if(c){sessionStorage.setItem('pkCode',c);history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
-const pendCode=()=>{try{return sessionStorage.getItem('pkCode')||''}catch(e){return''}};
+try{const c=new URLSearchParams(location.search).get('equipe');if(c){localStorage.setItem('pkCode',c);history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
+const pendCode=()=>{try{return localStorage.getItem('pkCode')||''}catch(e){return''}};
+/* Les équipes ne se montrent qu'aux joueurs invités (lien reçu), aux membres et à l'éditeur */
+const eqSee=()=>eqOn()&&(!!TEAM||!!pendCode()||CANEDIT);
 const codeNorm=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
 const rid=(n,abc)=>{const a=new Uint32Array(n);crypto.getRandomValues(a);return Array.from(a,x=>abc[x%abc.length]).join('')};
 const docData=s=>s&&(typeof s.data=='function'?s.data():s);
 async function loadTeam(){if(!DB||!UID)return;try{const m=docData(await DB.doc('membres/'+UID).get());TEAM=m&&m.o||'';TEAMN='';TEAMOK=true;
  if(TEAM){const o=docData(await DB.doc('officines/'+TEAM).get());TEAMN=o&&o.n||'Mon officine'}}catch(e){}
- if($('#miEq'))$('#miEq').hidden=!eqOn()}
+ if($('#miEq'))$('#miEq').hidden=!eqSee()}
 async function teamRows(o){const c=EQC['t'+o];if(c&&Date.now()-c.t<60000)return c.v;const v=await DB.eq('classement','o',o,60);EQC['t'+o]={t:Date.now(),v};return v}
 async function concours(){if(CONC)return CONC;try{const s=await DB.collection('concours').get();CONC=((s&&s.docs)||[]).map(d=>Object.assign({id:d.id},docData(d)))}catch(e){CONC=[]}return CONC}
 function prevMonthKey(d){const t=fromN(d),y=t.getUTCFullYear(),m=t.getUTCMonth();return 'm'+(m?y*100+m:(y-1)*100+12)}
@@ -403,20 +404,20 @@ function keyLabel(k,d){const c=k[0],v=+k.slice(1);if(c=='w')return perLabel('w',
 async function joinTeam(code){code=codeNorm(code);if(code.length<6)return'Code trop court : vérifie-le auprès de ton officine.';
  try{const c=docData(await DB.doc('codes/'+code).get());if(!c||!c.o)return'Code inconnu. Vérifie-le auprès de ton officine.';
   const o=docData(await DB.doc('officines/'+c.o).get());if(!o||!o.on)return'Cette équipe n’accepte plus de nouveaux membres.';
-  await DB.doc('membres/'+UID).set({o:c.o,c:code,t:new Date().toISOString()});TEAM=c.o;TEAMN=o.n;TEAMOK=true;EQC={};try{sessionStorage.removeItem('pkCode')}catch(e){}
+  await DB.doc('membres/'+UID).set({o:c.o,c:code,t:new Date().toISOString()});TEAM=c.o;TEAMN=o.n;TEAMOK=true;EQC={};
   await pushRank();return''}catch(e){return'Impossible de rejoindre l’équipe pour le moment. Réessaie dans un instant.'}}
-async function leaveTeam(){try{await DB.doc('membres/'+UID).delete()}catch(e){}TEAM='';TEAMN='';TEAMOK=true;EQC={};await pushRank()}
-function eqCard(){if(!eqOn())return'';return TEAM?`<div class="card eqc"><h2 style="margin-top:0">🏥 Mon équipe officinale</h2><p style="margin:0 0 8px">Tu joues pour <b>${esc(TEAMN)}</b>.</p><button class="btn" data-eq="go">Voir le classement de l’équipe</button></div>`
+async function leaveTeam(){try{await DB.doc('membres/'+UID).delete()}catch(e){}try{localStorage.removeItem('pkCode')}catch(e){}TEAM='';TEAMN='';TEAMOK=true;EQC={};await pushRank()}
+function eqCard(){if(!eqSee())return'';return TEAM?`<div class="card eqc"><h2 style="margin-top:0">🏥 Mon équipe officinale</h2><p style="margin:0 0 8px">Tu joues pour <b>${esc(TEAMN)}</b>.</p><button class="btn" data-eq="go">Voir le classement de l’équipe</button></div>`
  :`<div class="card eqc"><h2 style="margin-top:0">🏥 Rejoindre mon équipe officinale</h2><p class="mut sm" style="margin-top:0">Ton officine participe aux concours Posologik ? Entre le code d’équipe qu’on t’a donné pour te mesurer à tes collègues.</p><button class="btn" data-eq="go">Entrer mon code d’équipe</button></div>`}
 function bindEq(root){root.querySelectorAll('[data-eq="go"]').forEach(b=>b.onclick=()=>equipeView())}
-function equipeView(per){window.scrollTo(0,0);const back=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p>`;
+function equipeView(per){if(!eqSee())return home();window.scrollTo(0,0);const back=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p>`;
  const fin=()=>{app.querySelectorAll('[data-a="home"]').forEach(b=>b.onclick=home);const ad=app.querySelector('[data-a="eqadm"]');if(ad)ad.onclick=()=>eqAdminView()};
  const adm=CANEDIT?`<p><button class="btn alt" data-a="eqadm">⚙️ Gérer les officines et les concours</button></p>`:'';
  if(!isLog()){app.innerHTML=`${back}<h1>🏥 Mon équipe officinale</h1><p class="mut">Les concours d’équipe se jouent avec ton compte gratuit et un pseudo : connecte-toi, puis entre le code d’équipe de ton officine.</p><button class="btn" data-a="acct">Se connecter ou créer mon compte</button>`;fin();app.querySelector('[data-a="acct"]').onclick=authView;return}
  if(!S.pseudo){app.innerHTML=`${back}<h1>🏥 Mon équipe officinale</h1><p class="mut">Dans le classement de ton équipe, tes collègues te verront sous ton pseudo. Choisis-le d’abord :</p>${pseudoBox()}`;fin();bindPseudo(()=>equipeView());return}
  if(!TEAM){app.innerHTML=`${back}<h1>🏥 Rejoindre mon équipe officinale</h1><p class="mut">Entre le code d’équipe donné par ton officine. Tes points du quiz du jour compteront pour ton équipe ; tes collègues ne verront que ton pseudo, <b>${esc(S.pseudo)}</b>.</p>
   <div class="card"><label for="eqIn"><b>Code d’équipe</b></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="eqIn" class="fin" style="flex:1;min-width:160px;text-transform:uppercase;letter-spacing:.1em" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="ex. K7RM2QXA" value="${esc(pendCode())}"><button class="btn" id="eqOk" style="margin:0">Rejoindre</button></div><p class="sm" id="eqMsg" role="status" style="margin:8px 0 0"></p></div>
-  <p class="sm mut">Pas de code ? Les équipes sont créées par Posologik. Ton officine veut participer : écris à <a href="mailto:contact.posologik@gmail.com">contact.posologik@gmail.com</a>.</p>${adm}`;fin();
+  ${adm}`;fin();
   const go=async()=>{const m=$('#eqMsg');$('#eqOk').disabled=true;m.style.color='var(--mut)';m.textContent='Vérification…';const e=await joinTeam($('#eqIn').value);if(e){$('#eqOk').disabled=false;m.style.color='var(--ko)';m.textContent=e;return}alertMsg('🏥 Bienvenue dans l’équipe '+TEAMN+' !');equipeView()};
   $('#eqOk').onclick=go;$('#eqIn').onkeydown=e=>{if(e.key=='Enter')go()};return}
  const d=today(),K=perKeys(d);

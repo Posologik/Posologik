@@ -12,10 +12,10 @@ l'interface d'édition : c'est **Firestore qui refuse** les écritures non autor
 | `data/users/{uid}/progress` | le membre seulement | le membre seulement |
 | `pseudos/{clé}` | membres connectés, un pseudo à la fois (pas de liste) | réservé par son propriétaire, impossible à voler |
 | `classement/{uid}` | tout le monde à partir du 21/12/2026 6h00 (top 10 max par requête) | le joueur seulement : 6 points max par jour, jour en cours, pseudo vérifié |
-| `officines/{id}` | membres d’une équipe + éditeurs | éditeurs uniquement |
+| `officines/{id}` | une officine précise (via son code) ; liste : éditeurs | éditeurs uniquement |
 | `codes/{CODE}` | un code précis (membres connectés) ; liste : éditeurs | éditeurs uniquement |
 | `membres/{uid}` | le joueur + éditeurs | le joueur, avec un code valide d’une officine ouverte ; retrait par l’éditeur |
-| `concours/{id}` | tout le monde | éditeurs uniquement |
+| `concours/{id}` | membres d’une équipe + éditeurs | éditeurs uniquement |
 | tout le reste | fermé | fermé |
 
 **Ajouter un éditeur** : ajouter son email dans `isEditor()` de `firestore.rules`
@@ -49,19 +49,20 @@ Pour le classement (33 cas : plafond de 6 points par jour, usurpation de pseudo,
 npx firebase emulators:exec --only firestore --project demo-posologik "node tests/classement-rules.test.mjs firestore.rules"
 ```
 
-Pour les équipes officinales (51 cas : codes, adhésion, équipe usurpée, retrait d’un membre, concours) :
+Pour les équipes officinales (57 cas : groupes privés, codes, adhésion, équipe usurpée, retrait d’un membre, concours) :
 ```bash
 npx firebase emulators:exec --only firestore --project demo-posologik "node tests/equipes-rules.test.mjs firestore.rules"
 ```
 
 ## Équipes officinales
 
-Seul l’éditeur crée les officines (nom affiché, au choix un surnom) et leurs codes d’invitation,
+Les équipes sont des groupes privés : seuls les invités (lien reçu), les membres et l’éditeur les voient ;
+un membre ne lit que le classement de sa propre équipe. Seul l’éditeur crée les officines (nom affiché, au choix un surnom) et leurs codes d’invitation,
 depuis l’espace éditeurs → « Officines et concours ». Un joueur connecté avec un pseudo rejoint son
 équipe avec le code, ou le lien `https://posologik.fr/?equipe=CODE`. Son équipe est recopiée dans
 `classement/{uid}.o` : les règles vérifient qu’elle correspond à `membres/{uid}`. Le classement de
 l’équipe lit ses membres (`where o == …`, 60 max) ; le classement entre officines (moyenne des
-points par membre) est prêt mais masqué (`EQ_INTER` dans `js/app.js`). Les concours portent sur une période du classement (mois ou semaine).
+points par membre) est prêt mais masqué (`EQ_INTER` dans `js/app.js`) ; l’activer demandera d’ouvrir les règles en conséquence. Les concours portent sur une période du classement (mois ou semaine).
 Les pages équipe sont visibles du public à partir du lundi 1er février 2027 à 0h (Paris), tout de
 suite pour l’éditeur. Les règles doivent être déployées **avant** d’utiliser l’espace « Officines et concours ».
 

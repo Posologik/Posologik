@@ -177,3 +177,11 @@ textarea.fin{min-height:96px}
 @keyframes imIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.imc.imnew{animation:none}}
 h1[tabindex="-1"]:focus,#qt:focus{outline:none}
+/* Équipes officinales */
+.tile.eqt .ic{background:var(--okb)}
+.eqc{margin:14px 0}
+.eqconc{margin:12px 0;border:2px solid var(--or)}
+.eqadm{margin:10px 0}.eqadm .row{flex-wrap:wrap}
+.eqcode{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.eqml{list-style:none;padding:0;margin:8px 0 0}.eqml li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}
+.eqadm .row{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}.eqadm .row .btn{flex:1 1 45%;margin:0}

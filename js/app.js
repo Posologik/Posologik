@@ -114,7 +114,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  ${tot.length?`<div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>`:''}
  ${instCard(done)}
  ${rankOn()?`<button class="tile rk" data-a="rank"><span class="ic">🏆</span><span><b>Classement des meilleurs joueurs</b><span class="s">Top 5 de la semaine, du mois, du trimestre, du semestre et de l’année</span></span></button>`:''}
- ${eqOn()?`<button class="tile rk eqt" data-a="eq"><span class="ic">🏥</span><span><b>${TEAM?'Mon équipe : '+esc(TEAMN):'Concours entre collègues'}</b><span class="s">${TEAM?'Le classement de ton officine et des officines participantes':'Rejoins l’équipe de ton officine avec son code'}</span></span></button>`:''}
+ ${eqOn()?`<button class="tile rk eqt" data-a="eq"><span class="ic">🏥</span><span><b>${TEAM?'Mon équipe : '+esc(TEAMN):'Concours entre collègues'}</b><span class="s">${TEAM?'Le classement de ton officine':'Rejoins l’équipe de ton officine avec son code'}</span></span></button>`:''}
  <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
  ${CANEDIT?`<div class="card edcard"><b>✏️ Espace éditeurs</b><p class="mut sm" style="margin:4px 0 8px">${ALL.filter(q=>Array.isArray(q.o)&&!q.flash).length} questions · ${Object.keys(EDITS).length} modification(s) en ligne. Vos changements sont visibles aussitôt sur le site.</p><button class="btn" data-a="bank">Gérer les questions</button> <button class="btn alt" data-a="eqadm">🏥 Officines et concours</button></div>`:''}
  <details class="acc" id="acc-wk"><summary>📅 Ma semaine</summary><div class="card"><div class="week">${wk}</div><div class="legend"><span><i style="background:var(--ok)"></i>5/5</span><span><i style="background:var(--or)"></i>presque (1 à 4)</span><span><i style="background:var(--ko)"></i>0/5</span></div><p class="mut sm" style="margin:10px 0 0">Questions de la semaine ${esc(DATA.semaine)}, mises à jour le ${fdate(DATA.maj)}. Touchez un jour déjà joué pour refaire ses questions.</p></div></details>
@@ -385,6 +385,7 @@ function rankView(per){window.scrollTo(0,0);per=per||'w';const d=today(),K=perKe
    le classement des officines fait la moyenne des points par membre. Points et périodes : ceux du classement. */
 const EQ_AT=Date.UTC(2027,0,31,23);/* ouverture au public : lundi 1er février 2027, 0h heure de Paris */
 const eqOn=()=>Date.now()>=EQ_AT||CANEDIT;
+const EQ_INTER=false;/* classement entre officines : prêt, masqué pour l'instant (passer à true pour l'afficher) */
 let TEAM='',TEAMN='',TEAMOK=false,EQC={},CONC=null;
 if(eqOn()&&$('#miEq'))$('#miEq').hidden=false;
 try{const c=new URLSearchParams(location.search).get('equipe');if(c){sessionStorage.setItem('pkCode',c);history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
@@ -423,8 +424,8 @@ function equipeView(per){window.scrollTo(0,0);const back=`<p><button class="btn 
  <div id="eqConc"></div>
  <h2 class="rh">Classement de l’équipe <select id="eqSel" class="rsel" aria-label="Période"><option value="">…</option></select></h2>
  <div class="card rcard"><div id="eqList"><p class="mut sm">Chargement…</p></div></div>
- <h2>🏆 Classement des officines</h2><div class="card rcard"><p class="mut sm" style="margin-top:0">Moyenne des points par membre de l’équipe : chaque collègue compte, même les petites équipes peuvent gagner.</p><div id="eqOff"><p class="mut sm">Chargement…</p></div></div>
- <p class="sm mut">Les autres officines ne voient que les pseudos. <button class="lk" id="eqLeave">Quitter l’équipe</button></p>${adm}`;fin();
+ ${EQ_INTER?`<h2>🏆 Classement des officines</h2><div class="card rcard"><p class="mut sm" style="margin-top:0">Moyenne des points par membre de l’équipe : chaque collègue compte, même les petites équipes peuvent gagner.</p><div id="eqOff"><p class="mut sm">Chargement…</p></div></div>`:''}
+ <p class="sm mut">Tes collègues ne voient que ton pseudo. <button class="lk" id="eqLeave">Quitter l’équipe</button></p>${adm}`;fin();
  $('#eqLeave').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmer : quitter l’équipe '+TEAMN;return}await leaveTeam();alertMsg('Tu as quitté l’équipe.');equipeView()};
  concours().then(cs=>{const now=new Set(Object.values(K)),act=cs.filter(c=>c.on&&now.has(c.k));
   const opts=act.map(c=>[c.k,'🎯 '+c.t]).concat([[K.w,'de la semaine'],[K.m,'du mois'],[prevMonthKey(d),'du mois dernier'],[K.y,'de l’année']]).filter((x,i,a)=>a.findIndex(y=>y[0]==x[0])==i);
@@ -436,7 +437,7 @@ async function eqLists(f,d){const pm=prevMonthKey(d),M=['🥇','🥈','🥉'];
  try{const v=await teamRows(TEAM),L=$('#eqList');if(!L)return;const champ=v.reduce((b,x)=>(x[pm]||0)>((b&&b[pm])||0)?x:b,null);
   const r=v.filter(x=>x.p).sort((a,b)=>(b[f]||0)-(a[f]||0)||String(a.p).localeCompare(b.p));
   L.innerHTML=`<ol class="rank">${r.map((x,i)=>`<li class="${x.id===UID?'me':''}"><span class="rpos" aria-label="${i+1}e">${(x[f]||0)>0&&i<3?M[i]:i+1}</span><b class="rname">${esc(x.p)}${champ&&champ.id==x.id?' <span title="Champion·ne du mois dernier" aria-label="Champion du mois dernier">👑</span>':''}</b><span class="rpts">${x[f]||0} pt${(x[f]||0)>1?'s':''}</span></li>`).join('')}</ol>${r.length<2?'<p class="sm mut">Invite tes collègues à rejoindre l’équipe avec le même code !</p>':''}${champ?'<p class="sm mut" style="margin:8px 0 0">👑 Champion·ne de l’équipe le mois dernier</p>':''}`}catch(e){const L=$('#eqList');if(L)L.innerHTML='<p class="mut">Classement indisponible pour le moment.</p>'}
- try{const s=await DB.collection('officines').get(),offs=((s&&s.docs)||[]).map(x=>Object.assign({id:x.id},docData(x)));
+ if(EQ_INTER)try{const s=await DB.collection('officines').get(),offs=((s&&s.docs)||[]).map(x=>Object.assign({id:x.id},docData(x)));
   const rows=await Promise.all(offs.map(async o=>{const v=o.id==TEAM?await teamRows(TEAM):await teamRows(o.id).catch(()=>[]);const n=v.length,tot=v.reduce((a,x)=>a+(x[f]||0),0);return {id:o.id,n:o.n,m:n,avg:n?tot/n:0}}));
   const r=rows.filter(x=>x.m>0).sort((a,b)=>b.avg-a.avg||b.m-a.m),O=$('#eqOff');if(!O)return;
   O.innerHTML=r.length?`<ol class="rank">${r.map((x,i)=>`<li class="${x.id===TEAM?'me':''}"><span class="rpos" aria-label="${i+1}e">${x.avg>0&&i<3?M[i]:i+1}</span><b class="rname">${esc(x.n)} <span class="sm mut">· ${x.m} membre${x.m>1?'s':''}</span></b><span class="rpts">${(Math.round(x.avg*10)/10).toLocaleString('fr-FR')} pt${x.avg>=2?'s':''}</span></li>`).join('')}</ol>`:'<p class="mut">Aucune équipe pour le moment.</p>'}catch(e){const O=$('#eqOff');if(O)O.innerHTML='<p class="mut">Classement des officines indisponible pour le moment.</p>'}}
@@ -447,7 +448,7 @@ async function eqAdminView(){if(!CANEDIT)return home();window.scrollTo(0,0);
  app.innerHTML=`<p><button class="btn alt sm2" data-a="back">← Mon équipe</button></p><h1>⚙️ Officines et concours</h1><p class="mut">Visible seulement par vous (éditeur). Le nom de l’officine s’affiche dans le classement des officines : avec l’accord de l’officine, ou choisissez un surnom (ex. « Les Potards du Lac »).</p>
  <div class="card edf"><h2 style="margin-top:0">➕ Nouvelle officine</h2><label for="oNm">Nom affiché</label><input id="oNm" maxlength="40"><button class="btn" id="oAdd">Créer l’officine et son code</button><p class="sm" id="oMsg" role="status"></p></div>
  <h2>Officines</h2><div id="oList"><p class="mut sm">Chargement…</p></div>
- <div class="card edf"><h2 style="margin-top:0">🎯 Nouveau concours</h2><p class="mut sm" style="margin-top:0">Il s’affiche en tête du classement de chaque équipe pendant la période choisie.</p><label for="cT">Titre</label><input id="cT" maxlength="60" placeholder="ex. Le défi de février"><label for="cK">Période</label><select id="cK"></select><label for="cP">À gagner (facultatif)</label><input id="cP" maxlength="200" placeholder="ex. Le titre d’officine championne et un diplôme à afficher"><button class="btn" id="cAdd">Créer le concours</button><p class="sm" id="cMsg" role="status"></p></div>
+ <div class="card edf"><h2 style="margin-top:0">🎯 Nouveau concours</h2><p class="mut sm" style="margin-top:0">Il s’affiche en tête du classement de chaque équipe pendant la période choisie.</p><label for="cT">Titre</label><input id="cT" maxlength="60" placeholder="ex. Le défi de février"><label for="cK">Période</label><select id="cK"></select><label for="cP">À gagner (facultatif)</label><input id="cP" maxlength="200" placeholder="ex. Le titre de champion·ne de l’officine"><button class="btn" id="cAdd">Créer le concours</button><p class="sm" id="cMsg" role="status"></p></div>
  <h2>Concours</h2><div id="cList"><p class="mut sm">Chargement…</p></div>`;
  app.querySelector('[data-a="back"]').onclick=()=>equipeView();
  const d=today(),ks=[];for(let i=0;i<6;i++){const t=fromN(d),y=t.getUTCFullYear(),m=t.getUTCMonth()+i,k='m'+((y+Math.floor(m/12))*100+m%12+1);ks.push([k,'Mois : '+keyLabel(k,d)])}

@@ -60,8 +60,8 @@ Seul l’éditeur crée les officines (nom affiché, au choix un surnom) et leur
 depuis l’espace éditeurs → « Officines et concours ». Un joueur connecté avec un pseudo rejoint son
 équipe avec le code, ou le lien `https://posologik.fr/?equipe=CODE`. Son équipe est recopiée dans
 `classement/{uid}.o` : les règles vérifient qu’elle correspond à `membres/{uid}`. Le classement de
-l’équipe lit ses membres (`where o == …`, 60 max) ; le classement des officines fait la moyenne des
-points par membre. Les concours portent sur une période du classement (mois ou semaine).
+l’équipe lit ses membres (`where o == …`, 60 max) ; le classement entre officines (moyenne des
+points par membre) est prêt mais masqué (`EQ_INTER` dans `js/app.js`). Les concours portent sur une période du classement (mois ou semaine).
 Les pages équipe sont visibles du public à partir du lundi 1er février 2027 à 0h (Paris), tout de
 suite pour l’éditeur. Les règles doivent être déployées **avant** d’utiliser l’espace « Officines et concours ».
 

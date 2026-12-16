@@ -1,0 +1,16 @@
+{
+  "name": "Posologik – le quiz quotidien du médicament",
+  "short_name": "Posologik",
+  "description": "Le bon conseil, à la bonne dose : 5 questions par jour sur le médicament.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b2545",
+  "theme_color": "#0b2545",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

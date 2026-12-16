@@ -21,8 +21,9 @@ async function pushCloud(){const r=progRef();if(!r)return;try{await r.set({s:JSO
 function mergeProg(R){if(!R||typeof R!='object')return;const newer=(R.t||0)>(S.t||0);const A=newer?R:S,B=newer?S:R;
  const days=Object.assign({},A.days||{});Object.entries(B.days||{}).forEach(([k,v])=>{const a=days[k];if(!a||(!a.done&&(v.done||((v.res||[]).length>(a.res||[]).length))))days[k]=v});
  const flags=[...(A.flags||[]),...(B.flags||[])].filter((f,i,arr)=>arr.findIndex(g=>g.t==f.t&&g.qid==f.qid)==i);
- S=Object.assign(S,{days,wrong:Array.isArray(A.wrong)?A.wrong:[],seen:[...new Set([...(A.seen||[]),...(B.seen||[])])],flags,t:Math.max(R.t||0,S.t||0),xp:Math.max(A.xp||0,B.xp||0),pseudo:A.pseudo||B.pseudo||'',xpIds:[...new Set([...(A.xpIds||[]),...(B.xpIds||[])])]})}
-async function pullCloud(){const r=progRef();if(!r)return;try{const s=await r.get();const v=s&&(typeof s.data=='function'?s.data():s);if(v&&v.s){let R=null;try{R=JSON.parse(v.s)}catch(e){}if(R){R.t=v.t||R.t;mergeProg(R)}}CLOUD='ok';try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}await pushCloud()}catch(e){CLOUD='err'}showCloud()}
+ S=Object.assign(S,{days,wrong:Array.isArray(A.wrong)?A.wrong:[],seen:[...new Set([...(A.seen||[]),...(B.seen||[])])],flags,t:Math.max(R.t||0,S.t||0),xp:Math.max(A.xp||0,B.xp||0),pseudo:A.pseudo||B.pseudo||'',xpIds:[...new Set([...(A.xpIds||[]),...(B.xpIds||[])])]});
+ if(A.im||B.im){const a=A.im||{},b=B.im||{},won=(a.won||[]).slice();(b.won||[]).forEach(x=>{if(!won.some(y=>y.w==x.w))won.push(x)});S.im={n:Math.min(IM_MAX,a.n||0),saved:[...new Set([...(a.saved||[]),...(b.saved||[])])],won}}}
+async function pullCloud(){const r=progRef();if(!r)return;try{const s=await r.get();const v=s&&(typeof s.data=='function'?s.data():s);if(v&&v.s){let R=null;try{R=JSON.parse(v.s)}catch(e){}if(R){R.t=v.t||R.t;mergeProg(R);imCheck()}}CLOUD='ok';try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}await pushCloud()}catch(e){CLOUD='err'}showCloud()}
 function showCloud(){const el=document.getElementById('cloud');if(el)el.innerHTML=cloudMsg()}
 function cloudMsg(){return CLOUD=='ok'?'☁️ Progression sauvegardée sur votre compte Posologik : retrouvez-la sur tous vos appareils.':CLOUD=='err'?'⚠️ Sauvegarde en ligne indisponible pour le moment : votre progression reste enregistrée sur cet appareil.':'📱 Progression enregistrée sur cet appareil seulement.'}
 
@@ -46,7 +47,25 @@ const good=q=>q.yn?(q.ans?'Oui, délivrable sans ordonnance':'Non, ordonnance ob
 const bonusQ=n=>BYID[(DATA.bonus||[])[wIdx(n)]];
 const score=r=>(r||[]).filter(Boolean).length;
 const cls=r=>{const s=score(r);return s==5?'p5':s==0?'p0':'pp'};
-function streak(){let n=0,d=today();if(!(S.days[d]&&S.days[d].done))d--;while(S.days[d]&&S.days[d].done){n++;d--}return n}
+/* Un jour « tenu » : quiz du jour terminé, ou jour manqué sauvé par une immunité */
+const imSaved=d=>!!(S.im&&(S.im.saved||[]).includes(d));
+const held=d=>!!(S.days[d]&&S.days[d].done)||imSaved(d);
+function streak(){let n=0,d=today();if(!held(d))d--;while(held(d)){n++;d--}return n}
+
+/* Récompense secrète : l'immunité protège la série d'un jour manqué.
+   Elle se gagne avec une semaine parfaite (toutes les questions du quiz du jour réussies, du lundi au dimanche),
+   une seule par mois, deux en réserve au maximum. Elle s'utilise toute seule. */
+const IM_MAX=2;
+const perfectDay=d=>{const X=S.days[d];return !!(X&&X.done&&(X.res||[]).length&&(X.res||[]).every(v=>v===true))};
+function imEarn(){const d=today();if(wIdx(d)!=6)return false;const mon=d-6;for(let i=0;i<7;i++)if(!perfectDay(mon+i))return false;
+ const im=S.im=S.im||{n:0,saved:[],won:[]};im.won=im.won||[];const m=iso(d).slice(0,7);
+ if(im.won.some(w=>w.w==mon||w.m==m)||(im.n||0)>=IM_MAX)return false;
+ im.n=(im.n||0)+1;im.won.push({w:mon,m});return true}
+function imUse(){const im=S.im;if(!im||!im.n)return 0;const d=today();let last=d-1,gap=0;
+ while(gap<=IM_MAX&&!held(last)){last--;gap++}
+ if(!gap||gap>im.n||!held(last))return 0;
+ im.saved=im.saved||[];for(let k=1;k<=gap;k++)im.saved.push(last+k);im.n-=gap;save();return gap}
+function imCheck(){const g=imUse();if(g)alertMsg(g>1?'🛡️ '+g+' immunités ont protégé votre série.':'🛡️ Une immunité a protégé votre série.')}
 
 /* Petits médicaments du pilulier : gélule, comprimé sécable, comprimé ovale, capsule molle, comprimé losange */
 const MEDS=[
@@ -92,7 +111,8 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  ${done?`<div class="row"><button class="btn" data-a="review">Revoir les réponses du jour</button>${S.wrong.length?`<button class="btn alt" data-a="errors">Mes erreurs (${S.wrong.length})</button>`:''}</div>${bonusCard}<p class="mut sm">De nouvelles questions vous attendent demain.</p>`
  :`<button class="btn" data-a="start">${st.length?'Reprendre':'Commencer'}</button>`}
  ${xpCard()}
- <div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>
+ ${tot.length?`<div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>`:''}
+ ${instCard(done)}
  ${rankOn()?`<button class="tile rk" data-a="rank"><span class="ic">🏆</span><span><b>Classement des meilleurs joueurs</b><span class="s">Top 5 de la semaine, du mois, du trimestre, du semestre et de l’année</span></span></button>`:''}
  <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
  ${CANEDIT?`<div class="card edcard"><b>✏️ Espace éditeurs</b><p class="mut sm" style="margin:4px 0 8px">${ALL.filter(q=>Array.isArray(q.o)&&!q.flash).length} questions · ${Object.keys(EDITS).length} modification(s) en ligne. Vos changements sont visibles aussitôt sur le site.</p><button class="btn" data-a="bank">Gérer les questions</button></div>`:''}
@@ -108,7 +128,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
   <a href="https://www.tiktok.com/@posologik" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur TikTok"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.3c0-3.4 2.8-5.9 6.3-5.6v3.3c-.3-.1-.6-.1-.9-.1-1.5 0-2.6 1.1-2.6 2.5s1.1 2.5 2.5 2.5c1.5 0 2.6-1.1 2.6-2.7V3h3.7z"/></svg><span>TikTok</span></a>
  </div>
  <p class="disc">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin. Actualités issues de l’ANSM et de la HAS, valables pour la France métropolitaine ; dans les DROM-COM, certaines mesures (contingentements, remplacements) peuvent différer, ce qui est précisé quand l’ANSM l’indique. Une erreur ? Utilisez « Signaler une erreur » sous chaque question.</p>
- <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;font-weight:600;color:var(--blue,#1557b0)">À propos de Posologik</a><br><button class="lk" data-a="legal">Mentions légales et confidentialité</button></p>`;
+ <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue,#1557b0)">À propos de Posologik</a><br><button class="lk" data-a="legal">Mentions légales et confidentialité</button></p>`;
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>b.dataset.c=='__err'?startErrors():startTrain(b.dataset.c));
  const a=k=>app.querySelector(`[data-a="${k}"]`);
  if($('#bMed'))$('#bMed').onclick=medalsView;
@@ -174,11 +194,12 @@ function quiz(){window.scrollTo(0,0);const q=run.qs[run.i],opts=optsFor(q,today(
  app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p>
  ${run.mode=='daily'?pill(run.res,run.i,false):run.mode=='bonus'?`<p style="color:var(--or);font-weight:700;margin:12px 0 0">⭐ Question bonus du jour</p>`:`<p class="mut">Entraînement · ${esc(run.cat)} · ${run.i+1}/${n}</p><div class="prog"><i style="width:${run.i/n*100}%"></i></div>`}
  <div style="margin-top:14px"><span class="tag ${q.flash?'flash':isA?'actu':''}">${q.flash?'⚡ L’Actu-Flash · '+esc(q.org||'')+' · '+fdate(q.d):isA?'Actualité '+esc(q.org||'')+' · '+fdate(q.d):esc(q.c)}</span>${q.th&&!isA&&!q.flash?`<span class="tag">${esc(q.th)}</span>`:''}${q.dif?`<span class="tag dif d-${esc(q.dif.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase())}">${esc(q.dif)}</span>`:''}</div>
- <div class="q" id="qt">${esc(q.q)}</div>
+ <div class="q" id="qt" tabindex="-1">${esc(q.q)}</div>
  <div role="group" aria-labelledby="qt">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
  <div id="fb"></div>`;
  app.querySelector('[data-a="home"]').onclick=home;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k,opts,q));
+ try{$('#qt').focus({preventScroll:true})}catch(e){}
 }
 /* Niveaux et points d'expérience */
 const LV=[[0,'Moldu'],[30,'Bizut'],[90,'Potard'],[180,'Alchimiste'],[320,'Herboriste'],[500,'Apothicaire'],[750,'Maître apothicaire'],[1100,'Gardien des poisons'],[1700,'Sage de l’officine'],[2500,'Maître du comptoir']];
@@ -213,7 +234,7 @@ function legalView(){window.scrollTo(0,0);app.innerHTML=`<p><button class="btn a
 </div>
 <p class="mut sm">Dernière mise à jour : 12 décembre 2026.</p>`;$('#lb').onclick=home}
 function medalsView(){window.scrollTo(0,0);const i=lvl(S.xp||0);
- app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>🏅 Mes médailles</h1><p class="mut">${i+1} médaille${i?'s':''} sur ${LV.length} · ${S.xp||0} XP. Chaque niveau atteint débloque un nouveau trophée.</p>${medalGrid()}`;$('#ab').onclick=home}
+ app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>🏅 Mes médailles</h1><p class="mut">${i+1} médaille${i?'s':''} sur ${LV.length} · ${S.xp||0} XP. Chaque niveau atteint débloque un nouveau trophée.</p>${medalGrid()}${imSection()}`;$('#ab').onclick=home}
 const lvl=x=>{let i=0;LV.forEach((l,k)=>{if(x>=l[0])i=k});return i};
 function xpCard(){const x=S.xp||0,i=lvl(x),nx=LV[i+1],cur=LV[i][0],p=nx?Math.round((x-cur)*100/(nx[0]-cur)):100;
  return `<div class="card xpc"><div class="xph"><span class="xmd">${medal(i,true,40)}</span><span class="xpb">Niv. ${i+1}</span><b>${esc(LV[i][1])}</b><span class="mut sm" style="margin-left:auto">${x} XP</span></div><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Progression vers le niveau suivant"><i style="width:${p}%"></i></span><p class="mut sm" style="margin:6px 0 0">${nx?`Encore ${nx[0]-x} XP pour devenir <b>${esc(nx[1])}</b>`:'Niveau maximum atteint : bravo !'}</p><button class="lk" id="bMed" style="margin-top:6px">🏅 Voir mes médailles (${i+1}/${LV.length})</button></div>`}
@@ -225,7 +246,7 @@ function answer(k,opts,q){const ok=opts[k].ok;
  S.seen=[...new Set([...(S.seen||[]),q.id])];
  const w=new Set(S.wrong);ok?w.delete(q.id):w.add(q.id);S.wrong=[...w];
  const last=run.res.length>=run.qs.length;
- if(run.mode=='daily'&&last)S.days[today()].done=true;
+ if(run.mode=='daily'&&last){S.days[today()].done=true;if(imEarn())run.imNew=true}
  let xg=0;const xi=new Set(S.xpIds||[]);if(ok&&!xi.has(q.id)&&run.mode!='review'){xg+=1;xi.add(q.id);S.xpIds=[...xi]}
  {const D=S.days[today()],dayOk=D&&D.done&&(D.res||[]).filter(v=>v===true).length==5,hasB=!!bonusQ(today());
   if(D&&!D.perfect&&dayOk&&((run.mode=='bonus'&&ok)||(run.mode=='daily'&&last&&!hasB))){D.perfect=true;xg+=1}}
@@ -242,9 +263,10 @@ function answer(k,opts,q){const ok=opts[k].ok;
 
 function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,daily=run.mode!='train',canAg=run.mode=='train'&&run.again&&!(run.cat=='Mes erreurs'&&!S.wrong.length);
  app.innerHTML=`<p style="display:flex;gap:8px;justify-content:space-between;align-items:center"><button class="btn alt sm2" data-a="home">← Accueil</button>${canAg?`<button class="btn sm2" data-a="again" style="margin-left:auto">Continuer →</button>`:''}</p>
- <h1>${run.mode=='review'?'Réponses du jour':sc==n?'Bravo : '+sc+'/'+n:'Résultat : '+sc+'/'+n}</h1>
+ <h1 tabindex="-1">${run.mode=='review'?'Réponses du jour':sc==n?'Bravo : '+sc+'/'+n:'Résultat : '+sc+'/'+n}</h1>
  ${daily?pill(run.res,-1,true):''}
- ${run.mode=='daily'?`<p class="mut">${streak()>1?'🔥 '+streak()+' jours d’affilée, continuez !':'Revenez demain pour 5 nouvelles questions.'}</p>${bonusQ(today())&&S.days[today()].bonus===undefined?`<button class="btn" id="bb" style="background:var(--or)">⭐ Question bonus : délivrable sans ordonnance ?</button>`:''}`:''}
+ ${shareOk()?`<button class="btn share" data-a="share">📤 Partager mon score</button>`:''}
+ ${run.mode=='daily'?`<p class="mut">${streak()>1?'🔥 '+streak()+' jours d’affilée, continuez !':'Revenez demain pour 5 nouvelles questions.'}</p>${run.imNew?imReveal():''}${!isLog()&&window.PKAUTH?`<div class="card savec"><b>💾 Sauvegardez votre série</b><p class="mut sm" style="margin:4px 0 8px">Votre progression n’est enregistrée que sur cet appareil. Avec un compte gratuit, vous la retrouvez partout, même si vous changez de téléphone.</p><button class="btn alt" data-a="save">Créer mon compte gratuit</button></div>`:''}${bonusQ(today())&&S.days[today()].bonus===undefined?`<button class="btn" id="bb" style="background:var(--or)">⭐ Question bonus : délivrable sans ordonnance ?</button>`:''}`:''}
  ${run.qs.map((q,i)=>`<div class="card" style="margin:12px 0;border-left:6px solid var(--${run.res[i]?'ok':'ko'})"><span class="tag ${q.c=='Actualité'?'actu':''}">${esc(q.c)}${q.org?' '+esc(q.org):''}</span>
  <p style="font-weight:700;margin:8px 0">${run.res[i]?'✓':'✗'} ${esc(q.q)}</p>${run.res[i]?'':`<p class="sm" style="margin:0 0 6px;color:var(--ko)">Votre réponse : ${esc(run.picks[i]||'')}</p>`}<p style="margin:0 0 6px"><b>Bonne réponse :</b> ${esc(good(q))}</p><p class="mut sm" style="margin:0">${esc(q.w)}</p>${q.tip?`<div class="tip sm"><b>Au comptoir :</b> ${esc(q.tip)}</div>`:''}${srcBox(q)}${editLink(q)}${flagBox(q)}</div>`).join('')}
  ${canAg?`<button class="btn" data-a="again" style="width:100%;margin:6px 0 4px">Continuer → 5 nouvelles questions</button>`:''}<div class="row">${S.wrong.length?`<button class="btn" data-a="errors">Retravailler mes erreurs (${S.wrong.length})</button>`:''}<button class="btn alt" data-a="home">Retour à l’accueil</button></div>`;
@@ -252,7 +274,9 @@ function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,d
  const e=app.querySelector('[data-a="errors"]');if(e)e.onclick=startErrors;
  app.querySelectorAll('[data-a="again"]').forEach(b=>b.onclick=()=>run.again());
  const bb=$('#bb');if(bb)bb.onclick=startBonus;
- bindFlags(app);
+ const sh=app.querySelector('[data-a="share"]');if(sh)sh.onclick=shareScore;
+ const sv=app.querySelector('[data-a="save"]');if(sv)sv.onclick=()=>authView();
+ run.imNew=false;bindFlags(app);try{app.querySelector('h1').focus({preventScroll:true})}catch(e){}
 }
 
 
@@ -402,14 +426,42 @@ document.querySelectorAll('.gohome').forEach(el=>{el.onclick=()=>{$('#menu').hid
 $('#bMenu').onclick=()=>{const m=$('#menu'),o=m.hidden;m.hidden=!o;$('#bMenu').setAttribute('aria-expanded',o)};
 document.addEventListener('click',ev=>{const m=$('#menu');if(!m.hidden&&!m.contains(ev.target)&&ev.target.id!='bMenu'){m.hidden=true;$('#bMenu').setAttribute('aria-expanded',false)}});
 document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>{$('#menu').hidden=true;const k=b.dataset.m;if(k.startsWith('s:')){if(!document.getElementById(k.slice(2)))home();const d=document.getElementById(k.slice(2));if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)}}else if(k=='med')medalsView();else if(k=='err'){if(S.wrong.length)startErrors();else alertMsg('Aucune erreur pour le moment')}else if(k=='seen'){if((S.seen||[]).length)startSeen();else alertMsg('Aucune question vue pour le moment')}else if(k=='avis')avisView();else if(k=='legal')legalView();else if(k=='rank')rankView()});
+/* Partager son score du jour */
+const shareOk=()=>{const X=S.days[today()];return (run.mode=='daily'||run.mode=='review')&&!!(X&&X.done)};
+function shareTxt(){const d=today(),X=S.days[d],st=streak();
+ return `Posologik · ${fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}\n${(X.res||[]).map(v=>v?'🟩':'🟥').join('')} ${score(X.res)}/${(X.res||[]).length}${st>1?`\n🔥 ${st} jours d’affilée`:''}\nhttps://posologik.fr`}
+async function shareScore(){const t=shareTxt();
+ if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name=='AbortError')return}}
+ try{await navigator.clipboard.writeText(t);alertMsg('Score copié : collez-le dans un message.');return}catch(e){}
+ const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();alertMsg(ok?'Score copié : collez-le dans un message.':'Copie impossible sur cet appareil.')}
+
+/* Installer Posologik sur l'écran d'accueil */
+let INST=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(document.getElementById('acc-wk'))try{home()}catch(x){}});
+window.addEventListener('appinstalled',()=>{INST=null;S.noInst=1;save()});
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const iosSafari=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+function instCard(done){if(!done||S.noInst||standalone()||!(INST||iosSafari()))return '';
+ return `<div class="card instc"><b>📲 Posologik sur votre écran d’accueil</b><p class="mut sm" style="margin:4px 0 8px">${INST?'Retrouvez votre quiz du jour en un geste, comme une application, même sans réseau.':'Dans Safari, touchez <b>Partager</b> puis <b>Sur l’écran d’accueil</b> : votre quiz du jour sera à portée de doigt, même sans réseau.'}</p><div class="row">${INST?'<button class="btn" data-i="go">Ajouter à l’écran d’accueil</button>':''}<button class="btn alt" data-i="no">${INST?'Plus tard':'Compris'}</button></div></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-i]');if(!b)return;
+ if(b.dataset.i=='go'&&INST){INST.prompt();try{const r=await INST.userChoice;if(r&&r.outcome=='accepted')S.noInst=1}catch(x){}INST=null}else S.noInst=1;save();home()});
+if('serviceWorker' in navigator&&location.protocol=='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+/* Immunité : affichage */
+function imShields(n){return [0,1].map(i=>`<span class="ims${i<n?' on':''}" aria-hidden="true">🛡️</span>`).join('')}
+function imReveal(){return `<div class="card imc imnew"><b>🤫 Récompense secrète débloquée !</b><p style="margin:6px 0">${imShields((S.im&&S.im.n)||0)}</p><p class="sm" style="margin:0">Une semaine parfaite vous offre une <b>immunité</b> : si vous manquez un jour, elle protégera votre 🔥 série. Retrouvez-la dans <b>Mes médailles</b>.</p></div>`}
+function imSection(){const im=S.im;if(!im||!(im.won||[]).length)return '';const n=im.n||0,sv=(im.saved||[]).length;
+ return `<h2>🤫 Récompense secrète</h2><div class="card imc"><p style="margin:0 0 6px">${imShields(n)}</p><b>${n} immunité${n>1?'s':''} en réserve sur ${IM_MAX}</b>
+ <p class="mut sm" style="margin:6px 0">Une immunité protège votre 🔥 série si vous manquez un jour : elle s’utilise toute seule. Elle se gagne en réussissant toutes les questions du quiz du jour, chaque jour du lundi au dimanche. Une seule par mois, deux en réserve au maximum.</p>
+ <p class="sm" style="margin:0">${im.won.length} gagnée${im.won.length>1?'s':''}${sv?` · ${sv} jour${sv>1?'s':''} de série sauvé${sv>1?'s':''}`:''}</p></div>`}
 function alertMsg(t){const p=document.createElement('div');p.className='toast';p.textContent=t;document.body.appendChild(p);setTimeout(()=>p.remove(),2200)}
 $('#bSize').onclick=()=>{S.size=S.size%3+1;save();applyA()};
 $('#bHc').onclick=()=>{S.hc=S.hc?0:1;save();applyA()};
 applyA();
 
 /* Chargement des questions de la semaine, puis connexion (facultative) pour les errata */
-Promise.all([fetch('questions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),fetch('flash.json',{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))]).then(([j,fj])=>{
- DATA=j;ALL=j.questions||[];DATA.flash={};(fj&&fj.items||[]).forEach(x=>{if(!x||!x.id||!x.date||!Array.isArray(x.o))return;x.c='Actualité';x.flash=true;if(!ALL.some(q=>q.id==x.id))ALL.push(x);DATA.flash[x.date]=x.id});BASE=ALL.slice();rebuild();home();
+Promise.all([fetch('questions.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),fetch('flash.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))]).then(([j,fj])=>{
+ DATA=j;ALL=j.questions||[];DATA.flash={};(fj&&fj.items||[]).forEach(x=>{if(!x||!x.id||!x.date||!Array.isArray(x.o))return;x.c='Actualité';x.flash=true;if(!ALL.some(q=>q.id==x.id))ALL.push(x);DATA.flash[x.date]=x.id});BASE=ALL.slice();rebuild();imCheck();home();
  if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([db,us])=>{acctBtn();if(!db||!us)return;DB=db;try{db.collection('edits').onSnapshot(snap=>{const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const E={};docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;const id=d.id||(v&&v.id);if(id&&v)E[id]=v});EDITS=E;rebuild();refreshView()},()=>{})}catch(e){}
   try{UID=await us.id()}catch(e){refreshView();return}
   try{CANEDIT=!!(await us.canEdit())}catch(e){}

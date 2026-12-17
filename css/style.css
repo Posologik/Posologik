@@ -198,3 +198,4 @@ h1[tabindex="-1"]:focus,#qt:focus{outline:none}
 .prain span{position:absolute;top:-40px;animation:prFall 2.4s ease-in forwards}
 @keyframes prFall{to{transform:translateY(110vh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){.trt,.top .logo.spin{animation:none}.trt.out{transition:none}}
+.tra{margin:10px 0}.tra .trl{margin:10px 0 4px}

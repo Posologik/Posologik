@@ -578,7 +578,7 @@ function pillRain(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 const tCount=()=>TR.filter(x=>S.tr&&S.tr[x.id]).length;
 function trophiesView(){window.scrollTo(0,0);S.vis=S.vis||{};if(!S.vis.med){S.vis.med=1;save()}tCheck();const got=x=>!!(S.tr&&S.tr[x.id]),n=tCount(),p=Math.round(n*100/TR.length);
  const item=x=>{const on=got(x),sec=x.h&&!on;return `<div class="tri${on?' on':''} t-${x.t}">${cup(x,on,52)}<div><b>${sec?'Trophée caché':esc(x.n)}</b><p class="sm">${sec?'??? Continuez à explorer Posologik pour le découvrir.':esc(x.d)}</p><p class="sm mut">${TT[x.t][0]} · ${rarL(x.r)} · ${rarP(x.r)} des joueurs (estimation)${on?' · obtenu le '+new Date(S.tr[x.id]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):''}</p></div></div>`};
- const sect=(ti,xs)=>xs.length?`<h2>${ti} <span class="mut sm">${xs.filter(got).length}/${xs.length}</span></h2><div class="trl">${xs.map(item).join('')}</div>`:'';
+ const sect=(ti,xs)=>xs.length?`<details class="acc tra"><summary><span>${ti} <span class="mut sm">${xs.filter(got).length}/${xs.length}</span></span></summary><div class="trl">${xs.map(item).join('')}</div></details>`:'';
  const vis=t=>TR.filter(x=>!x.h&&!x.e&&x.t==t),hid=TR.filter(x=>x.h),exp=TR.filter(x=>x.e),lv=lvl(S.xp||0),nx=LV[lv+1];
  app.innerHTML=`<p><button class="btn alt sm2" id="tb">← Accueil</button></p><h1>🎖️ Trophées et grades</h1>
  <div class="card trs"><div class="xph"><span class="xmd">${medal(lv,true,40)}</span><span class="xpb">Niv. ${lv+1}</span><b>${esc(LV[lv][1])}</b><span class="mut sm" style="margin-left:auto">${S.xp||0} XP</span></div><p class="mut sm" style="margin:8px 0 0">${nx?`Encore ${nx[0]-(S.xp||0)} XP pour devenir <b>${esc(nx[1])}</b>.`:'Grade maximum atteint : bravo !'} 1 XP par nouvelle bonne réponse.</p></div>
@@ -586,7 +586,7 @@ function trophiesView(){window.scrollTo(0,0);S.vis=S.vis||{};if(!S.vis.med){S.vi
  <p class="sm" style="margin:8px 0 0">${['p','o','a','b'].map(t=>{const xs=TR.filter(x=>x.t==t);return `<span class="trc t-${t}">${TT[t][0]} ${xs.filter(got).length}/${xs.length}</span>`}).join(' ')}</p>
  <p class="mut sm" style="margin:8px 0 0">Certains trophées sont cachés : à vous de trouver comment les débloquer. ${isLog()?'Vos trophées vous suivent sur tous vos appareils.':'Créez un compte gratuit pour les garder sur tous vos appareils.'}</p></div>
  ${sect('👑 Platine',vis('p'))}${sect('🥇 Or',vis('o'))}${sect('🥈 Argent',vis('a'))}${sect('🥉 Bronze',vis('b'))}${sect('🧭 Explorer le site',exp)}${sect('🤫 Trophées cachés',hid)}
- <h2>🏅 Mes grades <span class="mut sm">${lv+1}/${LV.length}</span></h2><p class="mut sm" style="margin:0">Chaque grade se gagne avec l’XP des bonnes réponses.</p>${medalGrid()}${imSection()}`;
+ <details class="acc tra"><summary><span>🏅 Mes grades <span class="mut sm">${lv+1}/${LV.length}</span></span></summary><p class="mut sm" style="margin:10px 0 0">Chaque grade se gagne avec l’XP des bonnes réponses.</p>${medalGrid()}</details>${imSection()}`;
  $('#tb').onclick=home}
 document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href]');if(!l)return;const h=l.getAttribute('href')||'';if(/instagram\.com|tiktok\.com/.test(h))visit('social');else if(/a-propos\.html/.test(h))visit('apropos')},true);
 /* Easter eggs : 7 touches sur le logo, code Konami */

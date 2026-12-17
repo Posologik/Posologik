@@ -494,7 +494,7 @@ const TR=[
  ['gard','o','🐍','Gardien des poisons','Atteindre le niveau 8.',1.8],
  ['v300','o','🦉','Encyclopédie vivante','Voir 300 questions différentes.',1.2],
  ['podium','o','🏆','Sur le podium','Apparaître dans le top 5 du classement.',2.5],
- ['plat','p','👑','Maître du comptoir','Obtenir tous les trophées bronze, argent et or (sauf la série de 365 jours et le Quid).',.3],
+ ['plat','p','👑','Maître du comptoir','Obtenir tous les trophées bronze, argent, or et exploration, dont la série de 365 jours et le Quid.',.3],
  ['x_semaine','b','📅','Coup d’œil','Ouvrir « Ma semaine ».',60,0,1],
  ['x_revue','b','🧐','Correction','Revoir les réponses du quiz du jour.',45,0,1],
  ['x_actu','b','📰','Revue de presse','Ouvrir « L’actu médicament ».',38,0,1],
@@ -555,7 +555,7 @@ const TCOND={
  retour:()=>{const ds=doneDays();return ds.some((d,i)=>i&&d-ds[i-1]>=8)},
  loupe:()=>((S.tlx||0)&15)==15,
 explo:()=>XK.every(k=>S.vis&&S.vis[k]),
- plat:()=>TR.every(x=>x.h||x.t=='p'||x.id=='s365'||x.id=='quid'||(S.tr&&S.tr[x.id]))
+ plat:()=>TR.every(x=>x.h||x.t=='p'||(S.tr&&S.tr[x.id]))
 };
 let TQ=[],TBUSY=false;
 function tWin(id){if(!TRB[id]||(S.tr&&S.tr[id]))return false;S.tr=S.tr||{};S.tr[id]=Date.now();TQ.push(id);return true}

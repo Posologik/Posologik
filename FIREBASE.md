@@ -7,8 +7,8 @@ l'interface d'édition : c'est **Firestore qui refuse** les écritures non autor
 | Collection | Lecture | Écriture |
 |---|---|---|
 | `edits/{id}` | tout le monde | éditeurs uniquement (email vérifié de la liste) |
-| `errata/{uid}` | l'auteur + éditeurs | l'auteur seulement, 200 signalements max |
-| `avis/{uid}` | l'auteur + éditeurs | l'auteur seulement, 50 avis max |
+| `errata/{uid}` | l'auteur + éditeurs + robot | l'auteur seulement, 200 signalements max |
+| `avis/{uid}` | l'auteur + éditeurs + robot | l'auteur seulement, 50 avis max |
 | `data/users/{uid}/progress` | le membre seulement | le membre seulement |
 | `pseudos/{clé}` | membres connectés, un pseudo à la fois (pas de liste) | réservé par son propriétaire, impossible à voler |
 | `classement/{uid}` | tout le monde à partir du 21/12/2026 6h00 (top 10 max par requête) | le joueur seulement : 6 points max par jour, jour en cours, pseudo vérifié |
@@ -16,6 +16,14 @@ l'interface d'édition : c'est **Firestore qui refuse** les écritures non autor
 
 **Ajouter un éditeur** : ajouter son email dans `isEditor()` de `firestore.rules`
 **et** dans `window.PK_EDITORS` de `index.html`, puis redéployer les règles.
+
+## Compte robot (récapitulatif des signalements)
+
+`robot-errata@posologik.fr` peut **lire** `errata` et `avis`, rien d'autre (aucune écriture).
+Il sert à la tâche planifiée du mercredi (`scripts/errata-recap.mjs`).
+1. Console Firebase > Authentication > Utilisateurs > **Ajouter un utilisateur** : cette adresse et un mot de passe long.
+2. Mettre ce mot de passe dans la variable `PK_ROBOT_PASSWORD` de l'environnement cloud Claude.
+Ne pas supprimer ce compte sans retirer aussi `isErrataReader()` des règles.
 
 ## Déployer
 

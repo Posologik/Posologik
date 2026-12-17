@@ -25,6 +25,17 @@ service cloud.firestore {
         && request.auth.token.email.lower() in ['contact.posologik@gmail.com'];
     }
 
+    // Compte robot en lecture seule pour le récapitulatif automatique des
+    // signalements (tâche planifiée du mercredi). Créé à la main dans la
+    // console Firebase (Authentication > Ajouter un utilisateur) : personne
+    // d'autre ne peut créer un compte avec cette adresse tant qu'il existe.
+    // Ne jamais supprimer ce compte sans retirer aussi cette fonction.
+    function isErrataReader() {
+      return signedIn()
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.auth.token.email == 'robot-errata@posologik.fr';
+    }
+
     function str(v, max) {
       return v is string && v.size() <= max;
     }
@@ -49,7 +60,7 @@ service cloud.firestore {
     // ---------- Signalements d'erreurs (errata/{uid}) ----------
     // Chaque membre écrit uniquement son propre document ; seuls les éditeurs lisent tout.
     match /errata/{uid} {
-      allow read: if isOwner(uid) || isEditor();
+      allow read: if isOwner(uid) || isEditor() || isErrataReader();
 
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly(['items', 'maj'])
@@ -61,7 +72,7 @@ service cloud.firestore {
 
     // ---------- Avis des membres (avis/{uid}) ----------
     match /avis/{uid} {
-      allow read: if isOwner(uid) || isEditor();
+      allow read: if isOwner(uid) || isEditor() || isErrataReader();
 
       allow create, update: if isOwner(uid)
         && request.resource.data.keys().hasOnly(['items', 'maj'])

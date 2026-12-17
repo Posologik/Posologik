@@ -92,7 +92,7 @@ function bindFlags(root){root.querySelectorAll('[data-edit]').forEach(b=>b.oncli
  f.innerHTML=`<label class="sm" for="ft${esc(id)}">Qu’est-ce qui vous semble faux ? (réponse, posologie, source…)</label><textarea id="ft${esc(id)}"></textarea><div class="row" style="margin-top:6px"><button class="btn sm2" data-send>Envoyer le signalement</button><button class="btn alt sm2" data-x>Annuler</button></div>`;
  f.querySelector('textarea').focus();
  f.querySelector('[data-x]').onclick=()=>{f.outerHTML=flagBox(BYID[id]);bindFlags(root)};
- f.querySelector('[data-send]').onclick=async()=>{const note=f.querySelector('textarea').value.trim();const it={qid:id,q:BYID[id]?BYID[id].q:'',note,t:new Date().toISOString(),semaine:DATA.lundi};
+ f.querySelector('[data-send]').onclick=async()=>{const sb=f.querySelector('[data-send]');sb.disabled=true;sb.classList.add('busy');sb.setAttribute('aria-busy','true');const note=f.querySelector('textarea').value.trim();const it={qid:id,q:BYID[id]?BYID[id].q:'',note,t:new Date().toISOString(),semaine:DATA.lundi};
   S.flags.push(it);save();const ok=await sendFlag(it);
   f.innerHTML=`<p class="sm" style="color:var(--or);margin:6px 0">🚩 Merci ! ${ok?'Votre signalement a été transmis à l’équipe Posologik.':'Signalement enregistré sur cet appareil (envoi indisponible ici).'} La question sera revérifiée.</p>`}}})}
 async function sendFlag(it){if(!DB||!UID)return false;try{const ref=DB.doc('errata/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}const items=((cur&&cur.items)||[]).concat([it]).slice(-200);await ref.set({items,maj:it.t});return true}catch(e){return false}}
@@ -167,7 +167,7 @@ function avisView(){window.scrollTo(0,0);const F={};
  app.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));if(F[g.dataset.k]===b.dataset.v){delete F[g.dataset.k]}else{b.setAttribute('aria-pressed','true');F[g.dataset.k]=b.dataset.v}}));
  $('#f_send').onclick=async()=>{const it=Object.assign({},F,{plus:$('#f_plus').value.trim(),moins:$('#f_moins').value.trim(),nom:$('#f_nom').value.trim(),t:new Date().toISOString()});
   if(Object.keys(F).length==0&&!it.plus&&!it.moins){$('#f_msg').textContent='Répondez à au moins une question avant d’envoyer.';return}
-  $('#f_send').disabled=true;S.avis=(S.avis||[]).concat([it]);save();let ok=false;
+  $('#f_send').disabled=true;$('#f_send').classList.add('busy');$('#f_send').setAttribute('aria-busy','true');S.avis=(S.avis||[]).concat([it]);save();let ok=false;
   if(DB&&UID){try{const ref=DB.doc('avis/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}await ref.set({items:((cur&&cur.items)||[]).concat([it]).slice(-50),maj:it.t});ok=true}catch(e){}}
   app.innerHTML=`<h1>Merci ! 💚</h1><p>${ok?'Votre avis a bien été envoyé.':'Votre avis est enregistré sur cet appareil (l’envoi n’est pas disponible ici).'} Il servira directement à améliorer Posologik.</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=home}
 }
@@ -330,8 +330,12 @@ function editView(id,back){window.scrollTo(0,0);const q=id?BYID[id]:null;const i
   if(val('u')&&!/^https:\/\//.test(val('u')))return msg('Le lien doit commencer par https://');
   $('#e_ok').disabled=true;const ok=await put({c:val('c'),th:val('th'),dif:$('#e_dif').value,q:val('q'),o:os,w:val('w'),tip:val('tip'),s:val('s'),u:val('u')});
   if(ok){goBack()}else $('#e_ok').disabled=false};
- if($('#e_del'))$('#e_del').onclick=async()=>{if($('#e_del').dataset.c!='1'){$('#e_del').dataset.c='1';$('#e_del').textContent='Confirmer la suppression';return}
-  if(isBase){if(await put({del:true}))goBack()}else{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){msg('Suppression refusée.')}}};
+ if($('#e_del')){const db=$('#e_del');const doDel=async()=>{db.disabled=true;if(isBase){if(await put({del:true}))goBack();else db.disabled=false}else{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){db.disabled=false;msg('Suppression refusée.')}}};
+  /* Maintenir appuyé pour supprimer (souris, doigt) ; au clavier, deux appuis comme avant. */
+  db.classList.add('hold');db.innerHTML='<span>Maintenir pour supprimer</span>';let ht=null;const stop=()=>{clearTimeout(ht);db.classList.remove('holding')};
+  db.onpointerdown=e=>{if(e.button)return;db.setPointerCapture&&db.setPointerCapture(e.pointerId);db.classList.add('holding');ht=setTimeout(()=>{stop();doDel()},matchMedia('(prefers-reduced-motion:reduce)').matches?600:1200)};
+  db.onpointerup=db.onpointercancel=db.onpointerleave=stop;db.oncontextmenu=e=>e.preventDefault();
+  db.onclick=e=>{if(e.detail!==0)return;if(db.dataset.c!='1'){db.dataset.c='1';db.innerHTML='<span>Confirmer la suppression</span>';return}doDel()}}
  if($('#e_rst'))$('#e_rst').onclick=async()=>{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){msg('Échec, réessayez.')}};
 }
 
@@ -365,7 +369,7 @@ async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v
 function rankView(per){window.scrollTo(0,0);per=per||'w';const d=today(),K=perKeys(d),f=K[per],log=isLog();
  app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1 class="rh">🏆 Top 5 <select id="rsel" class="rsel" aria-label="Période du classement">${RK.map(([k,l])=>`<option value="${k}"${k==per?' selected':''}>${l}</option>`).join('')}</select></h1>
  <p class="mut">Les 5 meilleurs joueurs de Posologik. 1 point par bonne réponse aux questions du jour, +1 point pour la question bonus.</p>
- <div class="card rcard"><h2 class="rper">${esc(perLabel(per,d))}</h2><div id="rlist"><p class="mut sm">Chargement du classement…</p></div><div id="rme"></div></div>
+ <div class="card rcard"><h2 class="rper">${esc(perLabel(per,d))}</h2><div id="rlist"><p class="mut sm">Chargement du classement…</p><div class="skel sk-rk" aria-hidden="true"><i></i><i></i><i></i></div></div><div id="rme"></div></div>
  ${!log?`<p class="sm mut">Pour participer, <button class="lk" data-a="acct">connecte-toi ou crée ton compte gratuit</button>, puis choisis un pseudo.</p>`:!S.pseudo?`<p class="sm mut"><button class="lk" data-a="setps">😎 Choisis ton pseudo</button> pour apparaître dans le classement.</p>`:''}`;
  app.querySelector('[data-a="home"]').onclick=home;
  $('#rsel').onchange=e=>rankView(e.target.value);
@@ -419,7 +423,7 @@ function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
 
 /* Accessibilité */
 const root=document.documentElement;
-const applyA=()=>{root.dataset.size=S.size;root.dataset.hc=S.hc;$('#bSize').textContent=['A+','A++','A'][S.size-1];$('#bSize').setAttribute('aria-label','Taille du texte : '+['normale','grande','très grande'][S.size-1]+'. Appuyer pour changer');$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
+const applyA=()=>{root.dataset.size=S.size;root.dataset.hc=S.hc;const sg=$('#segSize');sg.style.setProperty('--i',S.size-1);sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==S.size?'true':'false'));$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
 function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=window.PKAUTH.current();b.hidden=false;b.classList.add('ico');b.setAttribute('aria-label',u?'Mon compte':'Se connecter');b.title=u?'Mon compte':'Se connecter';b.innerHTML=u?`<span class="amd">${medal(lvl(S.xp||0),true,22)}</span>`:`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;b.setAttribute('aria-label',u?'Mon compte Posologik ('+u.email+')':'Se connecter ou créer mon compte Posologik');if(u)setTimeout(askPseudo,400)}
 $('#bAcct').onclick=()=>authView();
 document.querySelectorAll('.gohome').forEach(el=>{el.onclick=()=>{$('#menu').hidden=true;home()};el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();home()}}});
@@ -455,7 +459,7 @@ function imSection(){const im=S.im;if(!im||!(im.won||[]).length)return '';const 
  <p class="mut sm" style="margin:6px 0">Une immunité protège votre 🔥 série si vous manquez un jour : elle s’utilise toute seule. Elle se gagne en réussissant toutes les questions du quiz du jour, chaque jour du lundi au dimanche. Une seule par mois, deux en réserve au maximum.</p>
  <p class="sm" style="margin:0">${im.won.length} gagnée${im.won.length>1?'s':''}${sv?` · ${sv} jour${sv>1?'s':''} de série sauvé${sv>1?'s':''}`:''}</p></div>`}
 function alertMsg(t){const p=document.createElement('div');p.className='toast';p.textContent=t;document.body.appendChild(p);setTimeout(()=>p.remove(),2200)}
-$('#bSize').onclick=()=>{S.size=S.size%3+1;save();applyA()};
+document.querySelectorAll('#segSize button').forEach(b=>b.onclick=()=>{S.size=+b.dataset.s;save();applyA()});
 $('#bHc').onclick=()=>{S.hc=S.hc?0:1;save();applyA()};
 applyA();
 

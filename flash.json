@@ -1,6 +1,23 @@
 {
- "maj": "2026-12-16",
+ "maj": "2026-12-17",
  "items": [
+  {
+   "id": "x20261217",
+   "date": "2026-12-17",
+   "org": "HAS",
+   "d": "2026-12-10",
+   "t": "Encéphalite à tiques : la HAS élargit la vaccination",
+   "q": "Selon la recommandation HAS de décembre 2026 sur l'encéphalite à tiques, quel intervalle de rappel est jugé acceptable pour un bûcheron vosgien de 45 ans, immunocompétent, déjà primovacciné (3 doses) ?",
+   "o": [
+    "Un rappel tous les 10 ans",
+    "Un rappel tous les 3 ans",
+    "Un rappel annuel, avant chaque printemps",
+    "Aucun rappel : les 3 doses suffisent à vie"
+   ],
+   "w": "Validée le 3 décembre 2026, la recommandation vise les professionnels très exposés aux tiques (forêt, bois, agriculture, élevage, terrain) du Grand Est, d'Auvergne-Rhône-Alpes et de Bourgogne-Franche-Comté ; elle peut aussi être proposée dès 3 ans aux habitants ou vacanciers à risque, après évaluation individuelle. Primovaccination en 3 doses (Ticovac dès 3 ans, Encepur dès 12 ans). Avant 60 ans chez l'immunocompétent, un rappel tous les 10 ans est jugé acceptable, au-delà des intervalles des RCP ; à partir de 60 ans ou en cas d'immunodépression, rappels plus rapprochés (environ tous les 3 ans).",
+   "tip": "Fin d'hiver, c'est le bon moment pour lancer la primovaccination : orientez forestiers, agriculteurs et randonneurs réguliers de ces trois régions vers leur médecin, et rappelez que le vaccin ne dispense pas de s'inspecter après chaque sortie.",
+   "s": "HAS, stratégie vaccinale contre l'encéphalite à tiques, validée le 03/12/2026, publiée le 10/12/2026"
+  },
   {
    "id": "x20261216",
    "date": "2026-12-16",

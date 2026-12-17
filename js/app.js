@@ -112,6 +112,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  ${pill(st,done?-1:st.length,done)}
  ${done?`<div class="row"><button class="btn" data-a="review">Revoir les réponses du jour</button>${S.wrong.length?`<button class="btn alt" data-a="errors">Mes erreurs (${S.wrong.length})</button>`:''}</div>${bonusCard}<p class="mut sm">De nouvelles questions vous attendent demain.</p>`
  :`<button class="btn" data-a="start">${st.length?'Reprendre':'Commencer'}</button>`}
+ ${!S.newTr&&Date.now()<Date.UTC(2026,11,27,23)?`<div class="card newc"><button class="newx" data-a="newx" aria-label="Masquer la nouveauté">✕</button><b>✨ Nouveauté de la semaine : les trophées !</b><p class="sm" style="margin:4px 0 8px">${TR.length} trophées bronze, argent, or et platine à débloquer en jouant et en explorant Posologik. Certains sont bien cachés… à vous de les trouver !</p><button class="btn sm2" data-a="newgo">🎖️ Voir mes trophées</button></div>`:''}
  ${xpCard()}
  ${tot.length?`<div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>`:''}
  ${instCard(done)}
@@ -146,6 +147,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  if(a('join'))a('join').onclick=()=>authView();if(a('setps'))a('setps').onclick=()=>{authView();setTimeout(()=>{const i=$('#psIn');if(i){i.scrollIntoView({block:'center'});i.focus()}},60)};if(a('join2'))a('join2').onclick=()=>authView();
  if(a('seen'))a('seen').onclick=startSeen;
  if(a('bank'))a('bank').onclick=bankView;
+ if(a('newx'))a('newx').onclick=()=>{S.newTr=1;save();home()};if(a('newgo'))a('newgo').onclick=()=>{S.newTr=1;save();trophiesView()};
  if(a('flash'))a('flash').onclick=()=>{const F=BYID[flashId(d)];if(F){run={mode:'train',cat:'L’Actu-Flash',qs:[F],res:[],picks:[],i:0};quiz()}};
  app.querySelectorAll('.wd[data-day]:not([disabled])').forEach(b=>b.onclick=()=>startDay(+b.dataset.day));
  app.querySelectorAll('details.acc').forEach(D=>D.addEventListener('toggle',()=>{if(D.open&&(D.id=='acc-wk'||D.id=='acc-nw'))visit(D.id=='acc-wk'?'semaine':'actu')}));

@@ -1,6 +1,23 @@
 {
- "maj": "2026-12-17",
+ "maj": "2026-12-18",
  "items": [
+  {
+   "id": "x20261218",
+   "date": "2026-12-18",
+   "org": "ANSM",
+   "d": "2026-12-10",
+   "t": "Soumission chimique : des médicaments plus repérables",
+   "q": "Pour réduire le risque de soumission chimique, que recommande l'ANSM aux laboratoires dans ses recommandations de décembre 2026 ?",
+   "o": [
+    "Modifier le goût, l'aspect ou l'odeur de certains médicaments pour qu'ils se repèrent dans une boisson",
+    "Retirer du marché les benzodiazépines sous forme de comprimés",
+    "Réserver les antihistaminiques sédatifs à la prescription hospitalière",
+    "Limiter toute délivrance de benzodiazépine à 7 jours de traitement"
+   ],
+   "w": "L'ANSM vise les médicaments recherchés pour leurs effets sédatifs, désinhibiteurs ou amnésiants : en tête, les benzodiazépines et apparentés (25,5 % des cas vraisemblables), puis les antihistaminiques (13,3 %) et les neuroleptiques (7,4 %). Les laboratoires sont invités, sur la base du volontariat et en coordonnant princeps et génériques, à rendre ces médicaments détectables dans une boisson sans nuire à leur efficacité ni à leur prise. Toute nouvelle demande d'AMM de benzodiazépine sans dispositif de ce type devra être justifiée.",
+   "tip": "Si un patient rapporte un malaise ou un trou de mémoire inexpliqué après une soirée, orientez-le sans attendre vers les urgences : les prélèvements doivent être faits le plus tôt possible.",
+   "s": "ANSM, recommandations pour réduire le risque de soumission chimique, 10/12/2026 (mise à jour 17/12/2026)"
+  },
   {
    "id": "x20261217",
    "date": "2026-12-17",

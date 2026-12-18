@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://www.google.com https://posologik.goatcounter.com; frame-src https://posologik-49cea.firebaseapp.com https://www.google.com https://recaptcha.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://www.google.com https://posologik.goatcounter.com; frame-src https://posologik-49cea.firebaseapp.com https://www.google.com https://recaptcha.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Posologik – Quiz et QCM quotidien sur le médicament</title>
 <meta name="description" content="Le bon conseil, à la bonne dose : 5 questions par jour sur le médicament, avec l’actualité ANSM et HAS.">
@@ -37,8 +37,7 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Cpath d=%27M10 2h28a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H18l-9 7v-7.3A8 8 0 0 1 2 32V10a8 8 0 0 1 8-8z%27 fill=%27%231557b0%27/%3E%3Cg transform=%27rotate(-40 24 21)%27%3E%3Crect x=%2710%27 y=%2715%27 width=%2728%27 height=%2712%27 rx=%276%27 fill=%27%23fff%27/%3E%3Cpath d=%27M24 15h8a6 6 0 0 1 0 12h-8z%27 fill=%27%2334d399%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 </head>
 <body>
 
@@ -60,6 +59,7 @@
   <button class="mi" data-m="err">🔁 Refaire mes questions ratées</button>
   <button class="mi" data-m="seen">📚 Rejouer les questions déjà vues</button>
   <button class="mi" data-m="avis">💬 Donner mon avis</button>
+  <button class="mi" data-m="priv">🔒 Confidentialité et mes données</button>
   <button class="mi" data-m="legal">⚖️ Mentions légales</button>
   <div class="mrow"><span id="lSize">Taille du texte</span><div class="seg" id="segSize" role="group" aria-labelledby="lSize"><i class="segi" aria-hidden="true"></i><button data-s="1" aria-pressed="true" aria-label="Taille normale">A</button><button data-s="2" aria-pressed="false" aria-label="Grande taille">A+</button><button data-s="3" aria-pressed="false" aria-label="Très grande taille">A++</button></div></div>
   <div class="mrow"><span id="lHc">Contraste élevé</span><button class="sw" id="bHc" aria-pressed="false" aria-labelledby="lHc"><i aria-hidden="true"></i></button></div>
@@ -74,6 +74,6 @@
 <script src="js/bridge.js"></script>
 <script type="module" src="js/firebase.js"></script>
 <script src="js/app.js"></script>
-<script data-goatcounter="https://posologik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="js/stats.js"></script>
 </body>
 </html>

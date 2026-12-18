@@ -1,5 +1,5 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,reload,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,reload,signOut,deleteUser,reauthenticateWithCredential,reauthenticateWithPopup,EmailAuthProvider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,onSnapshot,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 /* La configuration ci-dessous (dont apiKey) est publique par conception : elle identifie le projet,
    elle ne donne aucun droit. La protection vient des règles Firestore (firestore.rules), de la
@@ -32,7 +32,18 @@ window.PKAUTH={
  sendVerify:()=>auth.currentUser?sendEmailVerification(auth.currentUser,verifyUrl):Promise.reject(Error('signed-out')),
  refreshVerified,
  reset:e=>sendPasswordResetEmail(auth,e),
- signOut:()=>signOut(auth)
+ signOut:()=>signOut(auth),
+ /* Droits RGPD : informations du compte (export) et suppression définitive. */
+ info:()=>{const u=auth.currentUser;if(!u)return null;return {uid:u.uid,email:u.email||'',emailConfirme:!!u.emailVerified,
+  connexion:(u.providerData||[]).map(p=>p.providerId),creeLe:u.metadata&&u.metadata.creationTime||'',derniereConnexion:u.metadata&&u.metadata.lastSignInTime||''}},
+ usesPassword:()=>!!(auth.currentUser&&(auth.currentUser.providerData||[]).some(p=>p.providerId=='password')),
+ /* Reconnexion exigée par Firebase avant une suppression : mot de passe, sinon fenêtre Google.
+    wipe() efface les données Firestore (il faut encore être connecté), puis le compte est supprimé. */
+ deleteAccount:async(password,wipe)=>{const u=auth.currentUser;if(!u)throw Error('signed-out');
+  if(password)await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,password));
+  else await reauthenticateWithPopup(u,new GoogleAuthProvider());
+  if(wipe)await wipe();
+  await deleteUser(u)}
 };
 let first=true;
 onAuthStateChanged(auth,async()=>{if(first){first=false;await refreshVerified();window.__pkfb({use:n=>n=='db'?db:n=='user'?user:null})}});

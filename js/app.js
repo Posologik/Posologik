@@ -410,9 +410,11 @@ function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
  <p class="mut">Facultatif : il sert à retrouver votre progression (série, semaine, erreurs) sur votre téléphone et votre ordinateur.</p>
  <div class="card edf">
  <button class="btn" id="ag" style="width:100%">Continuer avec Google</button>
+ <p class="sm mut" style="text-align:center;margin:6px 0 0">🔒 Connexion sécurisée par Google : aucun mot de passe à retenir, votre compte est vérifié d’office.</p>
  <p class="mut sm" style="text-align:center;margin:14px 0 4px">ou avec votre adresse email</p>
  <label>Adresse email<input id="ae" type="email" autocomplete="email"></label>
  <label>Mot de passe<input id="ap" type="password" autocomplete="current-password" minlength="6"></label>
+ <p class="mut sm" style="margin:10px 0 6px">📧 En créant un compte par email, vous recevrez un lien pour confirmer votre adresse : il protège votre compte et vos données. Chaque membre du classement est ainsi une vraie personne : pas de faux comptes, des pseudos respectés, une communauté de confiance.</p>
  <p id="am" class="sm" role="status" style="color:var(--ko)"></p>
  <div class="row" style="flex-wrap:wrap"><button class="btn" id="ai">Se connecter</button><button class="btn alt" id="au">Créer mon compte</button></div>
  <p style="margin-top:10px"><button class="lk" id="ar">Mot de passe oublié ?</button></p>

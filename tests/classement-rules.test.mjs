@@ -18,7 +18,8 @@ let n=0,f=0;const t=async(name,p)=>{try{await p;n++}catch(e){f++;console.log('É
 async function env(id,rules){const e=await initializeTestEnvironment({projectId:id,firestore:{rules,host:'127.0.0.1',port:8080}});
  await e.withSecurityRulesDisabled(async c=>{const db=c.firestore();
   await setDoc(doc(db,'pseudos/potard'),{uid:'A',p:'Potard',t:'x'});await setDoc(doc(db,'pseudos/bob'),{uid:'B',p:'Bob',t:'x'})});
- return {e,a:e.authenticatedContext('A').firestore(),b:e.authenticatedContext('B').firestore(),anon:e.unauthenticatedContext().firestore()}}
+ const V={email_verified:true};
+ return {e,a:e.authenticatedContext('A',V).firestore(),b:e.authenticatedContext('B',V).firestore(),aNV:e.authenticatedContext('A',{email_verified:false}).firestore(),anon:e.unauthenticatedContext().firestore()}}
 const d=Math.floor(Date.now()/864e5);
 
 // 1. Règles réelles : tout est fermé avant le lancement (si on est avant le 21/12/2026 5h00 UTC)
@@ -28,8 +29,9 @@ if(Date.now()<Date.UTC(2026,11,13,23)){const {e,a,anon}=await env('demo-rank-rea
  await e.cleanup()}
 
 // 2. Classement ouvert
-{const {e,a,b,anon}=await env('demo-rank-open',OPEN);
+{const {e,a,b,aNV,anon}=await env('demo-rank-open',OPEN);
  const A1=row({},'Potard','potard',d,5,5);
+ await t('email non confirmé refusé',ko(setDoc(doc(aNV,'classement/A'),A1)));
  await t('crée ses points du jour',ok(setDoc(doc(a,'classement/A'),A1)));
  const A2=row(A1,'Potard','potard',d,6,1);
  await t('ajoute le bonus le même jour',ok(setDoc(doc(a,'classement/A'),A2)));

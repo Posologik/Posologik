@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const RULES=fs.readFileSync(process.argv[2],'utf8').replace('timestamp.date(2026, 12, 13)','timestamp.date(2020, 1, 1)');
 const e=await initializeTestEnvironment({projectId:'demo-equipes',firestore:{rules:RULES,host:'127.0.0.1',port:8080}});
 const ed=e.authenticatedContext('ED',{email:'contact.posologik@gmail.com',email_verified:true}).firestore();
-const a=e.authenticatedContext('A').firestore(),b=e.authenticatedContext('B').firestore(),c=e.authenticatedContext('C').firestore();
+const V={email_verified:true},a=e.authenticatedContext('A',V).firestore(),b=e.authenticatedContext('B',V).firestore(),c=e.authenticatedContext('C',V).firestore();
 const anon=e.unauthenticatedContext().firestore();
 await e.withSecurityRulesDisabled(async x=>{const db=x.firestore();
  await setDoc(doc(db,'pseudos/potard'),{uid:'A',p:'Potard',t:'x'});await setDoc(doc(db,'pseudos/bob'),{uid:'B',p:'Bob',t:'x'});await setDoc(doc(db,'pseudos/cleo'),{uid:'C',p:'Cleo',t:'x'})});

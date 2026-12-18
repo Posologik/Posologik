@@ -1,6 +1,40 @@
 {
- "maj": "2026-12-16",
+ "maj": "2026-12-18",
  "items": [
+  {
+   "id": "x20261218",
+   "date": "2026-12-18",
+   "org": "ANSM",
+   "d": "2026-12-10",
+   "t": "Soumission chimique : des médicaments plus repérables",
+   "q": "Pour réduire le risque de soumission chimique, que recommande l'ANSM aux laboratoires dans ses recommandations de décembre 2026 ?",
+   "o": [
+    "Modifier le goût, l'aspect ou l'odeur de certains médicaments pour qu'ils se repèrent dans une boisson",
+    "Retirer du marché les benzodiazépines sous forme de comprimés",
+    "Réserver les antihistaminiques sédatifs à la prescription hospitalière",
+    "Limiter toute délivrance de benzodiazépine à 7 jours de traitement"
+   ],
+   "w": "L'ANSM vise les médicaments recherchés pour leurs effets sédatifs, désinhibiteurs ou amnésiants : en tête, les benzodiazépines et apparentés (25,5 % des cas vraisemblables), puis les antihistaminiques (13,3 %) et les neuroleptiques (7,4 %). Les laboratoires sont invités, sur la base du volontariat et en coordonnant princeps et génériques, à rendre ces médicaments détectables dans une boisson sans nuire à leur efficacité ni à leur prise. Toute nouvelle demande d'AMM de benzodiazépine sans dispositif de ce type devra être justifiée.",
+   "tip": "Si un patient rapporte un malaise ou un trou de mémoire inexpliqué après une soirée, orientez-le sans attendre vers les urgences : les prélèvements doivent être faits le plus tôt possible.",
+   "s": "ANSM, recommandations pour réduire le risque de soumission chimique, 10/12/2026 (mise à jour 17/12/2026)"
+  },
+  {
+   "id": "x20261217",
+   "date": "2026-12-17",
+   "org": "HAS",
+   "d": "2026-12-10",
+   "t": "Encéphalite à tiques : la HAS élargit la vaccination",
+   "q": "Selon la recommandation HAS de décembre 2026 sur l'encéphalite à tiques, quel intervalle de rappel est jugé acceptable pour un bûcheron vosgien de 45 ans, immunocompétent, déjà primovacciné (3 doses) ?",
+   "o": [
+    "Un rappel tous les 10 ans",
+    "Un rappel tous les 3 ans",
+    "Un rappel annuel, avant chaque printemps",
+    "Aucun rappel : les 3 doses suffisent à vie"
+   ],
+   "w": "Validée le 3 décembre 2026, la recommandation vise les professionnels très exposés aux tiques (forêt, bois, agriculture, élevage, terrain) du Grand Est, d'Auvergne-Rhône-Alpes et de Bourgogne-Franche-Comté ; elle peut aussi être proposée dès 3 ans aux habitants ou vacanciers à risque, après évaluation individuelle. Primovaccination en 3 doses (Ticovac dès 3 ans, Encepur dès 12 ans). Avant 60 ans chez l'immunocompétent, un rappel tous les 10 ans est jugé acceptable, au-delà des intervalles des RCP ; à partir de 60 ans ou en cas d'immunodépression, rappels plus rapprochés (environ tous les 3 ans).",
+   "tip": "Fin d'hiver, c'est le bon moment pour lancer la primovaccination : orientez forestiers, agriculteurs et randonneurs réguliers de ces trois régions vers leur médecin, et rappelez que le vaccin ne dispense pas de s'inspecter après chaque sortie.",
+   "s": "HAS, stratégie vaccinale contre l'encéphalite à tiques, validée le 03/12/2026, publiée le 10/12/2026"
+  },
   {
    "id": "x20261216",
    "date": "2026-12-16",

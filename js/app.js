@@ -92,7 +92,7 @@ function bindFlags(root){root.querySelectorAll('[data-edit]').forEach(b=>b.oncli
  f.innerHTML=`<label class="sm" for="ft${esc(id)}">Qu’est-ce qui vous semble faux ? (réponse, posologie, source…)</label><textarea id="ft${esc(id)}"></textarea><div class="row" style="margin-top:6px"><button class="btn sm2" data-send>Envoyer le signalement</button><button class="btn alt sm2" data-x>Annuler</button></div>`;
  f.querySelector('textarea').focus();
  f.querySelector('[data-x]').onclick=()=>{f.outerHTML=flagBox(BYID[id]);bindFlags(root)};
- f.querySelector('[data-send]').onclick=async()=>{const note=f.querySelector('textarea').value.trim();const it={qid:id,q:BYID[id]?BYID[id].q:'',note,t:new Date().toISOString(),semaine:DATA.lundi};
+ f.querySelector('[data-send]').onclick=async()=>{const sb=f.querySelector('[data-send]');sb.disabled=true;sb.classList.add('busy');sb.setAttribute('aria-busy','true');const note=f.querySelector('textarea').value.trim();const it={qid:id,q:BYID[id]?BYID[id].q:'',note,t:new Date().toISOString(),semaine:DATA.lundi};
   S.flags.push(it);save();const ok=await sendFlag(it);
   f.innerHTML=`<p class="sm" style="color:var(--or);margin:6px 0">🚩 Merci ! ${ok?'Votre signalement a été transmis à l’équipe Posologik.':'Signalement enregistré sur cet appareil (envoi indisponible ici).'} La question sera revérifiée.</p>`}}})}
 async function sendFlag(it){if(!DB||!UID)return false;try{const ref=DB.doc('errata/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}const items=((cur&&cur.items)||[]).concat([it]).slice(-200);await ref.set({items,maj:it.t});return true}catch(e){return false}}
@@ -168,7 +168,7 @@ function avisView(){window.scrollTo(0,0);const F={};
  app.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));if(F[g.dataset.k]===b.dataset.v){delete F[g.dataset.k]}else{b.setAttribute('aria-pressed','true');F[g.dataset.k]=b.dataset.v}}));
  $('#f_send').onclick=async()=>{const it=Object.assign({},F,{plus:$('#f_plus').value.trim(),moins:$('#f_moins').value.trim(),nom:$('#f_nom').value.trim(),t:new Date().toISOString()});
   if(Object.keys(F).length==0&&!it.plus&&!it.moins){$('#f_msg').textContent='Répondez à au moins une question avant d’envoyer.';return}
-  $('#f_send').disabled=true;S.avis=(S.avis||[]).concat([it]);save();let ok=false;
+  $('#f_send').disabled=true;$('#f_send').classList.add('busy');$('#f_send').setAttribute('aria-busy','true');S.avis=(S.avis||[]).concat([it]);save();let ok=false;
   if(DB&&UID){try{const ref=DB.doc('avis/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}await ref.set({items:((cur&&cur.items)||[]).concat([it]).slice(-50),maj:it.t});ok=true}catch(e){}}
   app.innerHTML=`<h1>Merci ! 💚</h1><p>${ok?'Votre avis a bien été envoyé.':'Votre avis est enregistré sur cet appareil (l’envoi n’est pas disponible ici).'} Il servira directement à améliorer Posologik.</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=home}
 }
@@ -333,8 +333,12 @@ function editView(id,back){window.scrollTo(0,0);const q=id?BYID[id]:null;const i
   if(val('u')&&!/^https:\/\//.test(val('u')))return msg('Le lien doit commencer par https://');
   $('#e_ok').disabled=true;const ok=await put({c:val('c'),th:val('th'),dif:$('#e_dif').value,q:val('q'),o:os,w:val('w'),tip:val('tip'),s:val('s'),u:val('u')});
   if(ok){goBack()}else $('#e_ok').disabled=false};
- if($('#e_del'))$('#e_del').onclick=async()=>{if($('#e_del').dataset.c!='1'){$('#e_del').dataset.c='1';$('#e_del').textContent='Confirmer la suppression';return}
-  if(isBase){if(await put({del:true}))goBack()}else{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){msg('Suppression refusée.')}}};
+ if($('#e_del')){const db=$('#e_del');const doDel=async()=>{db.disabled=true;if(isBase){if(await put({del:true}))goBack();else db.disabled=false}else{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){db.disabled=false;msg('Suppression refusée.')}}};
+  /* Maintenir appuyé pour supprimer (souris, doigt) ; au clavier, deux appuis comme avant. */
+  db.classList.add('hold');db.innerHTML='<span>Maintenir pour supprimer</span>';let ht=null;const stop=()=>{clearTimeout(ht);db.classList.remove('holding')};
+  db.onpointerdown=e=>{if(e.button)return;db.setPointerCapture&&db.setPointerCapture(e.pointerId);db.classList.add('holding');ht=setTimeout(()=>{stop();doDel()},matchMedia('(prefers-reduced-motion:reduce)').matches?600:1200)};
+  db.onpointerup=db.onpointercancel=db.onpointerleave=stop;db.oncontextmenu=e=>e.preventDefault();
+  db.onclick=e=>{if(e.detail!==0)return;if(db.dataset.c!='1'){db.dataset.c='1';db.innerHTML='<span>Confirmer la suppression</span>';return}doDel()}}
  if($('#e_rst'))$('#e_rst').onclick=async()=>{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){msg('Échec, réessayez.')}};
 }
 
@@ -368,8 +372,8 @@ async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v
 function rankView(per){window.scrollTo(0,0);per=per||'w';const d=today(),K=perKeys(d),f=K[per],log=isLog();
  app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1 class="rh">🏆 Top 5 <select id="rsel" class="rsel" aria-label="Période du classement">${RK.map(([k,l])=>`<option value="${k}"${k==per?' selected':''}>${l}</option>`).join('')}</select></h1>
  <p class="mut">Les 5 meilleurs joueurs de Posologik. 1 point par bonne réponse aux questions du jour, +1 point pour la question bonus.</p>
- <div class="card rcard"><h2 class="rper">${esc(perLabel(per,d))}</h2><div id="rlist"><p class="mut sm">Chargement du classement…</p></div><div id="rme"></div></div>
- ${!log?`<p class="sm mut">Pour participer, <button class="lk" data-a="acct">connecte-toi ou crée ton compte gratuit</button>, puis choisis un pseudo.</p>`:!S.pseudo?`<p class="sm mut"><button class="lk" data-a="setps">😎 Choisis ton pseudo</button> pour apparaître dans le classement.</p>`:''}`;
+ <div class="card rcard"><h2 class="rper">${esc(perLabel(per,d))}</h2><div id="rlist"><p class="mut sm">Chargement du classement…</p><div class="skel sk-rk" aria-hidden="true"><i></i><i></i><i></i></div></div><div id="rme"></div></div>
+ ${log&&unverified()?verifyBox():''}${!log?`<p class="sm mut">Pour participer, <button class="lk" data-a="acct">connecte-toi ou crée ton compte gratuit</button>, puis choisis un pseudo.</p>`:!S.pseudo?`<p class="sm mut"><button class="lk" data-a="setps">😎 Choisis ton pseudo</button> pour apparaître dans le classement.</p>`:''}`;
  app.querySelector('[data-a="home"]').onclick=home;
  $('#rsel').onchange=e=>rankView(e.target.value);
  if(app.querySelector('[data-a="acct"]'))app.querySelector('[data-a="acct"]').onclick=authView;
@@ -486,7 +490,7 @@ async function eqAdminList(){const OL=$('#oList'),CL=$('#cList');if(!OL)return;c
 /* Compte Posologik (connexion facultative, via Firebase) */
 function acctBar(){if(!window.PKAUTH)return '';const u=window.PKAUTH.current();
  return u?`<p class="sm mut" style="margin:0 0 12px">Connecté : <b>${esc(u.email)}</b> · <button class="lk" data-a="logout">Se déconnecter</button></p>`:`<p style="margin:0 0 12px"><button class="btn alt sm2" data-a="acct">👤 Se connecter ou créer mon compte Posologik</button></p>`}
-function authErr(e){const c=(e&&e.code)||'';return c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Adresse ou mot de passe incorrect.':c.includes('email-already-in-use')?'Un compte existe déjà avec cette adresse : connectez-vous.':c.includes('weak-password')?'Mot de passe trop court : 6 caractères minimum.':c.includes('invalid-email')?'Adresse email invalide.':c.includes('popup-closed')?'Fenêtre de connexion fermée.':c.includes('too-many-requests')?'Trop de tentatives : réessayez dans quelques minutes.':'La connexion a échoué. Réessayez.'}
+function authErr(e){const c=(e&&e.code)||'';return c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Adresse ou mot de passe incorrect.':c.includes('email-already-in-use')?'Un compte existe déjà avec cette adresse : connectez-vous.':c.includes('weak-password')||c.includes('password-does-not-meet-requirements')?'Mot de passe trop faible : 8 caractères minimum, avec des lettres et des chiffres.':c.includes('invalid-email')?'Adresse email invalide.':c.includes('popup-closed')?'Fenêtre de connexion fermée.':c.includes('too-many-requests')?'Trop de tentatives : réessayez dans quelques minutes.':'La connexion a échoué. Réessayez.'}
 const BADW=['con','conne','connard','connasse','pute','putain','salope','encule','enculé','merde','bite','couille','nique','niquer','pd','pede','pédé','batard','bâtard','fdp','ntm','nazi','hitler','negro','nègre','sexe','porn','admin','posologik','moderateur','modérateur'];
 function pseudoErr(v){if(v.length<3)return'3 caractères minimum.';if(v.length>16)return'16 caractères maximum.';if(!/^[A-Za-zÀ-ÖØ-öø-ÿ0-9_.-]+$/.test(v))return'Lettres, chiffres, point, tiret et _ uniquement (pas d’espace).';const n=v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[0-9_.-]/g,'');if(BADW.some(w=>{const x=w.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return n==x||(x.length>3&&n.includes(x))}))return'Ce pseudo n’est pas autorisé.';return''}
 function pseudoBox(){return`<div class="card" id="psBox"><h2 style="margin-top:0">😎 Mon pseudo</h2><p class="mut sm" style="margin-top:0">Il s’affiche à côté de ta médaille. Évite ton nom complet.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="psIn" maxlength="16" autocomplete="nickname" placeholder="ex. Potard_du_74" value="${esc(S.pseudo||'')}" style="flex:1;min-width:160px;min-height:44px;border-radius:12px;border:1px solid var(--bd);padding:0 12px;font:inherit;background:var(--card);color:inherit" aria-label="Pseudo"><button class="btn" id="psOk" style="margin:0">Enregistrer</button></div><p class="sm" id="psMsg" role="status" style="margin:8px 0 0"></p></div>`}
@@ -494,23 +498,31 @@ function askPseudo(){const u=window.PKAUTH&&window.PKAUTH.current&&window.PKAUTH
  const w=document.createElement('div');w.className='psm';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Choisis ton pseudo');
  w.innerHTML=`<div class="card"><h2 style="margin-top:0">😎 Nouveau : choisis ton pseudo</h2><p class="mut sm" style="margin-top:0">Il personnalise ton profil Posologik. Évite ton nom complet.</p><input id="psIn" maxlength="16" autocomplete="nickname" placeholder="ex. Potard_du_74" style="width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid var(--bd);padding:0 12px;font:inherit;background:var(--card);color:inherit" aria-label="Pseudo"><p class="sm" id="psMsg" role="status" style="margin:8px 0"></p><div style="display:flex;gap:8px"><button class="btn alt" id="psLater" style="margin:0;flex:1">Plus tard</button><button class="btn" id="psOk" style="margin:0;flex:1">Valider</button></div></div>`;
  document.body.appendChild(w);bindPseudo(()=>{w.remove();try{home()}catch(e){}});$('#psLater').onclick=()=>{try{sessionStorage.setItem('psLater','1')}catch(e){}w.remove()};setTimeout(()=>{const i=$('#psIn');if(i)i.focus()},50)}
+/* Compte créé avec email + mot de passe dont l'adresse n'est pas encore confirmée */
+const unverified=()=>{const u=window.PKAUTH&&window.PKAUTH.current&&window.PKAUTH.current();return !!(u&&u.verified===false)};
+function verifyBox(){return unverified()?`<div class="card vfy"><b>📧 Confirmez votre adresse email</b><p class="sm" style="margin:6px 0">Un lien vous a été envoyé par email. Cliquez dessus pour activer votre pseudo et le classement (pensez à regarder dans les spams).</p><div class="row" style="flex-wrap:wrap"><button class="btn sm2" data-v="done">J’ai cliqué sur le lien</button><button class="btn alt sm2" data-v="send">Renvoyer l’email</button></div><p class="sm" data-v="msg" role="status"></p></div>`:''}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-v]');if(!b||!window.PKAUTH)return;const box=b.closest('.vfy'),m=box&&box.querySelector('[data-v="msg"]'),say=(t,ok)=>{if(m){m.style.color=ok?'var(--ok)':'var(--ko)';m.textContent=t}};
+ if(b.dataset.v=='done'){b.disabled=true;const ok=await window.PKAUTH.refreshVerified();b.disabled=false;if(ok)location.reload();else say('Adresse pas encore confirmée : ouvrez le lien reçu par email, puis réessayez.')}
+ else if(b.dataset.v=='send'){b.disabled=true;try{await window.PKAUTH.sendVerify();say('Email renvoyé. Il peut mettre quelques minutes à arriver.',true)}catch(x){say((x&&x.code||'').includes('too-many')?'Trop de demandes : réessayez dans quelques minutes.':'Envoi impossible pour le moment, réessayez plus tard.')}}});
 const psKey=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 /* Réserve le pseudo pour ce compte. 'pris' = déjà utilisé par un autre ; 'ok' = réservé ; 'hors' = vérification impossible (règles Firebase absentes) */
 async function claimPseudo(v,old){if(!DB||!UID)return'hors';const k=psKey(v);if(!k)return'pris';try{const d=await DB.doc('pseudos/'+k).get();const x=d&&(typeof d.data=='function'?d.data():d);if(x&&x.uid&&x.uid!==UID)return'pris';await DB.doc('pseudos/'+k).set({uid:UID,p:v,t:new Date().toISOString()});if(old&&psKey(old)!==k){try{await DB.doc('pseudos/'+psKey(old)).delete()}catch(e){}}return'ok'}catch(e){return'hors'}}
-function bindPseudo(done){const i=$('#psIn'),b=$('#psOk'),m=$('#psMsg');if(!i)return;const go=()=>{const v=i.value.trim();const e=pseudoErr(v);if(e){m.style.color='var(--ko)';m.textContent=e;return}b.disabled=true;m.style.color='var(--mut)';m.textContent='Vérification…';claimPseudo(v,S.pseudo).then(r=>{b.disabled=false;if(r=='pris'){m.style.color='var(--ko)';m.textContent='Ce pseudo est déjà pris. Essaie une variante, par exemple en ajoutant un chiffre.';return}S.pseudo=v;save();pushRank();try{acctBtn()}catch(x){}m.style.color='var(--ok)';m.textContent='✅ Pseudo enregistré : '+v;if(done)setTimeout(done,600)})};b.onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()}}
+function bindPseudo(done){const i=$('#psIn'),b=$('#psOk'),m=$('#psMsg');if(!i)return;const go=()=>{const v=i.value.trim();const e=pseudoErr(v);if(e){m.style.color='var(--ko)';m.textContent=e;return}b.disabled=true;m.style.color='var(--mut)';m.textContent='Vérification…';claimPseudo(v,S.pseudo).then(r=>{b.disabled=false;if(r=='pris'){m.style.color='var(--ko)';m.textContent='Ce pseudo est déjà pris. Essaie une variante, par exemple en ajoutant un chiffre.';return}S.pseudo=v;save();pushRank();try{acctBtn()}catch(x){}m.style.color='var(--ok)';m.textContent='✅ Pseudo enregistré : '+v+(r=='hors'&&unverified()?'. Confirmez votre adresse email pour apparaître au classement.':'');if(done)setTimeout(done,600)})};b.onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()}}
 function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
  const cu=window.PKAUTH.current();
  if(cu){app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
  <div class="card"><p style="margin-top:0">Connecté avec <b>${esc(cu.email)}</b>.</p><p class="mut sm">${CLOUD=='ok'?'☁️ Votre progression est sauvegardée sur votre compte et vous suit sur tous vos appareils.':'Votre progression se synchronise avec votre compte.'}</p>
- <button class="btn alt" id="alo">Se déconnecter</button></div>${pseudoBox()}${eqCard()}<h2>🏅 Mes médailles</h2>${medalGrid()}`;bindPseudo();bindEq(app);
+ <button class="btn alt" id="alo">Se déconnecter</button></div>${verifyBox()}${pseudoBox()}${eqCard()}<h2>🏅 Mes médailles</h2>${medalGrid()}`;bindPseudo();bindEq(app);
  $('#ab').onclick=home;$('#alo').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};return}
  app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
  <p class="mut">Facultatif : il sert à retrouver votre progression (série, semaine, erreurs) sur votre téléphone et votre ordinateur.</p>
  <div class="card edf">
  <button class="btn" id="ag" style="width:100%">Continuer avec Google</button>
+ <p class="sm mut" style="text-align:center;margin:6px 0 0">🔒 Connexion sécurisée par Google : aucun mot de passe à retenir, votre compte est vérifié d’office.</p>
  <p class="mut sm" style="text-align:center;margin:14px 0 4px">ou avec votre adresse email</p>
  <label>Adresse email<input id="ae" type="email" autocomplete="email"></label>
  <label>Mot de passe<input id="ap" type="password" autocomplete="current-password" minlength="6"></label>
+ <p class="mut sm" style="margin:10px 0 6px">📧 En créant un compte par email, vous recevrez un lien pour confirmer votre adresse : il protège votre compte et vos données. Chaque membre du classement est ainsi une vraie personne : pas de faux comptes, des pseudos respectés, une communauté de confiance.</p>
  <p id="am" class="sm" role="status" style="color:var(--ko)"></p>
  <div class="row" style="flex-wrap:wrap"><button class="btn" id="ai">Se connecter</button><button class="btn alt" id="au">Créer mon compte</button></div>
  <p style="margin-top:10px"><button class="lk" id="ar">Mot de passe oublié ?</button></p>
@@ -521,13 +533,13 @@ function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
  $('#ag').onclick=async()=>{try{await window.PKAUTH.google();ok()}catch(e){m(authErr(e))}};
  const ev=()=>[$('#ae').value.trim(),$('#ap').value];
  $('#ai').onclick=async()=>{const[e,p]=ev();if(!e||!p)return m('Indiquez votre email et votre mot de passe.');try{await window.PKAUTH.signIn(e,p);ok()}catch(x){m(authErr(x))}};
- $('#au').onclick=async()=>{const[e,p]=ev();if(!e||p.length<6)return m('Indiquez votre email et un mot de passe de 6 caractères minimum.');try{await window.PKAUTH.signUp(e,p);ok()}catch(x){m(authErr(x))}};
+ $('#au').onclick=async()=>{const[e,p]=ev();if(!e||p.length<8)return m('Indiquez votre email et un mot de passe de 8 caractères minimum.');try{await window.PKAUTH.signUp(e,p);ok()}catch(x){m(authErr(x))}};
  $('#ar').onclick=async()=>{const[e]=ev();if(!e)return m('Indiquez d’abord votre adresse email.');try{await window.PKAUTH.reset(e);$('#am').style.color='var(--ok)';m('Un email pour choisir un nouveau mot de passe vient de vous être envoyé.')}catch(x){m(authErr(x))}};
 }
 
 /* Accessibilité */
 const root=document.documentElement;
-const applyA=()=>{root.dataset.size=S.size;root.dataset.hc=S.hc;$('#bSize').textContent=['A+','A++','A'][S.size-1];$('#bSize').setAttribute('aria-label','Taille du texte : '+['normale','grande','très grande'][S.size-1]+'. Appuyer pour changer');$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
+const applyA=()=>{root.dataset.size=S.size;root.dataset.hc=S.hc;const sg=$('#segSize');sg.style.setProperty('--i',S.size-1);sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==S.size?'true':'false'));$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
 function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=window.PKAUTH.current();b.hidden=false;b.classList.add('ico');b.setAttribute('aria-label',u?'Mon compte':'Se connecter');b.title=u?'Mon compte':'Se connecter';b.innerHTML=u?`<span class="amd">${medal(lvl(S.xp||0),true,22)}</span>`:`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;b.setAttribute('aria-label',u?'Mon compte Posologik ('+u.email+')':'Se connecter ou créer mon compte Posologik');if(u)setTimeout(askPseudo,400)}
 $('#bAcct').onclick=()=>authView();
 document.querySelectorAll('.gohome').forEach(el=>{el.onclick=()=>{$('#menu').hidden=true;home()};el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();home()}}});
@@ -563,7 +575,7 @@ function imSection(){const im=S.im;if(!im||!(im.won||[]).length)return '';const 
  <p class="mut sm" style="margin:6px 0">Une immunité protège votre 🔥 série si vous manquez un jour : elle s’utilise toute seule. Elle se gagne en réussissant toutes les questions du quiz du jour, chaque jour du lundi au dimanche. Une seule par mois, deux en réserve au maximum.</p>
  <p class="sm" style="margin:0">${im.won.length} gagnée${im.won.length>1?'s':''}${sv?` · ${sv} jour${sv>1?'s':''} de série sauvé${sv>1?'s':''}`:''}</p></div>`}
 function alertMsg(t){const p=document.createElement('div');p.className='toast';p.textContent=t;document.body.appendChild(p);setTimeout(()=>p.remove(),2200)}
-$('#bSize').onclick=()=>{S.size=S.size%3+1;save();applyA()};
+document.querySelectorAll('#segSize button').forEach(b=>b.onclick=()=>{S.size=+b.dataset.s;save();applyA()});
 $('#bHc').onclick=()=>{S.hc=S.hc?0:1;save();applyA()};
 applyA();
 

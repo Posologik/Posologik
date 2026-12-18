@@ -28,7 +28,7 @@ if (!PASSWORD) {
 
 async function signIn() {
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`, {
-    method: 'POST', headers: {'Content-Type': 'application/json'},
+    method: 'POST', headers: {'Content-Type': 'application/json', Referer: 'https://posologik.fr/'}, // clé API restreinte à posologik.fr
     body: JSON.stringify({email: EMAIL, password: PASSWORD, returnSecureToken: true}),
   });
   const j = await r.json();

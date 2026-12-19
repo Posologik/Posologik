@@ -177,6 +177,7 @@ textarea.fin{min-height:96px}
 @keyframes imIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.imc.imnew{animation:none}}
 h1[tabindex="-1"]:focus,#qt:focus{outline:none}
+.row.shr .btn{margin-top:8px}.stm .card{max-height:96vh;overflow:auto}.stimg{display:block;width:auto;max-width:100%;max-height:52vh;margin:0 auto 4px;border-radius:14px;box-shadow:var(--sh)}a.btn{text-decoration:none}
 /* Micro-animations : des retours visuels discrets à chaque geste (désactivés si l'appareil demande moins de mouvement). */
 :root{interpolate-size:allow-keywords;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.8,.2,1)}
 /* Appui : le bouton s'enfonce légèrement sous le doigt */

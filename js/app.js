@@ -112,6 +112,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  :`<button class="btn" data-a="start">${st.length?'Reprendre':'Commencer'}</button>`}
  ${xpCard()}
  ${tot.length?`<div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>`:''}
+ <div class="row shr">${tot.length?'<button class="btn alt" data-a="story">📸 Partager en story</button>':''}<button class="btn alt" data-a="invite">👋 Inviter un ami</button></div>
  ${instCard(done)}
  ${rankOn()?`<button class="tile rk" data-a="rank"><span class="ic">🏆</span><span><b>Classement des meilleurs joueurs</b><span class="s">Top 5 de la semaine, du mois, du trimestre, du semestre et de l’année</span></span></button>`:''}
  <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
@@ -243,7 +244,7 @@ function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,d
  app.innerHTML=`<p style="display:flex;gap:8px;justify-content:space-between;align-items:center"><button class="btn alt sm2" data-a="home">← Accueil</button>${canAg?`<button class="btn sm2" data-a="again" style="margin-left:auto">Continuer →</button>`:''}</p>
  <h1 tabindex="-1">${run.mode=='review'?'Réponses du jour':sc==n?'Bravo : '+sc+'/'+n:'Résultat : '+sc+'/'+n}</h1>
  ${daily?pill(run.res,-1,true):''}
- ${shareOk()?`<button class="btn share" data-a="share">📤 Partager mon score</button>`:''}
+ ${shareOk()?`<button class="btn share" data-a="share">📤 Partager mon score</button><div class="row shr"><button class="btn alt" data-a="story">📸 Partager en story</button><button class="btn alt" data-a="invite">👋 Inviter un ami</button></div>`:''}
  ${run.mode=='daily'?`<p class="mut">${streak()>1?'🔥 '+streak()+' jours d’affilée, continuez !':'Revenez demain pour 5 nouvelles questions.'}</p>${run.imNew?imReveal():''}${!isLog()&&window.PKAUTH?`<div class="card savec"><b>💾 Sauvegardez votre série</b><p class="mut sm" style="margin:4px 0 8px">Votre progression n’est enregistrée que sur cet appareil. Avec un compte gratuit, vous la retrouvez partout, même si vous changez de téléphone.</p><button class="btn alt" data-a="save">Créer mon compte gratuit</button></div>`:''}${bonusQ(today())&&S.days[today()].bonus===undefined?`<button class="btn" id="bb" style="background:var(--or)">⭐ Question bonus : délivrable sans ordonnance ?</button>`:''}`:''}
  ${run.qs.map((q,i)=>`<div class="card" style="margin:12px 0;border-left:6px solid var(--${run.res[i]?'ok':'ko'})"><span class="tag ${q.c=='Actualité'?'actu':''}">${esc(q.c)}${q.org?' '+esc(q.org):''}</span>
  <p style="font-weight:700;margin:8px 0">${run.res[i]?'✓':'✗'} ${esc(q.q)}</p>${run.res[i]?'':`<p class="sm" style="margin:0 0 6px;color:var(--ko)">Votre réponse : ${esc(run.picks[i]||'')}</p>`}<p style="margin:0 0 6px"><b>Bonne réponse :</b> ${esc(good(q))}</p><p class="mut sm" style="margin:0">${esc(q.w)}</p>${q.tip?`<div class="tip sm"><b>Au comptoir :</b> ${esc(q.tip)}</div>`:''}${srcBox(q)}${editLink(q)}${flagBox(q)}</div>`).join('')}
@@ -454,6 +455,75 @@ async function shareScore(){const t=shareTxt();
  if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name=='AbortError')return}}
  try{await navigator.clipboard.writeText(t);alertMsg('Score copié : collez-le dans un message.');return}catch(e){}
  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();alertMsg(ok?'Score copié : collez-le dans un message.':'Copie impossible sur cet appareil.')}
+
+/* Inviter un ami : partage natif du lien du site (rien d'autre n'est envoyé) */
+const SITE='https://posologik.fr';
+async function copyOr(t,ok){try{await navigator.clipboard.writeText(t);alertMsg(ok);return}catch(e){}
+ const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let r=false;try{r=document.execCommand('copy')}catch(e){}ta.remove();alertMsg(r?ok:'Copie impossible sur cet appareil.')}
+async function inviteFriend(){const text='Je révise le médicament avec Posologik : 5 questions par jour, gratuit, en 3 minutes. Viens me défier !';
+ if(navigator.share){try{await navigator.share({title:'Posologik',text,url:SITE});return}catch(e){if(e&&e.name=='AbortError')return}}
+ copyOr(text+'\n'+SITE,'Lien copié : collez-le dans un message.')}
+
+/* Partager en story : image 1080x1920 dessinée dans le navigateur, rien n'est envoyé à un serveur */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function capsule(c,x,y,len,ang,a,col){const h=len*.42;c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(ang);rr(c,-len/2,-h/2,len,h,h/2);c.fillStyle='#fff';c.fill();
+ c.save();rr(c,-len/2,-h/2,len,h,h/2);c.clip();c.fillStyle=col;c.fillRect(0,-h/2,len/2,h);c.restore();c.restore()}
+function storyLogo(c,x,y,s){c.save();c.translate(x,y);c.scale(s/48,s/48);
+ c.fillStyle='#fff';c.fill(new Path2D('M10 2h28a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H18l-9 7v-7.3A8 8 0 0 1 2 32V10a8 8 0 0 1 8-8z'));
+ c.translate(24,21);c.rotate(-40*Math.PI/180);c.translate(-24,-21);rr(c,10,15,28,12,6);c.fillStyle='#1557b0';c.fill();
+ c.fillStyle='#34d399';c.fill(new Path2D('M24 15h8a6 6 0 0 1 0 12h-8z'));c.strokeStyle='#cfe0f7';c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(15,19.5);c.lineTo(20,19.5);c.stroke();c.restore()}
+function wrapTxt(c,t,x,y,maxW,lh){const w=t.split(' ');let l='';for(const m of w){const tt=l?l+' '+m:m;if(c.measureText(tt).width>maxW&&l){c.fillText(l,x,y);y+=lh;l=m}else l=tt}if(l)c.fillText(l,x,y);return y+lh}
+async function storyCanvas(){
+ try{await Promise.all(['700 118px Lexend','600 40px Lexend','400 40px "Atkinson Hyperlegible"','700 40px "Atkinson Hyperlegible"'].map(f=>document.fonts.load(f)))}catch(e){}
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const LX='Lexend,system-ui,sans-serif',AT='"Atkinson Hyperlegible",system-ui,sans-serif',GR='#4ade80',NV='#0b2545';
+ c.fillStyle=NV;c.fillRect(0,0,W,H);
+ let g=c.createRadialGradient(918,154,0,918,154,900);g.addColorStop(0,'#1557b0');g.addColorStop(.6,'rgba(21,87,176,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ g=c.createRadialGradient(0,H,0,0,H,800);g.addColorStop(0,'rgba(14,159,110,.4)');g.addColorStop(.6,'rgba(14,159,110,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ [[950,520,150,.6,.16],[110,1840,130,-.5,.14],[1040,1690,90,-.9,.12],[860,80,80,.3,.1]].forEach(p=>capsule(c,p[0],p[1],p[2],p[3],p[4],'#34d399'));
+ storyLogo(c,90,120,110);
+ c.textBaseline='alphabetic';c.fillStyle='#fff';c.font=`700 64px ${LX}`;c.fillText('Poso',230,180);const pw=c.measureText('Poso').width;c.fillStyle=GR;c.fillText('logik',230+pw,180);
+ c.fillStyle='#b9cbe4';c.font=`400 30px ${AT}`;c.fillText('Le bon conseil, à la bonne dose',232,226);
+ const d=today(),X=S.days[d],done=!!(X&&X.done),res=done?(X.res||[]):[],st=streak(),tot=Object.values(S.days).filter(x=>x.done),
+  good=tot.reduce((a,x)=>a+score(x.res),0),pct=tot.length?Math.round(good/(tot.length*5)*100):0,lv=lvl(S.xp||0);
+ const tag=done?'DÉFI DU JOUR':'DÉFI POSOLOGIK';c.font=`700 46px ${LX}`;const tw=c.measureText(tag).width+80;rr(c,90,290,tw,82,41);c.fillStyle=GR;c.fill();c.fillStyle=NV;c.fillText(tag,130,348);
+ c.fillStyle='#fff';c.font=`700 118px ${LX}`;c.fillText('Viens me',86,500);c.fillText('défier sur',86,622);c.fillStyle=GR;c.fillText('Posologik !',86,744);
+ c.fillStyle='#dbe7f7';c.font=`400 44px ${AT}`;c.fillText(done?'Tu fais mieux que moi ?':'Tu tiens la cadence ?',90,830);
+ /* carte blanche */
+ const cy=894,ch=done?586:470;c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=70;c.shadowOffsetY=28;rr(c,90,cy,900,ch,40);c.fillStyle='#fff';c.fill();c.restore();
+ c.fillStyle=NV;c.font=`700 42px ${LX}`;c.fillText(done?'Mon score du jour':'Ma progression',134,cy+80);
+ const chip=done?fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}):(tot.length+' jour'+(tot.length>1?'s':'')+' joué'+(tot.length>1?'s':''));
+ c.font=`700 26px ${AT}`;const cw=c.measureText(chip).width+44;rr(c,946-cw,cy+40,cw,54,27);c.fillStyle='#e8f0fb';c.fill();c.fillStyle='#4a5d78';c.fillText(chip,968-cw,cy+76);
+ let y=cy+130;
+ if(done){const n=Math.max(res.length,5),sz=118,gap=24,x0=134;
+  for(let i=0;i<n;i++){const v=res[i],x=x0+i*(sz+gap);rr(c,x,y,sz,sz,26);c.fillStyle=v===true?'#0e9f6e':v===false?'#c0262d':'#dbe3ee';c.fill();
+   c.strokeStyle='#fff';c.lineWidth=12;c.lineCap='round';c.lineJoin='round';c.beginPath();
+   if(v===true){c.moveTo(x+32,y+62);c.lineTo(x+52,y+82);c.lineTo(x+88,y+40)}else if(v===false){c.moveTo(x+38,y+38);c.lineTo(x+80,y+80);c.moveTo(x+80,y+38);c.lineTo(x+38,y+80)}c.stroke()}
+  y+=sz+40;const sc=score(res),big=sc+'/'+res.length;c.fillStyle=sc==5?'#0e9f6e':NV;c.font=`700 110px ${LX}`;c.fillText(big,134,y+92);const bw=c.measureText(big).width;
+  c.fillStyle='#4a5d78';c.font=`700 34px ${AT}`;c.fillText(sc==5?'Sans faute !':'À toi de faire mieux !',134+bw+36,y+64);y+=126}
+ else{c.fillStyle=NV;c.font=`700 92px ${LX}`;c.fillText(pct+' %',134,y+90);c.fillStyle='#4a5d78';c.font=`400 34px ${AT}`;c.fillText('de bonnes réponses',134,y+140);y+=180}
+ c.strokeStyle='#dbe3ee';c.lineWidth=3;c.beginPath();c.moveTo(134,y);c.lineTo(946,y);c.stroke();y+=30;
+ const stat=(x,big,small,col)=>{c.fillStyle=col;c.font=`700 52px ${LX}`;c.fillText(big,x,y+58);c.fillStyle='#4a5d78';c.font=`400 30px ${AT}`;c.fillText(small,x,y+100)};
+ stat(134,'🔥 '+st,st>1?'jours d’affilée':'jour d’affilée','#c2410c');stat(560,'🏅 Niv. '+(lv+1),LV[lv][1],'#1557b0');
+ /* bas */
+ const by=cy+ch+86;c.fillStyle='#fff';c.font=`700 44px ${AT}`;
+ const who=S.pseudo&&String(S.pseudo).slice(0,16);c.fillText(who?'Défi lancé par '+who:'5 questions par jour sur le médicament',90,by);
+ c.fillStyle='#dbe7f7';c.font=`400 38px ${AT}`;const ey=wrapTxt(c,'Gratuit, sans pub, 3 minutes par jour.',90,by+62,900,50),uy=Math.max(1640,ey+20);
+ c.font=`700 64px ${LX}`;const uw=c.measureText('posologik.fr').width+110;rr(c,(W-uw)/2,uy,uw,112,56);c.fillStyle=GR;c.fill();c.fillStyle=NV;c.textAlign='center';c.fillText('posologik.fr',W/2,uy+78);c.textAlign='left';
+ return cv}
+async function shareStory(){const btns=document.querySelectorAll('[data-a="story"]');btns.forEach(b=>b.disabled=true);
+ let blob,url;try{const cv=await storyCanvas();blob=await new Promise(r=>cv.toBlob(r,'image/png'));url=cv.toDataURL('image/png')}catch(e){alertMsg('Image impossible à créer sur cet appareil.');btns.forEach(b=>b.disabled=false);return}
+ btns.forEach(b=>b.disabled=false);
+ const file=new File([blob],'posologik-defi.png',{type:'image/png'}),canF=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+ const w=document.createElement('div');w.className='psm stm';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Ta story est prête');
+ w.innerHTML=`<div class="card"><h2 style="margin:0 0 4px">📸 Ta story est prête</h2><p class="mut sm" style="margin:0 0 10px">${canF?'Touchez « Partager l’image » puis choisissez Instagram, Snapchat, WhatsApp…':'Enregistrez l’image, puis ajoutez-la à votre story depuis votre galerie.'}</p><img class="stimg" alt="Aperçu de la story : Viens me défier sur Posologik" src="${url}"><div class="row">${canF?'<button class="btn" id="stSh">📤 Partager l’image</button>':''}<a class="btn${canF?' alt':''}" id="stDl" href="${url}" download="posologik-defi.png">⬇️ Enregistrer l’image</a></div><button class="btn alt" id="stX">Fermer</button></div>`;
+ document.body.appendChild(w);const close=()=>w.remove();
+ $('#stX').onclick=close;w.onclick=e=>{if(e.target===w)close()};w.onkeydown=e=>{if(e.key=='Escape')close()};
+ const sb=$('#stSh');if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:'Posologik',text:'Viens me défier sur Posologik ! '+SITE})}catch(e){}};
+ setTimeout(()=>{const f=sb||$('#stDl');if(f)f.focus()},50)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="invite"],[data-a="story"],[data-m="invite"]');if(!b)return;
+ if(b.dataset.m=='invite'){$('#menu').hidden=true;$('#bMenu').setAttribute('aria-expanded',false)}
+ if(b.dataset.a=='story')shareStory();else inviteFriend()});
 
 /* Installer Posologik sur l'écran d'accueil */
 let INST=null;

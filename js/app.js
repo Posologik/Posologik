@@ -512,12 +512,12 @@ async function storyCanvas(){
  c.font=`700 64px ${LX}`;const uw=c.measureText('posologik.fr').width+110;rr(c,(W-uw)/2,uy,uw,112,56);c.fillStyle=GR;c.fill();c.fillStyle=NV;c.textAlign='center';c.fillText('posologik.fr',W/2,uy+78);c.textAlign='left';
  return cv}
 async function shareStory(){const btns=document.querySelectorAll('[data-a="story"]');btns.forEach(b=>b.disabled=true);
- let blob,url;try{const cv=await storyCanvas();blob=await new Promise(r=>cv.toBlob(r,'image/png'));url=URL.createObjectURL(blob)}catch(e){alertMsg('Image impossible à créer sur cet appareil.');btns.forEach(b=>b.disabled=false);return}
+ let blob,url;try{const cv=await storyCanvas();blob=await new Promise(r=>cv.toBlob(r,'image/png'));url=cv.toDataURL('image/png')}catch(e){alertMsg('Image impossible à créer sur cet appareil.');btns.forEach(b=>b.disabled=false);return}
  btns.forEach(b=>b.disabled=false);
  const file=new File([blob],'posologik-defi.png',{type:'image/png'}),canF=!!(navigator.canShare&&navigator.canShare({files:[file]}));
  const w=document.createElement('div');w.className='psm stm';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Ta story est prête');
  w.innerHTML=`<div class="card"><h2 style="margin:0 0 4px">📸 Ta story est prête</h2><p class="mut sm" style="margin:0 0 10px">${canF?'Touchez « Partager l’image » puis choisissez Instagram, Snapchat, WhatsApp…':'Enregistrez l’image, puis ajoutez-la à votre story depuis votre galerie.'}</p><img class="stimg" alt="Aperçu de la story : Viens me défier sur Posologik" src="${url}"><div class="row">${canF?'<button class="btn" id="stSh">📤 Partager l’image</button>':''}<a class="btn${canF?' alt':''}" id="stDl" href="${url}" download="posologik-defi.png">⬇️ Enregistrer l’image</a></div><button class="btn alt" id="stX">Fermer</button></div>`;
- document.body.appendChild(w);const close=()=>{w.remove();URL.revokeObjectURL(url)};
+ document.body.appendChild(w);const close=()=>w.remove();
  $('#stX').onclick=close;w.onclick=e=>{if(e.target===w)close()};w.onkeydown=e=>{if(e.key=='Escape')close()};
  const sb=$('#stSh');if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:'Posologik',text:'Viens me défier sur Posologik ! '+SITE})}catch(e){}};
  setTimeout(()=>{const f=sb||$('#stDl');if(f)f.focus()},50)}

@@ -1,66 +1,66 @@
 {
- "semaine": "du lundi 14 au dimanche 20 décembre 2026",
- "lundi": "2026-12-14",
- "maj": "2026-12-12",
+ "semaine": "du lundi 21 au dimanche 27 décembre 2026",
+ "lundi": "2026-12-21",
+ "maj": "2026-12-19",
  "jours": [
   [
-   "a15",
-   "a26",
-   "f115",
-   "f120",
-   "f44"
+   "a29",
+   "a40",
+   "f216",
+   "f222",
+   "f29"
   ],
   [
-   "a16",
-   "a25",
-   "f119",
-   "f122",
-   "f106"
+   "a30",
+   "a41",
+   "f217",
+   "f221",
+   "f226"
   ],
   [
-   "a17",
-   "a19",
-   "f117",
-   "f124",
-   "f126"
+   "a36",
+   "a33",
+   "f218",
+   "f220",
+   "f229"
   ],
   [
-   "a18",
-   "a27",
-   "f118",
-   "f121",
-   "f93"
+   "a31",
+   "a42",
+   "f219",
+   "f223",
+   "f53"
   ],
   [
-   "a22",
-   "a28",
-   "f116",
-   "f125",
-   "f65"
+   "a35",
+   "a32",
+   "f134",
+   "f224",
+   "f227"
   ],
   [
-   "a23",
-   "a20",
-   "f127",
-   "f128",
-   "f25"
+   "a37",
+   "a34",
+   "f51",
+   "f225",
+   "f37"
   ],
   [
-   "a24",
-   "a21",
-   "f123",
-   "m69",
-   "f20"
+   "a38",
+   "a39",
+   "f153",
+   "f228",
+   "f141"
   ]
  ],
  "bonus": [
-  "b11",
-  "b12",
-  "b8",
-  "b14",
-  "b13",
-  "b10",
-  "b9"
+  "b17",
+  "b16",
+  "b19",
+  "b20",
+  "b21",
+  "b18",
+  "b15"
  ],
  "questions": [
   {
@@ -3326,7 +3326,10 @@
    "th": "Interactions médicamenteuses",
    "dif": "Moyen",
    "u": "https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1",
-   "res": true
+   "res": true,
+   "prog": [
+    "2026-12-21"
+   ]
   },
   {
    "id": "f30",
@@ -3470,7 +3473,10 @@
    "th": "Interactions médicamenteuses",
    "dif": "Moyen",
    "u": "https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1",
-   "res": true
+   "res": true,
+   "prog": [
+    "2026-12-21"
+   ]
   },
   {
    "id": "f38",
@@ -3725,7 +3731,10 @@
    "th": "Paracétamol",
    "dif": "Moyen",
    "u": "https://ansm.sante.fr/dossiers-thematiques/medicaments-de-la-douleur/le-paracetamol",
-   "res": true
+   "res": true,
+   "prog": [
+    "2026-12-21"
+   ]
   },
   {
    "id": "f52",
@@ -3761,7 +3770,10 @@
    "th": "Contraception",
    "dif": "Facile",
    "u": "https://base-donnees-publique.medicaments.gouv.fr",
-   "res": true
+   "res": true,
+   "prog": [
+    "2026-12-21"
+   ]
   },
   {
    "id": "f54",
@@ -5605,7 +5617,10 @@
    "q": "Pilule au désogestrel 75 µg, première demande sans ordonnance : délivrable sans ordonnance ?",
    "w": "Non. Les pilules contraceptives sont inscrites sur la liste I. Seule exception : le pharmacien peut renouveler exceptionnellement une contraception orale déjà prescrite si l’ordonnance a expiré depuis moins d’un an, pour une durée limitée et une seule fois.",
    "tip": "Pour une première contraception, orientez vers un médecin, une sage-femme ou un centre de santé sexuelle ; proposez la contraception d’urgence si un rapport à risque vient d’avoir lieu.",
-   "s": "Code de la santé publique ; base de données publique des médicaments"
+   "s": "Code de la santé publique ; base de données publique des médicaments",
+   "prog": [
+    "2026-12-21"
+   ]
   },
   {
    "id": "f131",
@@ -5673,7 +5688,10 @@
    "w": "Chez les plus de 65 ans, le RCP prévoit une dose initiale de 5 mg par jour, qui peut être augmentée à 10 mg par jour. Chez l’adulte plus jeune, le maximum est de 20 mg par jour.",
    "tip": "Prévenez que l’effet antidépresseur n’apparaît qu’après 2 à 4 semaines : il ne faut pas arrêter le traitement en pensant qu’il ne marche pas.",
    "s": "RCP Escitalopram Biogaran 10 mg (rubrique 4.2)",
-   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68770687/extrait"
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68770687/extrait",
+   "prog": [
+    "2026-12-21"
+   ]
   },
   {
    "id": "f135",
@@ -5792,7 +5810,10 @@
    "w": "L’éthinylestradiol double environ la clairance de la lamotrigine (ASC moyenne réduite de 52 %). La dose d’entretien doit souvent être augmentée, jusqu’à 2 fois. À l’inverse, les taux de lamotrigine peuvent remonter pendant la semaine sans pilule.",
    "tip": "Le RCP conseille d’envisager plutôt une contraception sans semaine d’arrêt ou non hormonale : orientez la patiente vers son neurologue.",
    "s": "RCP Lamictal (rubriques 4.4 et 4.5)",
-   "u": "https://base-donnees-publique.medicaments.gouv.fr/extrait.php?specid=65667034"
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/extrait.php?specid=65667034",
+   "prog": [
+    "2026-12-21"
+   ]
   },
   {
    "id": "f142",
@@ -5996,7 +6017,10 @@
    "w": "Dans la candidose vaginale aiguë, le RCP prévoit une dose unique de 150 mg. Le schéma long (150 mg à J1, J4 et J7 puis une fois par semaine pendant 6 mois) est réservé aux candidoses récidivantes.",
    "tip": "Le fluconazole est sur liste I : il se délivre sur ordonnance. Il est contre-indiqué avec plusieurs médicaments qui allongent le QT.",
    "s": "RCP Orofluco 150 mg (rubriques 4.2 et 4.3)",
-   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66902357/extrait"
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66902357/extrait",
+   "prog": [
+    "2026-12-21"
+   ]
   },
   {
    "id": "f154",
@@ -7051,6 +7075,686 @@
    "tip": "Chaque pastille contient 2,5 g de sucre : à prendre en compte en cas de diabète.",
    "s": "RCP Strefen 8,75 mg, pastille (rubrique 4.2 et 4.4)",
    "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65407780/extrait"
+  },
+  {
+   "id": "a29",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-17",
+   "t": "Mounjaro et pilule : nouvelles mesures contraceptives",
+   "q": "Femme sous pilule qui débute Mounjaro (tirzépatide) : que recommande l’ANSM depuis le 17 décembre 2026 ?",
+   "o": [
+    "Ajouter un préservatif 4 semaines après le début et après chaque hausse de dose, ou passer à une contraception non orale",
+    "Arrêter la pilule pendant toute la durée du traitement",
+    "Prendre deux comprimés de pilule le jour de l’injection",
+    "Aucune précaution particulière"
+   ],
+   "w": "Les données sur l’effet du tirzépatide sur l’efficacité des contraceptifs oraux sont limitées. Par précaution, une femme sous contraceptif oral ajoute une méthode barrière pendant 4 semaines après l’initiation et pendant 4 semaines après chaque augmentation de dose, ou passe à une méthode non orale (implant, DIU, patch, anneau…).",
+   "tip": "À chaque palier de dose de Mounjaro chez une femme sous pilule, rappelez les 4 semaines de préservatif.",
+   "s": "ANSM, information de sécurité du 17/12/2026",
+   "th": "Pharmacovigilance",
+   "dif": "Moyen",
+   "u": "https://ansm.sante.fr/informations-de-securite/mounjaro-tirzepatide-nouvelles-mesures-contraceptives-pour-les-femmes-utilisant-des-contraceptifs-oraux",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a30",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-17",
+   "t": "Furosémide : retour à la normale pas avant fin juin 2027",
+   "q": "Tension sur le furosémide en comprimés : le dosage à 20 mg manque. Que peut faire temporairement le pharmacien ?",
+   "o": [
+    "Délivrer le comprimé sécable à 40 mg à couper en deux, après s’être assuré que le patient a compris",
+    "Délivrer du bumétanide sans nouvelle ordonnance",
+    "Délivrer 20 mg de furosémide injectable à boire",
+    "Refuser la délivrance jusqu’au retour du 20 mg"
+   ],
+   "w": "Point ANSM du 17/12/2026 : la disponibilité devrait s’améliorer progressivement début 2027, mais le retour à la normale n’est pas attendu avant fin juin 2027. Restent en vigueur : 40 mg sécable coupé en deux à la place du 20 mg, préparations magistrales en gélules sans nouvelle ordonnance, délivrance à l’unité des grands conditionnements hospitaliers (1 mois maximum) et interdiction des ventes directes aux pharmacies, sauf dans les DROM-COM.",
+   "tip": "Montrez au patient comment couper le comprimé et notez le changement sur l’ordonnance pour éviter une double prise.",
+   "s": "ANSM, 17/12/2026",
+   "th": "Ruptures et tensions",
+   "dif": "Moyen",
+   "u": "https://ansm.sante.fr/actualites/tensions-en-furosemide-nouveau-point-sur-la-situation",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a31",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-14",
+   "t": "Hiver : les besoins en produits de santé restent couverts",
+   "q": "Point de l’ANSM du 14 décembre 2026 sur l’hiver (grippe, bronchiolite, Covid en hausse) : quel est le constat ?",
+   "o": [
+    "Les besoins des patients sont couverts pour les produits propres aux maladies hivernales",
+    "L’amoxicilline est rationnée à une boîte par patient",
+    "Le paracétamol est retiré du libre accès",
+    "Les vaccins antigrippaux sont en rupture"
+   ],
+   "w": "L’ANSM a réuni le 10 décembre patients, soignants et acteurs de la chaîne d’approvisionnement. Les besoins sont couverts ; 14 molécules « sentinelles » sont suivies chaque semaine et 79 types de dispositifs médicaux sont surveillés. Seule mesure rappelée : réserver si possible Tamiflu suspension buvable aux patients qui ont besoin d’une dose inférieure à 30 mg.",
+   "tip": "Pas de stockage « au cas où » : délivrer selon l’ordonnance aide à garder des stocks pour tous.",
+   "s": "ANSM, 14/12/2026",
+   "th": "Ruptures et tensions",
+   "dif": "Facile",
+   "u": "https://ansm.sante.fr/actualites/infections-respiratoires-en-hausse-la-couverture-des-besoins-en-produits-de-sante-hivernaux-reste-assuree",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a32",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-11",
+   "t": "Vicks Vaporub : le pot de 35 g rejoint le libre accès",
+   "q": "Après la décision ANSM du 11 décembre 2026, quel pot de Vicks Vaporub ne peut toujours PAS être présenté en libre accès ?",
+   "o": [
+    "Le pot de 100 g",
+    "Le pot de 50 g",
+    "Le pot de 35 g",
+    "Aucun, tous les pots sont en libre accès"
+   ],
+   "w": "La décision ajoute le pot de 35 g à la liste des médicaments de médication officinale (accès direct devant le comptoir), aux côtés du pot de 50 g inscrit depuis 2010. Le pot de 35 g n’est pas encore commercialisé en France à ce jour. Le pot de 100 g n’est pas sur la liste et reste derrière le comptoir.",
+   "tip": "Vicks Vaporub contient du camphre et d’autres dérivés terpéniques : vérifiez l’âge de l’enfant et l’absence d’antécédent de convulsions.",
+   "s": "ANSM, décision du 11/12/2026 ; VIDAL, 17/12/2026",
+   "th": "Médication officinale",
+   "dif": "Moyen",
+   "u": "https://ansm.sante.fr/actualites/decision-du-11-12-2026-modification-de-la-liste-des-medicaments-de-medication-officinale-mentionnee-a-larticle-r-5121-202-du-code-de-la-sante-publique",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a33",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-17",
+   "t": "Acide tranexamique injectable : jamais en intrathécal",
+   "q": "Acide tranexamique injectable (Exacyl et génériques) : par quelle voie doit-il être administré, exclusivement ?",
+   "o": [
+    "Intraveineuse",
+    "Intrathécale",
+    "Péridurale",
+    "Intramusculaire profonde"
+   ],
+   "w": "Des injections intrathécales accidentelles, souvent par confusion avec un anesthésique local, ont causé des effets graves, parfois mortels. Les voies intrathécale, péridurale, intraventriculaire et intracérébrale sont contre-indiquées. Il faut étiqueter les seringues « IV uniquement » et ranger l’acide tranexamique à part des anesthésiques locaux. Mise à jour du 17/12/2026 : en cas d’erreur, contacter le service SOS ALR pour un avis.",
+   "tip": "En PUI, séparez physiquement les ampoules d’acide tranexamique et d’anesthésiques locaux, qui se ressemblent.",
+   "s": "ANSM, 12/01/2026, mise à jour 17/12/2026",
+   "th": "Erreurs médicamenteuses",
+   "dif": "Facile",
+   "u": "https://ansm.sante.fr/informations-de-securite/medicaments-a-base-dacide-tranexamique-injectable-exacyl-et-ses-generiques-effets-indesirables-graves-y-compris-mortels-dus-a-une-administration-intrathecale-accidentelle-erreur-de-voie-dadministration",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a34",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-11",
+   "t": "Oxygène médicinal Air Liquide : rappel de bouteilles",
+   "q": "Pourquoi certaines bouteilles d’oxygène médicinal Air Liquide (gammes Oyan et Oyan smart) ont-elles été rappelées en décembre 2026 ?",
+   "o": [
+    "Un défaut des vannes xO pouvant modifier le débit délivré",
+    "Une contamination microbienne du gaz",
+    "Un étiquetage en langue étrangère",
+    "Une pression de remplissage trop faible"
+   ],
+   "w": "Le rappel, fait directement auprès des établissements concernés, porte sur certaines bouteilles dont la vanne xO présente un défaut de qualité qui pourrait altérer le débit pendant l’administration. Les bouteilles sont récupérées chez les destinataires finaux, patients compris si nécessaire.",
+   "tip": "Un patient sous oxygène à domicile signale un débit anormal ? Il contacte son prestataire sans attendre.",
+   "s": "ANSM, 11/12/2026",
+   "th": "Qualité et industrie",
+   "dif": "Moyen",
+   "u": "https://ansm.sante.fr/informations-de-securite/oxygene-medicinal-air-liquide-sante-france-200-bar-gaz-pour-inhalation-en-bouteille-air-liquide-sante-france",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a35",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-17",
+   "t": "Venlafaxine LP : la tension se prolonge jusqu’en 2027",
+   "q": "Venlafaxine LP 37,5 et 75 mg en tension (Effexor LP et génériques) : quand le retour est-il attendu chez les fabricants ?",
+   "o": [
+    "Au 1er semestre 2027",
+    "Fin décembre 2026",
+    "Pas avant 2028",
+    "Le retour a déjà eu lieu"
+   ],
+   "w": "Mise à jour du 17/12/2026 : la tension touche la ville et l’hôpital (capacités de production, hausse des ventes, matières premières). Mesures : interdiction d’exporter, contingentement, importations exceptionnelles de lots destinés à la Suède, aux Pays-Bas et au Royaume-Uni, avec des courriers d’information pour les patients.",
+   "tip": "Un patient ne trouve plus sa venlafaxine : pas d’arrêt brutal (risque de syndrome de sevrage), on cherche une solution avec le prescripteur.",
+   "s": "ANSM, mise à jour 17/12/2026",
+   "th": "Ruptures et tensions",
+   "dif": "Facile",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/specialites-a-base-de-venlafaxine-lp-37-5-mg-et-lp-75-mg-en-gelule-a-liberation-prolongee-venlafaxine",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a36",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-16",
+   "t": "Capvaxive en tension : import de seringues italiennes",
+   "q": "Vaccin Capvaxive en tension en ville : quelle mesure s’applique à partir du 21 décembre 2026 ?",
+   "o": [
+    "L’importation exceptionnelle d’unités destinées au marché italien",
+    "Sa réservation aux seuls hôpitaux",
+    "Son remplacement automatique par le Pneumovax",
+    "L’arrêt de la vaccination pneumococcique jusqu’en février"
+   ],
+   "w": "La tension, liée à la hausse des ventes, ne concerne que la ville. Mesures : interdiction d’exporter, contingentement, et importation d’unités italiennes à partir du 21/12/2026. Le retour est attendu vers février 2027.",
+   "tip": "Une boîte importée ? Remettez la lettre d’information du laboratoire et vérifiez l’aiguille utilisée pour l’injection intramusculaire.",
+   "s": "ANSM, 16/12/2026",
+   "th": "Vaccination",
+   "dif": "Moyen",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/capvaxive-solution-injectable-en-seringue-preremplie-vaccin-pneumococcique-polyosidique-conjugue-21-valent",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a37",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-16",
+   "t": "Rispéridone orodispersible : le 4 mg en rupture",
+   "q": "Rispéridone en comprimé orodispersible : le 4 mg est en rupture. Quelles alternatives l’ANSM mentionne-t-elle ?",
+   "o": [
+    "Les comprimés pelliculés, ou la solution buvable en cas de difficulté à avaler",
+    "L’olanzapine à dose équivalente sans avis médical",
+    "L’arrêt du traitement jusqu’en avril 2027",
+    "Écraser les comprimés à libération prolongée de palipéridone"
+   ],
+   "w": "Mise à jour du 16/12/2026 : le 4 mg est en rupture, les 0,5, 1 et 2 mg sont en tension (EG, Sandoz, Teva, Viatris). Mesures : interdiction d’exporter et contingentement en ville. Retour attendu fin avril 2027.",
+   "tip": "Un changement de forme d’antipsychotique se fait avec l’accord du prescripteur ; expliquez bien la nouvelle présentation au patient.",
+   "s": "ANSM, mise à jour 16/12/2026",
+   "th": "Ruptures et tensions",
+   "dif": "Moyen",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/risperidone-0-5-mg-1-mg-2-mg-et-4-mg-comprime-orodispersible-risperidone",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a38",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-02",
+   "t": "Duloxétine : remise à disposition progressive",
+   "q": "Duloxétine 30 et 60 mg : quelle est la situation selon la mise à jour ANSM du 2 décembre 2026 ?",
+   "o": [
+    "Remise à disposition chez les fabricants depuis le 13 novembre, besoins globalement couverts",
+    "Rupture totale jusqu’à l’été 2027",
+    "Retrait définitif du marché français",
+    "Délivrance réservée aux pharmacies hospitalières"
+   ],
+   "w": "Après des difficultés de production à l’automne, l’ANSM avait demandé de limiter les initiations et interdit l’export. Depuis le 13/11/2026, les produits sont remis à disposition ; les besoins sont globalement couverts même si quelques laboratoires restent en rupture. Le réapprovisionnement des pharmacies peut prendre quelques jours à quelques semaines.",
+   "tip": "Un patient qui n’a pas trouvé sa duloxétine ne l’arrête pas brutalement : il contacte son médecin.",
+   "s": "ANSM, mise à jour 02/12/2026",
+   "th": "Ruptures et tensions",
+   "dif": "Facile",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/duloxetine-30-mg-et-60-mg-gelules-gastro-resistantes-duloxetine-chlorhydrate-de",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a39",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-16",
+   "t": "Izalgi : tension en ville jusqu’à l’été 2027",
+   "q": "Izalgi 500 mg/25 mg (paracétamol + poudre d’opium) en tension : quand le retour est-il attendu ?",
+   "o": [
+    "Vers juin 2027",
+    "Fin décembre 2026",
+    "Le produit est définitivement arrêté",
+    "Le retour a eu lieu le 16 décembre"
+   ],
+   "w": "Mise à jour du 16/12/2026 : tension en ville uniquement, l’hôpital n’est pas concerné. Mesures : interdiction d’exporter et contingentement. Le retour chez le fabricant est attendu vers juin 2027.",
+   "tip": "Pas de changement d’antalgique opioïde sans le prescripteur : signalez-lui l’indisponibilité.",
+   "s": "ANSM, mise à jour 16/12/2026",
+   "th": "Ruptures et tensions",
+   "dif": "Facile",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/izalgi-500-mg-25-mg-gelule-opium-poudre-d-paracetamol",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a40",
+   "c": "Actualité",
+   "org": "HAS",
+   "d": "2026-12-10",
+   "t": "Encéphalite à tiques : vaccination ciblée dans 3 régions",
+   "q": "Encéphalite à tiques : dans quelles régions la HAS recommande-t-elle désormais la vaccination des personnes très exposées aux tiques ?",
+   "o": [
+    "Grand Est, Auvergne-Rhône-Alpes et Bourgogne-Franche-Comté",
+    "Toute la France métropolitaine",
+    "Bretagne, Normandie et Hauts-de-France",
+    "Uniquement la Guyane et Mayotte"
+   ],
+   "w": "Dans ces trois régions, où le virus circule activement, la vaccination est recommandée en cas de forte exposition professionnelle (forêt, agriculture, travaux en milieu naturel…) et, après évaluation individuelle, pour les adultes et enfants dès 3 ans très exposés par leur lieu de vie ou leurs loisirs. Vaccins : Ticovac (enfant, adulte) et Encepur (dès 12 ans), 3 doses, idéalement en fin d’hiver. Ils ne sont pas remboursés.",
+   "tip": "Un randonneur de l’Est demande ce vaccin ? Mieux vaut commencer avant le printemps ; rappelez aussi l’inspection de la peau après chaque sortie.",
+   "s": "HAS, 10/12/2026",
+   "th": "Vaccination",
+   "dif": "Facile",
+   "u": "https://www.has-sante.fr/jcms/p_3689262/fr/elaboration-d-une-strategie-vaccinale-contre-l-encephalite-a-tiques-tbe-chez-les-sujets-a-risque-d-exposition-au-virus-de-l-encephalite-a-tiques-tbev",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a41",
+   "c": "Actualité",
+   "org": "HAS",
+   "d": "2026-12-08",
+   "t": "Covid : la HAS intègre le vaccin mNexspike",
+   "q": "Nouveau vaccin à ARNm contre la Covid-19 mNexspike (Moderna) : pour qui la HAS l’intègre-t-elle à la stratégie vaccinale ?",
+   "o": [
+    "Les personnes de 30 ans et plus pour qui la vaccination est recommandée",
+    "Les enfants à partir de 6 mois",
+    "Les femmes enceintes en priorité",
+    "Toute la population, à la place de la grippe"
+   ],
+   "w": "Dosé à 10 µg (contre 50 µg pour Spikevax), il a montré une efficacité non inférieure à Spikevax. La HAS ne le recommande pas pendant la grossesse (données trop limitées) et il n’existe pas de données de coadministration avec d’autres vaccins, dont celui de la grippe. Sa date de disponibilité en France n’est pas précisée à ce jour.",
+   "tip": "Pour une femme enceinte ou une coadministration avec la grippe, orientez vers un autre vaccin Covid recommandé.",
+   "s": "HAS, avis du 03/12/2026, mis en ligne le 08/12/2026",
+   "th": "Vaccination",
+   "dif": "Moyen",
+   "u": "https://www.has-sante.fr/jcms/p_4627136/fr/strategie-de-vaccination-contre-la-covid-19",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "a42",
+   "c": "Actualité",
+   "org": "HAS",
+   "d": "2026-12-02",
+   "t": "PrEP du VIH : avis favorable pour Yeytuo",
+   "q": "Yeytuo (lénacapavir), PrEP du VIH par injection : à quel rythme se font les injections d’entretien ?",
+   "o": [
+    "Une injection sous-cutanée tous les 6 mois",
+    "Une injection intramusculaire tous les mois",
+    "Une injection par semaine",
+    "Une seule injection à vie"
+   ],
+   "w": "La Commission de la transparence a rendu un avis favorable au remboursement (SMR important, ASMR IV par rapport à Truvada en prise quotidienne) pour les adultes et adolescents d’au moins 35 kg à risque élevé. Initiation : injections sous-cutanées et comprimés à J1, comprimés à J2 ; puis une injection tous les 6 mois. Un test VIH négatif est exigé avant chaque injection. Vérifiez sa disponibilité et sa prise en charge effectives avant d’en parler comme d’une option immédiate.",
+   "tip": "La PrEP ne protège pas des autres IST : le préservatif garde toute sa place.",
+   "s": "HAS, Commission de la transparence, 02/12/2026",
+   "th": "Prévention",
+   "dif": "Moyen",
+   "u": "https://www.has-sante.fr/upload/docs/evamed/CT-21874_YEYTUO_PIC_INS_AvisDef_CT21874.pdf",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f216",
+   "c": "Posologie",
+   "th": "Antispasmodiques",
+   "dif": "Facile",
+   "q": "Spasfon Lyoc 80 mg (phloroglucinol) chez l’adulte : quelle posologie ?",
+   "o": [
+    "2 lyophilisats par prise, au moins 2 heures entre les prises, 6 au maximum par 24 heures",
+    "1 lyophilisat par jour, le matin",
+    "4 lyophilisats par prise, sans limite journalière",
+    "2 lyophilisats toutes les 30 minutes jusqu’à disparition de la douleur"
+   ],
+   "w": "Le RCP prévoit 2 lyophilisats au moment de la crise, à renouveler en cas de spasmes importants en respectant au moins 2 heures d’intervalle, sans dépasser 6 lyophilisats par 24 heures. Chez l’enfant de plus de 2 ans : 1 lyophilisat par prise, 2 au maximum par 24 heures.",
+   "tip": "Le lyophilisat se laisse fondre sous la langue ou se dissout dans un verre d’eau.",
+   "s": "RCP Spasfon Lyoc 80 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62944693/extrait",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f217",
+   "c": "Posologie",
+   "th": "Diarrhée",
+   "dif": "Moyen",
+   "q": "Tiorfan 100 mg (racécadotril) chez l’adulte : quelle posologie et quelle durée maximale ?",
+   "o": [
+    "1 gélule 3 fois par jour, jusqu’à 2 selles normales, sans dépasser 7 jours",
+    "2 gélules après chaque selle liquide, sans limite",
+    "1 gélule par jour pendant 1 mois",
+    "3 gélules en une prise unique"
+   ],
+   "w": "Le premier jour, 1 gélule d’emblée quel que soit le moment, puis jusqu’à 3 gélules au total ce jour-là ; les jours suivants, 3 gélules par jour, de préférence en début des 3 repas principaux. Le traitement se poursuit jusqu’à 2 selles normales consécutives et ne dépasse jamais 7 jours. Le dosage à 100 mg est réservé à l’adulte.",
+   "tip": "Tiorfan 100 mg est sur liste II : il faut une ordonnance. La réhydratation reste la base du traitement.",
+   "s": "RCP Tiorfan 100 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62906109/extrait",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f218",
+   "c": "Posologie",
+   "th": "Antihistaminiques",
+   "dif": "Facile",
+   "q": "Loratadine 10 mg en comprimé : quelle posologie, et à partir de quand chez l’enfant ?",
+   "o": [
+    "10 mg une fois par jour, chez l’adulte et l’enfant de 6 ans et plus pesant plus de 30 kg",
+    "10 mg 3 fois par jour chez l’adulte",
+    "5 mg par jour dès 6 mois avec ce comprimé",
+    "10 mg un jour sur deux chez tous les patients"
+   ],
+   "w": "Le RCP prévoit 10 mg en une prise par jour, pendant ou en dehors des repas. Le comprimé ne convient pas avant 6 ans ou en dessous de 30 kg : d’autres formes existent. En cas d’insuffisance hépatique sévère, on commence par 10 mg un jour sur deux. Aucune adaptation n’est nécessaire chez le sujet âgé ou l’insuffisant rénal.",
+   "tip": "Un enfant de 25 kg ? Pas de comprimé à 10 mg : proposez une forme buvable adaptée.",
+   "s": "RCP Loratadine Zentiva 10 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68468589/extrait",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f219",
+   "c": "Posologie",
+   "th": "Diarrhée",
+   "dif": "Moyen",
+   "q": "Smecta (diosmectite 3 g) chez un enfant de plus de 2 ans en diarrhée aiguë : quel schéma ?",
+   "o": [
+    "4 sachets par jour pendant 3 jours, puis 2 sachets par jour pendant 4 jours",
+    "1 sachet par jour pendant 10 jours",
+    "6 sachets par jour pendant 7 jours",
+    "1 sachet après chaque selle, sans limite"
+   ],
+   "w": "Chez l’enfant de plus de 2 ans, le RCP prévoit 4 sachets par jour pendant 3 jours, puis 2 sachets par jour pendant 4 jours, toujours associés à une réhydratation orale précoce. Chez l’adulte : 3 sachets par jour en moyenne pendant 7 jours, dose pouvant être doublée au début. Avant 2 ans, la diosmectite est à éviter : le soluté de réhydratation orale est le traitement de référence.",
+   "tip": "Prendre les autres médicaments à plus de 2 heures du Smecta.",
+   "s": "RCP Smecta 3 g (rubriques 4.2 et 4.4)",
+   "u": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0426315.htm",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f220",
+   "c": "Bon usage",
+   "th": "Conseils de prise",
+   "dif": "Moyen",
+   "q": "Tamsulosine LP 0,4 mg (adénome de la prostate) : quand et comment la prendre ?",
+   "o": [
+    "Une gélule par jour, de préférence à la fin du petit-déjeuner, avalée entière sans la croquer",
+    "Le soir au coucher, gélule ouverte dans un yaourt",
+    "À jeun, 1 heure avant le petit-déjeuner",
+    "Deux gélules en cas de gêne urinaire importante"
+   ],
+   "w": "Le RCP recommande une gélule par jour à heure fixe, de préférence à la fin d’un petit-déjeuner copieux, ou à défaut à la fin d’un autre repas. Elle s’avale entière avec un verre d’eau, sans être croquée ni écrasée, pour ne pas altérer la libération prolongée.",
+   "tip": "Les premiers jours, prévenez du risque de vertige au lever (hypotension orthostatique).",
+   "s": "RCP Tamsulosine Biogaran LP 0,4 mg (rubrique 4.2)",
+   "u": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0292005.htm",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f221",
+   "c": "Bon usage",
+   "th": "Conseils de prise",
+   "dif": "Moyen",
+   "q": "Pradaxa (dabigatran) en gélules : un patient a du mal à les avaler et veut les ouvrir. Que répondre ?",
+   "o": [
+    "Non : les gélules s’avalent entières, car les ouvrir augmente l’absorption et le risque de saignement",
+    "Oui, le contenu peut être mélangé à de la compote",
+    "Oui, mais seulement le soir",
+    "Oui, à condition de boire un grand verre d’eau"
+   ],
+   "w": "Le RCP impose d’avaler les gélules entières avec un verre d’eau, pendant ou en dehors des repas. Ouvrir l’enveloppe peut augmenter la biodisponibilité jusqu’à 75 % après une prise unique, donc le risque hémorragique.",
+   "tip": "Un patient qui ne peut pas avaler ses gélules de dabigatran doit en parler à son médecin pour envisager un autre anticoagulant.",
+   "s": "RCP Pradaxa 150 mg (rubriques 4.2 et 5.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63484283/extrait",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f222",
+   "c": "Bon usage",
+   "th": "Oubli et vomissement",
+   "dif": "Moyen",
+   "q": "Pilule au désogestrel 75 µg (Optimizette et génériques) : retard de 14 heures sur la prise habituelle. Que faire ?",
+   "o": [
+    "Prendre le comprimé oublié tout de suite, le suivant à l’heure habituelle, et utiliser un préservatif pendant 7 jours",
+    "Rien : le délai de tolérance est de 24 heures",
+    "Arrêter la plaquette et en commencer une nouvelle 7 jours plus tard",
+    "Prendre 3 comprimés le lendemain"
+   ],
+   "w": "Pour le désogestrel 75 µg, l’oubli compte au-delà de 12 heures de retard. Il faut alors prendre le comprimé oublié dès que possible, le suivant à l’heure habituelle (même s’il faut en prendre deux le même jour), et ajouter une méthode mécanique pendant les 7 jours suivants. En cas de rapport dans les 7 jours précédant un oubli survenu la première semaine, un risque de grossesse existe. Un vomissement dans les 3-4 heures suivant la prise équivaut à un oubli.",
+   "tip": "Si un rapport non protégé a eu lieu, pensez à la contraception d’urgence.",
+   "s": "RCP Optimizette 75 µg (rubrique 4.2)",
+   "u": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0326054.htm",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f223",
+   "c": "Délivrance",
+   "th": "Contraception",
+   "dif": "Facile",
+   "q": "Une mineure demande une contraception d’urgence à la pharmacie, sans ordonnance. Quelles conditions ?",
+   "o": [
+    "Délivrance gratuite et anonyme, sans ordonnance",
+    "Ordonnance obligatoire avant 18 ans",
+    "Accord écrit d’un parent nécessaire",
+    "Délivrance payante, remboursée ensuite sur présentation de la carte Vitale des parents"
+   ],
+   "w": "La contraception d’urgence (lévonorgestrel ou ulipristal) se délivre sans ordonnance. Pour les mineures, elle est gratuite et anonyme en pharmacie. Les majeures assurées sont prises en charge à 100 % par l’Assurance maladie, sans ordonnance, sur présentation de leur carte Vitale ou d’une attestation de droits.",
+   "tip": "Profitez de la délivrance pour parler dépistage des IST et contraception régulière, sans jugement.",
+   "s": "Service-public.fr, fiche F1100",
+   "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/f1100",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f224",
+   "c": "Bon usage",
+   "th": "Anticoagulants oraux",
+   "dif": "Moyen",
+   "q": "Parmi ces anticoagulants oraux directs, lequel est un inhibiteur direct de la thrombine (anti-IIa) ?",
+   "o": [
+    "Dabigatran (Pradaxa)",
+    "Apixaban (Eliquis)",
+    "Rivaroxaban (Xarelto)",
+    "Édoxaban (Lixiana)"
+   ],
+   "w": "Le dabigatran inhibe directement la thrombine (facteur IIa). Apixaban, rivaroxaban et édoxaban sont des inhibiteurs directs du facteur Xa (les « xabans »). Le dabigatran a un antidote spécifique, l’idarucizumab.",
+   "tip": "Avec un anticoagulant oral direct, pas de suivi par l’INR : l’observance de chaque prise est essentielle.",
+   "s": "RCP Pradaxa, Eliquis, Xarelto (rubrique 5.1)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63484283/extrait",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f225",
+   "c": "Conservation",
+   "th": "Anticoagulants oraux",
+   "dif": "Difficile",
+   "q": "Pradaxa (dabigatran) en flacon : une fois le flacon ouvert, dans quel délai utiliser les gélules ?",
+   "o": [
+    "4 mois, en gardant le flacon bien fermé dans son emballage, à l’abri de l’humidité",
+    "7 jours",
+    "1 an",
+    "Sans limite tant que la date de péremption n’est pas dépassée"
+   ],
+   "w": "Le RCP indique qu’après ouverture du flacon, les gélules doivent être utilisées dans les 4 mois. Plaquettes et flacons se conservent dans l’emballage extérieur d’origine, à l’abri de l’humidité ; le flacon reste soigneusement fermé.",
+   "tip": "Ne pas transférer les gélules dans un pilulier : sorties de leur conditionnement, elles craignent l’humidité.",
+   "s": "RCP Pradaxa (rubrique 6.3 et 6.4)",
+   "u": "https://ema.europa.eu/fr/documents/product-information/pradaxa-epar-product-information_fr.pdf",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f226",
+   "c": "Effet indésirable",
+   "th": "Antibiotiques",
+   "dif": "Facile",
+   "q": "Patient sous rifampicine (Rifadine) inquiet : ses urines sont orange. Que lui répondre ?",
+   "o": [
+    "C’est attendu : la rifampicine colore urines, larmes, sueur et crachats, et peut teinter définitivement les lentilles",
+    "C’est le signe d’une hépatite : il faut arrêter tout de suite",
+    "C’est une hémorragie urinaire : direction les urgences",
+    "C’est dû à un surdosage : il faut sauter la prochaine prise"
+   ],
+   "w": "Le RCP prévoit d’informer le patient que la rifampicine peut colorer en jaune, orange, rouge ou brun les dents, l’urine, la sueur, les crachats et les larmes, et colorer de façon permanente les lentilles de contact souples. Elle se prend de préférence à jeun, au moins une demi-heure avant un repas.",
+   "tip": "Conseillez de porter des lunettes plutôt que des lentilles pendant le traitement.",
+   "s": "RCP Rifadine 300 mg (rubriques 4.2 et 4.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67876901/extrait",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f227",
+   "c": "Effet indésirable",
+   "th": "Chirurgie et médicaments",
+   "dif": "Difficile",
+   "q": "Patient sous tamsulosine qui doit se faire opérer de la cataracte : quelle information transmettre au chirurgien ?",
+   "o": [
+    "Le traitement actuel ou passé par tamsulosine, à cause du risque de syndrome de l’iris flasque peropératoire",
+    "Rien, la tamsulosine n’a aucun effet sur l’œil",
+    "Il faut doubler la dose la veille de l’opération",
+    "Seulement s’il prend aussi un anticoagulant"
+   ],
+   "w": "Un syndrome de l’iris flasque peropératoire a été observé pendant des chirurgies de la cataracte ou du glaucome chez des patients traités ou anciennement traités par tamsulosine. Le chirurgien doit le savoir pour adapter sa technique. Débuter la tamsulosine chez un patient déjà programmé n’est pas recommandé ; l’arrêter 1 à 2 semaines avant peut être envisagé, sans bénéfice établi.",
+   "tip": "Avant une chirurgie de l’œil, conseillez d’apporter la liste complète de ses médicaments, y compris ceux arrêtés récemment.",
+   "s": "RCP Tamsulosine Biogaran LP 0,4 mg (rubrique 4.4)",
+   "u": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0292005.htm",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f228",
+   "c": "Bon usage",
+   "th": "Oubli et vomissement",
+   "dif": "Difficile",
+   "q": "Saignement grave ou chirurgie urgente chez un patient sous dabigatran : quel antidote spécifique existe ?",
+   "o": [
+    "L’idarucizumab",
+    "La vitamine K",
+    "Le sulfate de protamine",
+    "La N-acétylcystéine"
+   ],
+   "w": "L’idarucizumab est l’agent de neutralisation spécifique du dabigatran chez l’adulte, quand une réversion rapide est nécessaire. La vitamine K corrige les AVK, la protamine neutralise l’héparine, la N-acétylcystéine est l’antidote du paracétamol. Le dabigatran est aussi dialysable.",
+   "tip": "En cas de prise en double de dabigatran, pas de rattrapage ni de compensation : appelez le médecin ou le centre antipoison.",
+   "s": "RCP Pradaxa (rubriques 4.4 et 4.9)",
+   "u": "https://ema.europa.eu/fr/documents/product-information/pradaxa-epar-product-information_fr.pdf",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "f229",
+   "c": "Interaction",
+   "th": "Anticoagulants oraux",
+   "dif": "Difficile",
+   "q": "Dabigatran (Pradaxa) : laquelle de ces associations est contre-indiquée ?",
+   "o": [
+    "Kétoconazole par voie générale",
+    "Paracétamol",
+    "Amlodipine",
+    "Oméprazole"
+   ],
+   "w": "Le dabigatran est un substrat de la P-glycoprotéine. Les inhibiteurs puissants de la P-gp kétoconazole par voie générale, itraconazole, ciclosporine, dronédarone et l’association glécaprévir/pibrentasvir sont contre-indiqués car ils augmentent fortement son exposition, donc le risque de saignement.",
+   "tip": "Un antifongique azolé par voie orale prescrit à un patient sous anticoagulant oral direct : vérifiez toujours l’interaction avant de délivrer.",
+   "s": "RCP Pradaxa (rubriques 4.3 et 4.5)",
+   "u": "https://ema.europa.eu/fr/documents/product-information/pradaxa-epar-product-information_fr.pdf",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "b16",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": true,
+   "q": "Vicks Vaporub pommade en pot de 50 g, pour un adulte enrhumé : délivrable sans ordonnance ?",
+   "w": "Oui. Le pot de 50 g n’est pas soumis à prescription et figure même sur la liste de médication officinale (libre accès) depuis 2010. Le pot de 100 g, lui, n’est pas sur cette liste et reste derrière le comptoir, mais sans ordonnance.",
+   "tip": "Contient du camphre et des dérivés terpéniques : vérifiez l’âge si c’est pour un enfant, et l’absence d’antécédent de convulsions.",
+   "s": "ANSM, décision du 11/12/2026 ; VIDAL, 17/12/2026",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "b17",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": false,
+   "q": "Sirop antitussif au dextrométhorphane pour une toux sèche : délivrable sans ordonnance ?",
+   "w": "Non. Depuis l’arrêté du 12 juillet 2017, les médicaments contenant du dextrométhorphane (comme la codéine, l’éthylmorphine et la noscapine) sont inscrits sur la liste I, en raison de leur détournement, notamment par des adolescents.",
+   "tip": "Toux sèche gênante sans signe de gravité : conseils d’hydratation, miel chez l’enfant de plus d’1 an, et consultation si elle dure.",
+   "s": "Arrêté du 12/07/2017 (Légifrance)",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "b18",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": true,
+   "q": "Spasfon Lyoc 80 mg (phloroglucinol) pour des douleurs spasmodiques chez l’adulte : délivrable sans ordonnance ?",
+   "w": "Oui. Le phloroglucinol n’est pas soumis à prescription médicale (non listé). Chez l’adulte : 2 lyophilisats par prise, au moins 2 heures d’écart, 6 au maximum par 24 heures.",
+   "tip": "Douleur abdominale intense, fièvre ou douleur qui ne cède pas : orientez vers un médecin.",
+   "s": "Base de données publique des médicaments, Spasfon Lyoc 80 mg",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "b19",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": false,
+   "q": "Sildénafil 50 mg pour un trouble de l’érection, première demande : délivrable sans ordonnance ?",
+   "w": "Non. Le sildénafil (Viagra et génériques) est inscrit sur la liste I : une ordonnance est obligatoire. Il est contre-indiqué avec les dérivés nitrés et les donneurs de NO.",
+   "tip": "Orientez vers un médecin : un trouble de l’érection peut révéler une maladie cardiovasculaire ou un diabète.",
+   "s": "Base de données publique des médicaments ; thésaurus des interactions (ANSM)",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "b20",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": true,
+   "q": "Smecta (diosmectite) pour une diarrhée aiguë chez l’adulte : délivrable sans ordonnance ?",
+   "w": "Oui. La diosmectite n’est pas soumise à prescription. Chez l’adulte : 3 sachets par jour en moyenne pendant 7 jours. Elle est à éviter avant 2 ans, où la réhydratation orale est le traitement de référence.",
+   "tip": "Prendre les autres médicaments à plus de 2 heures, et boire suffisamment pour compenser les pertes.",
+   "s": "RCP Smecta 3 g",
+   "prog": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "b21",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": false,
+   "q": "Tiorfan 100 mg (racécadotril, gélule adulte) pour une diarrhée aiguë : délivrable sans ordonnance ?",
+   "w": "Non. Tiorfan 100 mg est inscrit sur la liste II : il faut une ordonnance. Piège fréquent au comptoir, car d’autres antidiarrhéiques comme la diosmectite sont disponibles sans ordonnance.",
+   "tip": "Sans ordonnance, proposez réhydratation et diosmectite, et orientez vers un médecin en cas de fièvre, de sang dans les selles ou chez une personne fragile.",
+   "s": "Base de données publique des médicaments, Tiorfan 100 mg",
+   "prog": [
+    "2026-12-21"
+   ]
   }
  ]
 }

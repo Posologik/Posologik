@@ -11,7 +11,7 @@ l'interface d'édition : c'est **Firestore qui refuse** les écritures non autor
 | `avis/{uid}` | l'auteur + éditeurs | l'auteur seulement, 50 avis max |
 | `data/users/{uid}/progress` | le membre seulement | le membre seulement |
 | `pseudos/{clé}` | membres connectés, un pseudo à la fois (pas de liste) | réservé par son propriétaire (email confirmé), impossible à voler, 3 à 16 caractères autorisés |
-| `classement/{uid}` | tout le monde à partir du 21/12/2026 6h00 (top 10 max par requête) | le joueur seulement (email confirmé) : 6 points max par jour, jour en cours, pseudo vérifié |
+| `classement/{uid}` | tout le monde depuis le lundi 14/12/2026 0h (Paris), top 10 max par requête | le joueur seulement (email confirmé) : 6 points max par jour, jour en cours, pseudo vérifié |
 | tout le reste | fermé | fermé |
 
 **Ajouter un éditeur** : ajouter son email dans `isEditor()` de `firestore.rules`
@@ -40,7 +40,7 @@ npm install --no-save firebase-tools @firebase/rules-unit-testing firebase
 npx firebase emulators:exec --only firestore --project demo-posologik "node tests/firestore-rules.test.mjs firestore.rules"
 ```
 Le script vérifie 36 cas (éditeur, membre, anonyme, vol de pseudo, etc.).
-Pour le classement (33 cas : plafond de 6 points par jour, usurpation de pseudo, dates, calcul des périodes) :
+Pour le classement (plafond de 6 points par jour, usurpation de pseudo, dates, calcul des périodes) :
 ```bash
 npx firebase emulators:exec --only firestore --project demo-posologik "node tests/classement-rules.test.mjs firestore.rules"
 ```
@@ -53,8 +53,19 @@ aux 5 questions du jour, +1 pour la question bonus. Les compteurs par période
 avec une simple requête triée, sans index composite à créer.
 Le quiz étant corrigé dans le navigateur, les règles ne peuvent pas prouver qu'un point est
 mérité : elles empêchent en revanche de dépasser 6 points par jour, de toucher aux jours passés
-ou d'utiliser le pseudo d'un autre. Les règles doivent être déployées **avant** le lundi
-21 décembre 2026 à 6h00.
+ou d'utiliser le pseudo d'un autre.
+
+Le classement compte les points depuis le lundi 14 décembre 2026 (0h, Paris) : les règles publiées
+sur Firebase doivent toujours être celles de `firestore.rules`.
+
+## Tests automatiques
+
+À chaque PR, GitHub lance `.github/workflows/tests.yml` :
+- `tests/site-smoke.cjs` : données (`questions.json`, `flash.json`), accueil, quiz du jour,
+  signalement sans compte, page À propos, aucune erreur JavaScript ;
+- les tests des règles Firestore ci-dessus, sur l'émulateur.
+
+Une PR en rouge ne doit pas être publiée. En local : `npm install --no-save playwright && node tests/site-smoke.cjs`.
 
 ## Sécurité : ce qui est public, ce qui est protégé
 

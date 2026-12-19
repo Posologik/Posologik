@@ -91,13 +91,22 @@ function srcBox(q){const u=q.u&&/^https:\/\//.test(q.u)?q.u:'';return `<div clas
 function editLink(q){return CANEDIT&&Array.isArray(q.o)&&!q.flash?`<button class="lk" data-edit="${esc(q.id)}">✏️ Modifier cette question</button>`:''}
 function flagBox(q){return `<div class="flag" data-f="${esc(q.id)}"><button class="lk" data-open>🚩 Signaler une erreur dans cette question</button></div>`}
 function bindFlags(root){root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editView(b.dataset.edit,'quiz'));root.querySelectorAll('.flag').forEach(f=>{const b=f.querySelector('[data-open]');if(!b)return;b.onclick=()=>{const id=f.dataset.f;
+ if(!isLog()){f.innerHTML=`<div class="lockn">🔒 <b>Connecte-toi pour signaler une erreur.</b><br><span class="sm">Ton signalement arrive ainsi à coup sûr à l’équipe (il est relié à ton compte et ne se perd pas si tu changes d’appareil), et nous évitons les signalements anonymes abusifs. Le compte est gratuit, et ta progression du jour est conservée.</span><div class="row" style="margin-top:8px"><button class="btn sm2" data-login>Me connecter</button><button class="btn alt sm2" data-x>Annuler</button></div></div>`;
+  f.querySelector('[data-login]').onclick=()=>authView();f.querySelector('[data-x]').onclick=()=>{f.outerHTML=flagBox(BYID[id]);bindFlags(root)};return}
  f.innerHTML=`<label class="sm" for="ft${esc(id)}">Qu’est-ce qui vous semble faux ? (réponse, posologie, source…)</label><textarea id="ft${esc(id)}"></textarea><div class="row" style="margin-top:6px"><button class="btn sm2" data-send>Envoyer le signalement</button><button class="btn alt sm2" data-x>Annuler</button></div>`;
  f.querySelector('textarea').focus();
  f.querySelector('[data-x]').onclick=()=>{f.outerHTML=flagBox(BYID[id]);bindFlags(root)};
  f.querySelector('[data-send]').onclick=async()=>{const sb=f.querySelector('[data-send]');sb.disabled=true;sb.classList.add('busy');sb.setAttribute('aria-busy','true');const note=f.querySelector('textarea').value.trim();const it={qid:id,q:BYID[id]?BYID[id].q:'',note,t:new Date().toISOString(),semaine:DATA.lundi};
   S.flags.push(it);save();const ok=await sendFlag(it);
-  f.innerHTML=`<p class="sm" style="color:var(--or);margin:6px 0">🚩 Merci ! ${ok?'Votre signalement a été transmis à l’équipe Posologik.':'Signalement enregistré sur cet appareil (envoi indisponible ici).'} La question sera revérifiée.</p>`}}})}
-async function sendFlag(it){if(!DB||!UID)return false;try{const ref=DB.doc('errata/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}const items=((cur&&cur.items)||[]).concat([it]).slice(-200);await ref.set({items,maj:it.t});return true}catch(e){return false}}
+  f.innerHTML=`<p class="sm" style="color:var(--or);margin:6px 0">🚩 Merci ! ${ok?'Votre signalement a été transmis à l’équipe Posologik.':(isLog()?'Signalement gardé sur cet appareil : il sera envoyé automatiquement dès que la connexion reviendra.':'Signalement gardé sur cet appareil. Connecte-toi pour qu’il soit envoyé à l’équipe Posologik : il partira automatiquement.')} La question sera revérifiée.</p>`}}})}
+/* Envoie à errata/<uid> tous les signalements gardés sur l'appareil qui n'y sont pas encore
+   (signalés hors connexion, avant la fin du chargement ou pendant une coupure réseau). */
+const flagKey=x=>x&&(x.qid+'|'+x.t);
+async function sendFlags(){if(!DB||!UID)return null;const ref=DB.doc('errata/'+UID);const s=await ref.get(),cur=s&&(typeof s.data=='function'?s.data():s);/* lecture impossible : on n'écrase rien */
+ const have=(cur&&Array.isArray(cur.items))?cur.items:[],keys=new Set(have.map(flagKey)),add=(S.flags||[]).filter(x=>x&&x.qid&&!keys.has(flagKey(x)));
+ if(!add.length)return keys;const items=have.concat(add).sort((a,b)=>String(a.t).localeCompare(String(b.t))).slice(-200);
+ await ref.set({items,maj:items[items.length-1].t});return new Set(items.map(flagKey))}
+async function sendFlag(it){try{const k=await sendFlags();return !!(k&&k.has(flagKey(it)))}catch(e){return false}}
 
 function hello(){const u=window.PKAUTH&&window.PKAUTH.current&&window.PKAUTH.current();if(!u)return'';if(S.pseudo)return`<p class="hey">Bonjour <b>${esc(S.pseudo)}</b> 👋</p>`;return`<p class="hey"><button class="lk" data-a="setps">😎 Choisis ton pseudo</button> pour personnaliser ton profil</p>`}
 function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),st=T?T.res:[],done=!!(T&&T.done),sc=score(st);
@@ -693,8 +702,9 @@ Promise.all([fetch('questions.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 
   try{UID=await us.id()}catch(e){refreshView();return}
   try{CANEDIT=!!(await us.canEdit())}catch(e){}
   await pullCloud();
+  try{await sendFlags()}catch(e){}
   if(S.pseudo){claimPseudo(S.pseudo).then(r=>{if(r=='ok')pushRank();if(r=='pris'){S.pseudo='';save();try{sessionStorage.removeItem('psLater')}catch(e){}try{refreshView();askPseudo()}catch(e){}}})}
-  if(CANEDIT)try{const snap=await db.collection('errata').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));RECEIVED=out}catch(e){}
+  if(CANEDIT)try{const snap=await db.collection('errata').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));RECEIVED=out.filter((x,i)=>i==0||flagKey(x)!==flagKey(out[i-1]))}catch(e){}
   if(CANEDIT)try{const snap=await db.collection('avis').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));AVIS=out}catch(e){}
   if(!run&&!$('#f_send'))home();
  }).catch(()=>{});

@@ -12,9 +12,9 @@ let S={days:{},wrong:[],flags:[],size:1,hc:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('pharmaj')||'{}'))}catch(e){}
 /* Reprise de l'expérience pour les joueurs déjà inscrits avant les niveaux */
 if(S.xp===undefined&&Object.keys(S.days||{}).length){let x=0;Object.values(S.days).forEach(D=>{if(!D||!D.done)return;const s=(D.res||[]).filter(v=>v===true).length;x+=s+(D.bonus===true?1:0)+(s==5&&D.bonus===true?1:0);if(s==5&&D.bonus===true)D.perfect=true});S.xp=x;const w=new Set(S.wrong||[]);S.xpIds=(S.seen||[]).filter(id=>!w.has(id))}
-let CLOUD='off',cloudT=null;
-const save=()=>{S.t=Date.now();try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}if(CLOUD!='off'){clearTimeout(cloudT);cloudT=setTimeout(pushCloud,1200)}};
-/* Progression synchronisée sur le compte Claude du joueur (document privé : data/users/<id>/progress) */
+let CLOUD='off',cloudT=null,tcT=null;
+const save=()=>{S.t=Date.now();try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}if(CLOUD!='off'){clearTimeout(cloudT);cloudT=setTimeout(pushCloud,1200)}clearTimeout(tcT);tcT=setTimeout(()=>tCheck(),0)};
+/* Progression synchronisée sur le compte Posologik du joueur (document privé : data/users/<id>/progress) */
 const progRef=()=>DB&&UID?DB.doc('data/users/'+UID+'/progress'):null;
 function syncable(){const{size,hc,...rest}=S;return JSON.parse(JSON.stringify(rest))}
 async function pushCloud(){const r=progRef();if(!r)return;try{await r.set({s:JSON.stringify(syncable()),t:S.t||Date.now()});CLOUD='ok'}catch(e){CLOUD='err'}showCloud()}
@@ -22,7 +22,9 @@ function mergeProg(R){if(!R||typeof R!='object')return;const newer=(R.t||0)>(S.t
  const days=Object.assign({},A.days||{});Object.entries(B.days||{}).forEach(([k,v])=>{const a=days[k];if(!a||(!a.done&&(v.done||((v.res||[]).length>(a.res||[]).length))))days[k]=v});
  const flags=[...(A.flags||[]),...(B.flags||[])].filter((f,i,arr)=>arr.findIndex(g=>g.t==f.t&&g.qid==f.qid)==i);
  S=Object.assign(S,{days,wrong:Array.isArray(A.wrong)?A.wrong:[],seen:[...new Set([...(A.seen||[]),...(B.seen||[])])],flags,t:Math.max(R.t||0,S.t||0),xp:Math.max(A.xp||0,B.xp||0),pseudo:A.pseudo||B.pseudo||'',xpIds:[...new Set([...(A.xpIds||[]),...(B.xpIds||[])])]});
- if(A.im||B.im){const a=A.im||{},b=B.im||{},won=(a.won||[]).slice();(b.won||[]).forEach(x=>{if(!won.some(y=>y.w==x.w))won.push(x)});S.im={n:Math.min(IM_MAX,a.n||0),saved:[...new Set([...(a.saved||[]),...(b.saved||[])])],won}}}
+ if(A.im||B.im){const a=A.im||{},b=B.im||{},won=(a.won||[]).slice();(b.won||[]).forEach(x=>{if(!won.some(y=>y.w==x.w))won.push(x)});S.im={n:Math.min(IM_MAX,a.n||0),saved:[...new Set([...(a.saved||[]),...(b.saved||[])])],won}}
+ /* Trophées : on garde l'union, avec la date d'obtention la plus ancienne */
+ const tr=Object.assign({},B.tr||{});Object.entries(A.tr||{}).forEach(([k,v])=>{tr[k]=tr[k]?Math.min(tr[k],v):v});S.tr=tr;S.wmax=Math.max(A.wmax||0,B.wmax||0);S.tlx=(A.tlx||0)|(B.tlx||0);S.vis=Object.assign({},B.vis||{},A.vis||{})}
 async function pullCloud(){const r=progRef();if(!r)return;try{const s=await r.get();const v=s&&(typeof s.data=='function'?s.data():s);if(v&&v.s){let R=null;try{R=JSON.parse(v.s)}catch(e){}if(R){R.t=v.t||R.t;mergeProg(R);imCheck()}}CLOUD='ok';try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}await pushCloud()}catch(e){CLOUD='err'}showCloud()}
 function showCloud(){const el=document.getElementById('cloud');if(el)el.innerHTML=cloudMsg()}
 function cloudMsg(){return CLOUD=='ok'?'☁️ Progression sauvegardée sur votre compte Posologik : retrouvez-la sur tous vos appareils.':CLOUD=='err'?'⚠️ Sauvegarde en ligne indisponible pour le moment : votre progression reste enregistrée sur cet appareil.':'📱 Progression enregistrée sur cet appareil seulement.'}
@@ -89,13 +91,22 @@ function srcBox(q){const u=q.u&&/^https:\/\//.test(q.u)?q.u:'';return `<div clas
 function editLink(q){return CANEDIT&&Array.isArray(q.o)&&!q.flash?`<button class="lk" data-edit="${esc(q.id)}">✏️ Modifier cette question</button>`:''}
 function flagBox(q){return `<div class="flag" data-f="${esc(q.id)}"><button class="lk" data-open>🚩 Signaler une erreur dans cette question</button></div>`}
 function bindFlags(root){root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editView(b.dataset.edit,'quiz'));root.querySelectorAll('.flag').forEach(f=>{const b=f.querySelector('[data-open]');if(!b)return;b.onclick=()=>{const id=f.dataset.f;
+ if(!isLog()){f.innerHTML=`<div class="lockn">🔒 <b>Connecte-toi pour signaler une erreur.</b><br><span class="sm">Ton signalement arrive ainsi à coup sûr à l’équipe (il est relié à ton compte et ne se perd pas si tu changes d’appareil), et nous évitons les signalements anonymes abusifs. Le compte est gratuit, et ta progression du jour est conservée.</span><div class="row" style="margin-top:8px"><button class="btn sm2" data-login>Me connecter</button><button class="btn alt sm2" data-x>Annuler</button></div></div>`;
+  f.querySelector('[data-login]').onclick=()=>authView();f.querySelector('[data-x]').onclick=()=>{f.outerHTML=flagBox(BYID[id]);bindFlags(root)};return}
  f.innerHTML=`<label class="sm" for="ft${esc(id)}">Qu’est-ce qui vous semble faux ? (réponse, posologie, source…)</label><textarea id="ft${esc(id)}"></textarea><div class="row" style="margin-top:6px"><button class="btn sm2" data-send>Envoyer le signalement</button><button class="btn alt sm2" data-x>Annuler</button></div>`;
  f.querySelector('textarea').focus();
  f.querySelector('[data-x]').onclick=()=>{f.outerHTML=flagBox(BYID[id]);bindFlags(root)};
  f.querySelector('[data-send]').onclick=async()=>{const sb=f.querySelector('[data-send]');sb.disabled=true;sb.classList.add('busy');sb.setAttribute('aria-busy','true');const note=f.querySelector('textarea').value.trim();const it={qid:id,q:BYID[id]?BYID[id].q:'',note,t:new Date().toISOString(),semaine:DATA.lundi};
   S.flags.push(it);save();const ok=await sendFlag(it);
-  f.innerHTML=`<p class="sm" style="color:var(--or);margin:6px 0">🚩 Merci ! ${ok?'Votre signalement a été transmis à l’équipe Posologik.':'Signalement enregistré sur cet appareil (envoi indisponible ici).'} La question sera revérifiée.</p>`}}})}
-async function sendFlag(it){if(!DB||!UID)return false;try{const ref=DB.doc('errata/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}const items=((cur&&cur.items)||[]).concat([it]).slice(-200);await ref.set({items,maj:it.t});return true}catch(e){return false}}
+  f.innerHTML=`<p class="sm" style="color:var(--or);margin:6px 0">🚩 Merci ! ${ok?'Votre signalement a été transmis à l’équipe Posologik.':(isLog()?'Signalement gardé sur cet appareil : il sera envoyé automatiquement dès que la connexion reviendra.':'Signalement gardé sur cet appareil. Connecte-toi pour qu’il soit envoyé à l’équipe Posologik : il partira automatiquement.')} La question sera revérifiée.</p>`}}})}
+/* Envoie à errata/<uid> tous les signalements gardés sur l'appareil qui n'y sont pas encore
+   (signalés hors connexion, avant la fin du chargement ou pendant une coupure réseau). */
+const flagKey=x=>x&&(x.qid+'|'+x.t);
+async function sendFlags(){if(!DB||!UID)return null;const ref=DB.doc('errata/'+UID);const s=await ref.get(),cur=s&&(typeof s.data=='function'?s.data():s);/* lecture impossible : on n'écrase rien */
+ const have=(cur&&Array.isArray(cur.items))?cur.items:[],keys=new Set(have.map(flagKey)),add=(S.flags||[]).filter(x=>x&&x.qid&&!keys.has(flagKey(x)));
+ if(!add.length)return keys;const items=have.concat(add).sort((a,b)=>String(a.t).localeCompare(String(b.t))).slice(-200);
+ await ref.set({items,maj:items[items.length-1].t});return new Set(items.map(flagKey))}
+async function sendFlag(it){try{const k=await sendFlags();return !!(k&&k.has(flagKey(it)))}catch(e){return false}}
 
 function hello(){const u=window.PKAUTH&&window.PKAUTH.current&&window.PKAUTH.current();if(!u)return'';if(S.pseudo)return`<p class="hey">Bonjour <b>${esc(S.pseudo)}</b> 👋</p>`;return`<p class="hey"><button class="lk" data-a="setps">😎 Choisis ton pseudo</button> pour personnaliser ton profil</p>`}
 /* Actu médicament : chaque titre se déplie. Le résumé (explication de la question) s'affiche
@@ -126,8 +137,10 @@ function home(){try{acctBtn()}catch(e){}
  ${pill(st,done?-1:st.length,done)}
  ${done?`<div class="row"><button class="btn" data-a="review">Revoir les réponses du jour</button>${S.wrong.length?`<button class="btn alt" data-a="errors">Mes erreurs (${S.wrong.length})</button>`:''}</div>${bonusCard}<p class="mut sm">De nouvelles questions vous attendent demain.</p>`
  :`<button class="btn" data-a="start">${st.length?'Reprendre':'Commencer'}</button>`}
+ ${!S.newTr&&Date.now()<Date.UTC(2026,11,27,23)?`<div class="card newc"><button class="newx" data-a="newx" aria-label="Masquer la nouveauté">✕</button><b>✨ Nouveauté de la semaine : les trophées !</b><p class="sm" style="margin:4px 0 8px">${TR.length} trophées bronze, argent, or et platine à débloquer en jouant et en explorant Posologik. Certains sont bien cachés… à vous de les trouver !</p><button class="btn sm2" data-a="newgo">🎖️ Voir mes trophées</button></div>`:''}
  ${xpCard()}
  ${tot.length?`<div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>`:''}
+ <div class="row shr">${tot.length?'<button class="btn alt" data-a="story">📸 Partager en story</button>':''}<button class="btn alt" data-a="invite">👋 Inviter un ami</button></div>
  ${instCard(done)}
  ${rankOn()?`<button class="tile rk" data-a="rank"><span class="ic">🏆</span><span><b>Classement des meilleurs joueurs</b><span class="s">Top 5 de la semaine, du mois, du trimestre, du semestre et de l’année</span></span></button>`:''}
  <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
@@ -144,27 +157,30 @@ function home(){try{acctBtn()}catch(e){}
   <a href="https://www.tiktok.com/@posologik" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur TikTok"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.3c0-3.4 2.8-5.9 6.3-5.6v3.3c-.3-.1-.6-.1-.9-.1-1.5 0-2.6 1.1-2.6 2.5s1.1 2.5 2.5 2.5c1.5 0 2.6-1.1 2.6-2.7V3h3.7z"/></svg><span>TikTok</span></a>
  </div>
  <p class="disc">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin. Actualités issues de l’ANSM et de la HAS, valables pour la France métropolitaine ; dans les DROM-COM, certaines mesures (contingentements, remplacements) peuvent différer, ce qui est précisé quand l’ANSM l’indique. Une erreur ? Utilisez « Signaler une erreur » sous chaque question.</p>
- <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue,#1557b0)">À propos de Posologik</a><br><button class="lk" data-a="legal">Mentions légales et confidentialité</button></p>`;
+ <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue,#1557b0)">À propos de Posologik</a><br><a class="lk" href="/mentions-legales.html">Mentions légales</a> · <a class="lk" href="/confidentialite.html">Confidentialité et vos données</a></p>`;
  keep.forEach(k=>{const x=document.getElementById(k)||app.querySelector(`details[data-k="${CSS.escape(k)}"]`);if(x)x.open=true});
  if(wasHome)window.scrollTo(0,sy);else if(focusK){const x=app.querySelector(`details[data-k="${CSS.escape(focusK)}"]`);if(x)setTimeout(()=>x.scrollIntoView({block:'center'}),30)}
  app.querySelectorAll('[data-nq]').forEach(b=>b.onclick=()=>{const q=BYID[b.dataset.nq];if(!q)return;REOPEN=['acc-nw',q.id];run={mode:'train',cat:'L’actu médicament',qs:[q],res:[],picks:[],i:0};quiz()});
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>b.dataset.c=='__err'?startErrors():startTrain(b.dataset.c));
  const a=k=>app.querySelector(`[data-a="${k}"]`);
- if($('#bMed'))$('#bMed').onclick=medalsView;
+ if($('#bMed'))$('#bMed').onclick=medalsView;if($('#bTro'))$('#bTro').onclick=trophiesView;
  if(a('start'))a('start').onclick=startDaily;
- if(a('review'))a('review').onclick=()=>{run={mode:'review',qs,res:T.res,picks:T.picks||[]};result()};
+ if(a('review'))a('review').onclick=()=>{visit('revue');run={mode:'review',qs,res:T.res,picks:T.picks||[]};result()};
  if(a('errors'))a('errors').onclick=startErrors;
  if(a('bonus'))a('bonus').onclick=startBonus;
  if(a('avis'))a('avis').onclick=avisView;
- if(a('legal'))a('legal').onclick=legalView;if(a('rank'))a('rank').onclick=()=>rankView();
+ if(a('rank'))a('rank').onclick=()=>rankView();
  if(a('acct'))a('acct').onclick=authView;
  if(a('logout'))a('logout').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};
  if(a('err2'))a('err2').onclick=startErrors;
  if(a('join'))a('join').onclick=()=>authView();if(a('setps'))a('setps').onclick=()=>{authView();setTimeout(()=>{const i=$('#psIn');if(i){i.scrollIntoView({block:'center'});i.focus()}},60)};if(a('join2'))a('join2').onclick=()=>authView();
  if(a('seen'))a('seen').onclick=startSeen;
  if(a('bank'))a('bank').onclick=bankView;
+ if(a('newx'))a('newx').onclick=()=>{S.newTr=1;save();home()};if(a('newgo'))a('newgo').onclick=()=>{S.newTr=1;save();trophiesView()};
  if(a('flash'))a('flash').onclick=()=>{const F=BYID[flashId(d)];if(F){run={mode:'train',cat:'L’Actu-Flash',qs:[F],res:[],picks:[],i:0};quiz()}};
  app.querySelectorAll('.wd[data-day]:not([disabled])').forEach(b=>b.onclick=()=>startDay(+b.dataset.day));
+ app.querySelectorAll('details.acc').forEach(D=>D.addEventListener('toggle',()=>{if(D.open&&(D.id=='acc-wk'||D.id=='acc-nw'))visit(D.id=='acc-wk'?'semaine':'actu')}));
+ setTimeout(()=>tCheck(),0);
 }
 
 /* Donner mon avis */
@@ -200,14 +216,14 @@ function startDaily(){const d=today();S.days[d]=S.days[d]||{res:[],picks:[]};con
 function _startTrain(c,ex,rep){ex=ex||[];const sn=new Set(S.seen||[]),all=ALL.filter(q=>q.c==c),fresh=all.filter(q=>!ex.includes(q.id)&&(rep||!sn.has(q.id)));
  if(!fresh.length){window.scrollTo(0,0);const wr=all.filter(q=>(S.wrong||[]).includes(q.id)).length;app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><div class="lockv"><div class="lic" aria-hidden="true">🎉</div><h1>Thème terminé</h1><p class="mut">Tu as déjà répondu à toutes les questions « ${esc(c)} » (${all.length}). De nouvelles questions arrivent chaque semaine.</p>${wr?`<button class="btn" id="tdErr">Refaire mes erreurs (${S.wrong.length})</button>`:''}<button class="btn alt" id="tdRep">Revoir ce thème (questions déjà faites)</button><button class="btn alt" id="tdHome">Choisir un autre thème</button></div>`;
   app.querySelectorAll('[data-a="home"]').forEach(b=>b.onclick=home);const e=$('#tdErr');if(e)e.onclick=startErrors;$('#tdRep').onclick=()=>startTrain(c,[],true);$('#tdHome').onclick=()=>{home();const d=document.getElementById('acc-th');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)}};return}
- run={mode:'train',cat:c,qs:shuffle(fresh,rng(Date.now())).slice(0,5),res:[],picks:[],i:0,ex};run.again=()=>startTrain(c,ex.concat(run.qs.map(q=>q.id)),rep);quiz()}
+ visit('theme');run={mode:'train',cat:c,qs:shuffle(fresh,rng(Date.now())).slice(0,5),res:[],picks:[],i:0,ex};run.again=()=>startTrain(c,ex.concat(run.qs.map(q=>q.id)),rep);quiz()}
 function _startErrors(){const qs=S.wrong.map(id=>BYID[id]).filter(Boolean);if(!qs.length){app.innerHTML=`<h1>Aucune erreur à revoir</h1><p class="mut">Tout est acquis pour l’instant.</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=home;return}run={mode:'train',cat:'Mes erreurs',qs:qs.slice(0,5),res:[],picks:[],i:0};quiz()}
 function _startSeen(){const pool=(S.seen||[]).map(id=>BYID[id]).filter(Boolean);if(!pool.length)return home();run={mode:'train',cat:'Questions déjà vues',qs:shuffle(pool,rng(Date.now())).slice(0,5),res:[],picks:[],i:0};quiz()}
 const isLog=()=>!!(window.PKAUTH&&window.PKAUTH.current());
 const gate=fn=>(...x)=>isLog()?fn(...x):lockView();
 const startTrain=gate(_startTrain),startErrors=gate((...x)=>{_startErrors(...x);if(run&&run.mode=='train')run.again=()=>S.wrong.length?startErrors():home()}),startSeen=gate((...x)=>{_startSeen(...x);if(run&&run.mode=='train')run.again=()=>startSeen()});
-function lockView(){window.scrollTo(0,0);app.innerHTML=`<div class="lockv"><div class="lic" aria-hidden="true">🔒</div><h1>Réservé aux membres</h1><p class="mut">L’entraînement est inclus avec ton compte gratuit. Le quiz du jour reste ouvert à tous.</p><ul class="lkl"><li>🎯 S’entraîner par thème, sans limite</li><li>🔁 Refaire tes questions ratées et déjà vues</li><li>🏅 Garder tes XP, ton niveau et tes médailles</li><li>📱 Retrouver ta progression sur tous tes appareils</li></ul><button class="btn" id="lkJoin">Créer mon compte gratuit</button><button class="btn alt" id="lkBack">Retour à l’accueil</button></div>`;$('#lkJoin').onclick=()=>authView();$('#lkBack').onclick=home}
-function startDay(dd){const X=S.days[dd];const ids=(X&&X.ids)||(DATA.jours[wIdx(dd)]||[]);const qs=ids.map(id=>BYID[id]).filter(Boolean);if(!qs.length)return home();run={mode:'train',cat:'Journée du '+JOURS[wIdx(dd)]+' (rejouée)',qs,res:[],picks:[],i:0};quiz()}
+function lockView(){window.scrollTo(0,0);app.innerHTML=`<div class="lockv"><div class="lic" aria-hidden="true">🔒</div><h1>Réservé aux membres</h1><p class="mut">L’entraînement est inclus avec ton compte gratuit. Le quiz du jour reste ouvert à tous.</p><ul class="lkl"><li>🎯 S’entraîner par thème, sans limite</li><li>🔁 Refaire tes questions ratées et déjà vues</li><li>🎖️ Garder tes XP, tes grades et tes trophées</li><li>📱 Retrouver ta progression sur tous tes appareils</li></ul><button class="btn" id="lkJoin">Créer mon compte gratuit</button><button class="btn alt" id="lkBack">Retour à l’accueil</button></div>`;$('#lkJoin').onclick=()=>authView();$('#lkBack').onclick=home}
+function startDay(dd){visit('rejoue');const X=S.days[dd];const ids=(X&&X.ids)||(DATA.jours[wIdx(dd)]||[]);const qs=ids.map(id=>BYID[id]).filter(Boolean);if(!qs.length)return home();run={mode:'train',cat:'Journée du '+JOURS[wIdx(dd)]+' (rejouée)',qs,res:[],picks:[],i:0};quiz()}
 
 function quiz(){window.scrollTo(0,0);const q=run.qs[run.i],opts=optsFor(q,today()*31+run.i+q.id.length),isA=q.c=='Actualité',n=run.qs.length;
  app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p>
@@ -228,42 +244,19 @@ function medal(i,on,sz){sz=sz||64;const [a,b]=MT(i),g='mg'+i+(on?'o':'f')+sz;
  return `<svg class="mdl${on?'':' off'}" width="${sz}" height="${Math.round(sz*1.25)}" viewBox="0 0 64 80" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path d="M18 0h12l6 22H24z" fill="#0b2545"/><path d="M34 0h12l-6 22H28z" fill="#4ade80"/><circle cx="32" cy="48" r="26" fill="url(#${g})" stroke="${b}" stroke-width="3"/><circle cx="32" cy="48" r="19" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><text x="32" y="57" text-anchor="middle" font-size="24">${on?MD[i]:'🔒'}</text></svg>`}
 function medalGrid(){const i=lvl(S.xp||0);return `<div class="mdg">${LV.map((l,k)=>`<div class="mdi">${medal(k,k<=i,56)}<b>${esc(l[1])}</b><span class="mut sm">${k<=i?MT(k)[2]+' · obtenue':l[0]+' XP'}</span></div>`).join('')}</div>`}
 
-function legalView(){window.scrollTo(0,0);app.innerHTML=`<p><button class="btn alt sm2" id="lb">← Accueil</button></p>
-<h1>Mentions légales</h1>
-<div class="card legalc">
-<h2>Éditeur du site</h2>
-<p>posologik.fr est édité à titre non professionnel par une personne physique qui, conformément à la loi pour la confiance dans l’économie numérique (article 1-1), a choisi de préserver son anonymat ; ses informations d’identification ont été communiquées à l’hébergeur.<br>Contact : <a href="mailto:contact.posologik@gmail.com">contact.posologik@gmail.com</a></p>
-<h2>Hébergeur</h2>
-<p>GitHub, Inc. (GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br><a href="https://support.github.com" target="_blank" rel="noopener noreferrer">support.github.com</a></p>
-<h2>Nature du service</h2>
-<p>Posologik est un outil gratuit de révision sur le médicament. Il ne remplace ni le RCP, ni la notice, ni l’avis d’un pharmacien ou d’un médecin. Les questions s’appuient sur des sources officielles (ANSM, HAS, base de données publique des médicaments…), citées sous chaque réponse. Une erreur ? Utilisez « Signaler une erreur » sous la question ou écrivez-nous.</p>
-<h2>Propriété intellectuelle</h2>
-<p>Le nom, le logo, les textes et les questions de Posologik sont protégés. Toute reproduction sans autorisation est interdite.</p>
-</div>
-<h1>Confidentialité</h1>
-<div class="card legalc">
-<h2>Sans compte</h2>
-<p>Votre progression (réponses, XP, série) est enregistrée uniquement dans votre navigateur, sur votre appareil.</p>
-<h2>Avec un compte Posologik</h2>
-<p>Si vous créez un compte, nous enregistrons votre adresse email, votre progression, vos signalements d’erreurs et vos avis, afin de synchroniser votre progression entre vos appareils. Ces données sont hébergées par Google Firebase et ne sont ni vendues ni utilisées à des fins publicitaires.</p>
-<h2>Statistiques de visite</h2>
-<p>Nous mesurons l’audience avec GoatCounter, un outil sans cookies qui ne collecte pas de données personnelles permettant de vous identifier.</p>
-<h2>Vos droits</h2>
-<p>Vous pouvez demander l’accès, la rectification ou la suppression de vos données (et de votre compte) en écrivant à <a href="mailto:contact.posologik@gmail.com">contact.posologik@gmail.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).</p>
-</div>
-<p class="mut sm">Dernière mise à jour : 12 décembre 2026.</p>`;$('#lb').onclick=home}
-function medalsView(){window.scrollTo(0,0);const i=lvl(S.xp||0);
- app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>🏅 Mes médailles</h1><p class="mut">${i+1} médaille${i?'s':''} sur ${LV.length} · ${S.xp||0} XP. Chaque niveau atteint débloque un nouveau trophée.</p>${medalGrid()}${imSection()}`;$('#ab').onclick=home}
+/* Mentions légales et confidentialité : pages statiques, lisibles sans JavaScript et partageables. */
+function legalView(){visit('legal');location.href='/mentions-legales.html'}
+function medalsView(){trophiesView()}
 const lvl=x=>{let i=0;LV.forEach((l,k)=>{if(x>=l[0])i=k});return i};
 function xpCard(){const x=S.xp||0,i=lvl(x),nx=LV[i+1],cur=LV[i][0],p=nx?Math.round((x-cur)*100/(nx[0]-cur)):100;
- return `<div class="card xpc"><div class="xph"><span class="xmd">${medal(i,true,40)}</span><span class="xpb">Niv. ${i+1}</span><b>${esc(LV[i][1])}</b><span class="mut sm" style="margin-left:auto">${x} XP</span></div><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Progression vers le niveau suivant"><i style="width:${p}%"></i></span><p class="mut sm" style="margin:6px 0 0">${nx?`Encore ${nx[0]-x} XP pour devenir <b>${esc(nx[1])}</b>`:'Niveau maximum atteint : bravo !'}</p><button class="lk" id="bMed" style="margin-top:6px">🏅 Voir mes médailles (${i+1}/${LV.length})</button></div>`}
+ return `<div class="card xpc"><div class="xph"><span class="xmd">${medal(i,true,40)}</span><span class="xpb">Niv. ${i+1}</span><b>${esc(LV[i][1])}</b><span class="mut sm" style="margin-left:auto">${x} XP</span></div><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Progression vers le niveau suivant"><i style="width:${p}%"></i></span><p class="mut sm" style="margin:6px 0 0">${nx?`Encore ${nx[0]-x} XP pour devenir <b>${esc(nx[1])}</b>`:'Niveau maximum atteint : bravo !'}</p><div class="xpl"><button class="lk" id="bTro">🎖️ Trophées et grades · ${tCount()}/${TR.length} trophées</button></div></div>`}
 function gainXP(n){if(!n)return '';const before=lvl(S.xp||0);S.xp=(S.xp||0)+n;const after=lvl(S.xp);
  return `<span class="xpg">+${n} XP</span>${after>before?`<div class="lvup">${medal(after,true,48)}<br>🎉 Nouvelle médaille ! Niveau ${after+1} atteint : vous êtes maintenant <b>${esc(LV[after][1])}</b> !</div>`:''}`}
 function answer(k,opts,q){const ok=opts[k].ok;
  app.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(opts[i].ok)b.classList.add('good');else if(i==k)b.classList.add('bad')});
  run.res.push(ok);run.picks.push(opts[k].t);
  S.seen=[...new Set([...(S.seen||[]),q.id])];
- const w=new Set(S.wrong);ok?w.delete(q.id):w.add(q.id);S.wrong=[...w];
+ const w=new Set(S.wrong),wasW=w.has(q.id);ok?w.delete(q.id):w.add(q.id);S.wrong=[...w];
  const last=run.res.length>=run.qs.length;
  if(run.mode=='daily'&&last){S.days[today()].done=true;if(imEarn())run.imNew=true}
  let xg=0;const xi=new Set(S.xpIds||[]);if(ok&&!xi.has(q.id)&&run.mode!='review'){xg+=1;xi.add(q.id);S.xpIds=[...xi]}
@@ -273,6 +266,7 @@ function answer(k,opts,q){const ok=opts[k].ok;
  if(run.mode=='bonus'){const d=today();S.days[d]=S.days[d]||{res:[],picks:[]};S.days[d].bonus=ok}
  save();
  if((run.mode=='daily'&&last)||run.mode=='bonus')pushRank();
+ if(ok&&wasW)tGot('second');if(run.mode=='daily'&&last){const h=new Date().getHours();if(h<5)tGot('nuit');else if(h<7)tGot('tot')}
  const fb=$('#fb');fb.innerHTML=`<div class="fb ${ok?'ok':'ko'}" tabindex="-1"><h3>${ok?'✓ Bonne réponse':'✗ Pas tout à fait'} ${xpHtml}</h3>${ok?'':`<p style="margin:0 0 6px">Réponse : <b>${esc(good(q))}</b></p>`}<p style="margin:0">${esc(q.w)}</p>
  ${q.tip?`<div class="tip"><b>Au comptoir :</b> ${esc(q.tip)}</div>`:''}${srcBox(q)}${editLink(q)}${flagBox(q)}</div>
  <button class="btn" id="nx">${run.mode=='bonus'?'Retour à l’accueil':last?'Voir mon résultat':'Question suivante →'}</button>`;
@@ -284,7 +278,7 @@ function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,d
  app.innerHTML=`<p style="display:flex;gap:8px;justify-content:space-between;align-items:center"><button class="btn alt sm2" data-a="home">← Accueil</button>${canAg?`<button class="btn sm2" data-a="again" style="margin-left:auto">Continuer →</button>`:''}</p>
  <h1 tabindex="-1">${run.mode=='review'?'Réponses du jour':sc==n?'Bravo : '+sc+'/'+n:'Résultat : '+sc+'/'+n}</h1>
  ${daily?pill(run.res,-1,true):''}
- ${shareOk()?`<button class="btn share" data-a="share">📤 Partager mon score</button>`:''}
+ ${shareOk()?`<button class="btn share" data-a="share">📤 Partager mon score</button><div class="row shr"><button class="btn alt" data-a="story">📸 Partager en story</button><button class="btn alt" data-a="invite">👋 Inviter un ami</button></div>`:''}
  ${run.mode=='daily'?`<p class="mut">${streak()>1?'🔥 '+streak()+' jours d’affilée, continuez !':'Revenez demain pour 5 nouvelles questions.'}</p>${run.imNew?imReveal():''}${!isLog()&&window.PKAUTH?`<div class="card savec"><b>💾 Sauvegardez votre série</b><p class="mut sm" style="margin:4px 0 8px">Votre progression n’est enregistrée que sur cet appareil. Avec un compte gratuit, vous la retrouvez partout, même si vous changez de téléphone.</p><button class="btn alt" data-a="save">Créer mon compte gratuit</button></div>`:''}${bonusQ(today())&&S.days[today()].bonus===undefined?`<button class="btn" id="bb" style="background:var(--or)">⭐ Question bonus : délivrable sans ordonnance ?</button>`:''}`:''}
  ${run.qs.map((q,i)=>`<div class="card" style="margin:12px 0;border-left:6px solid var(--${run.res[i]?'ok':'ko'})"><span class="tag ${q.c=='Actualité'?'actu':''}">${esc(q.c)}${q.org?' '+esc(q.org):''}</span>
  <p style="font-weight:700;margin:8px 0">${run.res[i]?'✓':'✗'} ${esc(q.q)}</p>${run.res[i]?'':`<p class="sm" style="margin:0 0 6px;color:var(--ko)">Votre réponse : ${esc(run.picks[i]||'')}</p>`}<p style="margin:0 0 6px"><b>Bonne réponse :</b> ${esc(good(q))}</p><p class="mut sm" style="margin:0">${esc(q.w)}</p>${q.tip?`<div class="tip sm"><b>Au comptoir :</b> ${esc(q.tip)}</div>`:''}${srcBox(q)}${editLink(q)}${flagBox(q)}</div>`).join('')}
@@ -385,7 +379,7 @@ async function pushRank(){if(!DB||!UID||!S.pseudo||rankBusy)return;const t=today
    await ref.set(n);o=n}
   RANKC={}}catch(e){}finally{rankBusy=false}}
 async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v;if(!DB||!DB.top)throw Error('hors');const v=(await DB.top('classement',f,5)).filter(x=>x.p&&x[f]>0);RANKC[f]={t:Date.now(),v};return v}
-function rankView(per){window.scrollTo(0,0);per=per||'w';const d=today(),K=perKeys(d),f=K[per],log=isLog();
+function rankView(per){window.scrollTo(0,0);visit('rank');per=per||'w';const d=today(),K=perKeys(d),f=K[per],log=isLog();
  app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1 class="rh">🏆 Top 5 <select id="rsel" class="rsel" aria-label="Période du classement">${RK.map(([k,l])=>`<option value="${k}"${k==per?' selected':''}>${l}</option>`).join('')}</select></h1>
  <p class="mut">Les 5 meilleurs joueurs de Posologik. 1 point par bonne réponse aux questions du jour, +1 point pour la question bonus.</p>
  <div class="card rcard"><h2 class="rper">${esc(perLabel(per,d))}</h2><div id="rlist"><p class="mut sm">Chargement du classement…</p><div class="skel sk-rk" aria-hidden="true"><i></i><i></i><i></i></div></div><div id="rme"></div></div>
@@ -395,7 +389,7 @@ function rankView(per){window.scrollTo(0,0);per=per||'w';const d=today(),K=perKe
  if(app.querySelector('[data-a="acct"]'))app.querySelector('[data-a="acct"]').onclick=authView;
  if(app.querySelector('[data-a="setps"]'))app.querySelector('[data-a="setps"]').onclick=()=>{try{sessionStorage.removeItem('psLater')}catch(e){}askPseudo()};
  const M=['🥇','🥈','🥉','4','5'];
- rankTop(f).then(v=>{const L=$('#rlist');if(!L)return;L.innerHTML=v.length?`<ol class="rank">${v.map((x,i)=>`<li class="${x.id===UID?'me':''}"><span class="rpos" aria-label="${i+1}e">${M[i]}</span><b class="rname">${esc(x.p)}</b><span class="rpts">${x[f]} pt${x[f]>1?'s':''}</span></li>`).join('')}</ol>`:'<p class="mut">Personne n’a encore marqué de points sur cette période. Joue le quiz du jour pour prendre la tête !</p>'}).catch(()=>{const L=$('#rlist');if(L)L.innerHTML='<p class="mut">Classement indisponible pour le moment. Réessayez dans un instant.</p>'});
+ rankTop(f).then(v=>{if(UID&&v.some(x=>x.id===UID))tGot('podium');const L=$('#rlist');if(!L)return;L.innerHTML=v.length?`<ol class="rank">${v.map((x,i)=>`<li class="${x.id===UID?'me':''}"><span class="rpos" aria-label="${i+1}e">${M[i]}</span><b class="rname">${esc(x.p)}</b><span class="rpts">${x[f]} pt${x[f]>1?'s':''}</span></li>`).join('')}</ol>`:'<p class="mut">Personne n’a encore marqué de points sur cette période. Joue le quiz du jour pour prendre la tête !</p>'}).catch(()=>{const L=$('#rlist');if(L)L.innerHTML='<p class="mut">Classement indisponible pour le moment. Réessayez dans un instant.</p>'});
  if(log&&UID&&DB)DB.doc('classement/'+UID).get().then(s=>{const o=s&&(typeof s.data=='function'?s.data():s),E=$('#rme');if(!E)return;const n=o&&o[f]||0;E.innerHTML=`<p class="sm rmine">Vous : <b>${n} point${n>1?'s':''}</b> sur cette période.</p>`}).catch(()=>{})}
 
 /* Compte Posologik (connexion facultative, via Firebase) */
@@ -419,11 +413,41 @@ const psKey=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]
 /* Réserve le pseudo pour ce compte. 'pris' = déjà utilisé par un autre ; 'ok' = réservé ; 'hors' = vérification impossible (règles Firebase absentes) */
 async function claimPseudo(v,old){if(!DB||!UID)return'hors';const k=psKey(v);if(!k)return'pris';try{const d=await DB.doc('pseudos/'+k).get();const x=d&&(typeof d.data=='function'?d.data():d);if(x&&x.uid&&x.uid!==UID)return'pris';await DB.doc('pseudos/'+k).set({uid:UID,p:v,t:new Date().toISOString()});if(old&&psKey(old)!==k){try{await DB.doc('pseudos/'+psKey(old)).delete()}catch(e){}}return'ok'}catch(e){return'hors'}}
 function bindPseudo(done){const i=$('#psIn'),b=$('#psOk'),m=$('#psMsg');if(!i)return;const go=()=>{const v=i.value.trim();const e=pseudoErr(v);if(e){m.style.color='var(--ko)';m.textContent=e;return}b.disabled=true;m.style.color='var(--mut)';m.textContent='Vérification…';claimPseudo(v,S.pseudo).then(r=>{b.disabled=false;if(r=='pris'){m.style.color='var(--ko)';m.textContent='Ce pseudo est déjà pris. Essaie une variante, par exemple en ajoutant un chiffre.';return}S.pseudo=v;save();pushRank();try{acctBtn()}catch(x){}m.style.color='var(--ok)';m.textContent='✅ Pseudo enregistré : '+v+(r=='hors'&&unverified()?'. Confirmez votre adresse email pour apparaître au classement.':'');if(done)setTimeout(done,600)})};b.onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()}}
+/* Vos données (RGPD) : télécharger tout ce qui est enregistré, ou supprimer définitivement le compte. */
+function dataBox(){const pw=window.PKAUTH.usesPassword&&window.PKAUTH.usesPassword();
+ return`<div class="card" id="dataBox"><h2 style="margin-top:0">🔒 Mes données</h2><p class="mut sm" style="margin-top:0">Ce que Posologik enregistre et pourquoi : <a href="/confidentialite.html">politique de confidentialité</a>.</p>
+ <div class="row" style="flex-wrap:wrap"><button class="btn alt sm2" id="dExp">📥 Télécharger mes données</button><button class="btn alt sm2" id="dDel">🗑️ Supprimer mon compte</button></div>
+ <div id="dZone" hidden><p class="sm" style="margin:12px 0 6px"><b>Suppression définitive.</b> Seront effacés : votre compte, votre progression en ligne, votre pseudo, votre place au classement, vos signalements d’erreurs et vos avis, ainsi que la progression enregistrée sur cet appareil. Rien ne pourra être récupéré.</p>
+ ${pw?`<label class="sm">Votre mot de passe, pour confirmer<input id="dPw" type="password" autocomplete="current-password" style="display:block;width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid var(--bd);padding:0 12px;font:inherit;background:var(--card);color:inherit;margin-top:4px"></label>`:`<p class="sm mut" style="margin:0 0 6px">Une fenêtre Google va s’ouvrir pour confirmer qu’il s’agit bien de vous.</p>`}
+ <label class="sm" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="dOk" style="width:22px;height:22px"> Je comprends que la suppression est définitive.</label>
+ <div class="row" style="flex-wrap:wrap"><button class="btn sm2" id="dGo" style="background:var(--ko)">Supprimer définitivement</button><button class="btn alt sm2" id="dNo">Annuler</button></div></div>
+ <p class="sm" id="dMsg" role="status" style="margin:8px 0 0"></p></div>`}
+const docVal=s=>s&&(typeof s.data=='function'?s.data():s);
+async function myCloudData(){const out={};if(!DB||!UID)return out;
+ for(const [k,p] of [['progression','data/users/'+UID+'/progress'],['classement','classement/'+UID],['signalements','errata/'+UID],['avis','avis/'+UID]]){try{const v=docVal(await DB.doc(p).get());if(v)out[k]=k=='progression'&&v.s?Object.assign({},v,{s:JSON.parse(v.s)}):v}catch(e){}}
+ const k=S.pseudo&&psKey(S.pseudo);if(k)try{const v=docVal(await DB.doc('pseudos/'+k).get());if(v&&v.uid==UID)out.pseudo=v}catch(e){}
+ return out}
+async function exportData(){const m=$('#dMsg');m.style.color='var(--mut)';m.textContent='Préparation du fichier…';
+ const d={site:'posologik.fr',exporteLe:new Date().toISOString(),compte:window.PKAUTH.info?window.PKAUTH.info():null,surCetAppareil:JSON.parse(JSON.stringify(S)),enLigne:await myCloudData()};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='posologik-mes-donnees-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ m.style.color='var(--ok)';m.textContent='✅ Fichier téléchargé (format JSON, lisible par un éditeur de texte).'}
+async function wipeCloud(){if(!DB||!UID)return;const keys=new Set();if(S.pseudo)keys.add(psKey(S.pseudo));
+ try{const c=docVal(await DB.doc('classement/'+UID).get());if(c&&c.k)keys.add(c.k)}catch(e){}
+ for(const k of keys)if(k)try{const v=docVal(await DB.doc('pseudos/'+k).get());if(v&&v.uid==UID)await DB.doc('pseudos/'+k).delete()}catch(e){}
+ for(const p of ['classement/'+UID,'errata/'+UID,'avis/'+UID,'data/users/'+UID+'/progress'])try{await DB.doc(p).delete()}catch(e){}}
+function bindData(){if(!$('#dataBox'))return;const m=$('#dMsg'),z=$('#dZone'),say=(t,ok)=>{m.style.color=ok?'var(--ok)':'var(--ko)';m.textContent=t};
+ $('#dExp').onclick=()=>exportData().catch(()=>say('Export impossible pour le moment, réessayez ou écrivez à contact.posologik@gmail.com.'));
+ $('#dDel').onclick=()=>{z.hidden=false;m.textContent=''};$('#dNo').onclick=()=>{z.hidden=true;m.textContent=''};
+ $('#dGo').onclick=async()=>{const pw=$('#dPw')?$('#dPw').value:'';if($('#dPw')&&!pw)return say('Indiquez votre mot de passe.');if(!$('#dOk').checked)return say('Cochez la case pour confirmer.');
+  const b=$('#dGo');b.disabled=true;say('Suppression en cours…',true);m.style.color='var(--mut)';
+  try{CLOUD='off';clearTimeout(cloudT);await window.PKAUTH.deleteAccount(pw,wipeCloud);try{localStorage.removeItem('pharmaj');sessionStorage.removeItem('psLater')}catch(e){}
+   app.innerHTML=`<h1>Compte supprimé</h1><p>Votre compte et vos données Posologik ont été effacés. Merci d’avoir joué avec nous 💚</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=()=>location.reload()}
+  catch(x){b.disabled=false;const c=(x&&x.code)||'';say(c.includes('wrong-password')||c.includes('invalid-credential')?'Mot de passe incorrect.':c.includes('popup')?'La fenêtre de confirmation a été fermée : rien n’a été supprimé.':c.includes('too-many')?'Trop de tentatives : réessayez dans quelques minutes.':'Suppression impossible pour le moment. Réessayez, ou écrivez à contact.posologik@gmail.com.')}}}
 function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
  const cu=window.PKAUTH.current();
  if(cu){app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
  <div class="card"><p style="margin-top:0">Connecté avec <b>${esc(cu.email)}</b>.</p><p class="mut sm">${CLOUD=='ok'?'☁️ Votre progression est sauvegardée sur votre compte et vous suit sur tous vos appareils.':'Votre progression se synchronise avec votre compte.'}</p>
- <button class="btn alt" id="alo">Se déconnecter</button></div>${verifyBox()}${pseudoBox()}<h2>🏅 Mes médailles</h2>${medalGrid()}`;bindPseudo();
+ <button class="btn alt" id="alo">Se déconnecter</button></div>${verifyBox()}${pseudoBox()}${dataBox()}<button class="btn alt" id="atr">🎖️ Mes trophées et grades (${tCount()}/${TR.length} trophées)</button>`;bindPseudo();bindData();$('#atr').onclick=trophiesView;
  $('#ab').onclick=home;$('#alo').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};return}
  app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
  <p class="mut">Facultatif : il sert à retrouver votre progression (série, semaine, erreurs) sur votre téléphone et votre ordinateur.</p>
@@ -439,7 +463,7 @@ function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
  <div class="row" style="flex-wrap:wrap"><button class="btn" id="ai">Se connecter</button><button class="btn alt" id="au">Créer mon compte</button></div>
  <p style="margin-top:10px"><button class="lk" id="ar">Mot de passe oublié ?</button></p>
  </div>
- <p class="sm mut">Nous enregistrons uniquement votre adresse email et votre progression dans le quiz. Aucune donnée de santé.</p>`;
+ <p class="sm mut">Nous enregistrons votre adresse email et votre progression dans le quiz, pour synchroniser vos appareils. Aucune donnée de santé, aucune publicité. En créant un compte, vous acceptez les <a href="/mentions-legales.html#cgu">conditions d’utilisation</a> ; détails et droits dans la <a href="/confidentialite.html">politique de confidentialité</a>. Moins de 15 ans : demandez l’accord d’un parent.</p>`;
  const m=t=>$('#am').textContent=t,ok=()=>location.reload();
  $('#ab').onclick=home;
  $('#ag').onclick=async()=>{if(IAB)return m('Google bloque la connexion dans le navigateur '+IAB+'. Ouvrez posologik.fr dans Safari ou Chrome, ou utilisez votre email ci-dessous.');try{await window.PKAUTH.google();ok()}catch(e){m(authErr(e))}};
@@ -451,21 +475,90 @@ function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
 
 /* Accessibilité */
 const root=document.documentElement;
-const applyA=()=>{root.dataset.size=S.size;root.dataset.hc=S.hc;const sg=$('#segSize');sg.style.setProperty('--i',S.size-1);sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==S.size?'true':'false'));$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
+const applyA=()=>{S.tlx=(S.tlx||0)|(1<<(S.size-1))|(S.hc?8:0);root.dataset.size=S.size;root.dataset.hc=S.hc;const sg=$('#segSize');sg.style.setProperty('--i',S.size-1);sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==S.size?'true':'false'));$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
 function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=window.PKAUTH.current();b.hidden=false;b.classList.add('ico');b.setAttribute('aria-label',u?'Mon compte':'Se connecter');b.title=u?'Mon compte':'Se connecter';b.innerHTML=u?`<span class="amd">${medal(lvl(S.xp||0),true,22)}</span>`:`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;b.setAttribute('aria-label',u?'Mon compte Posologik ('+u.email+')':'Se connecter ou créer mon compte Posologik');if(u)setTimeout(askPseudo,400)}
 $('#bAcct').onclick=()=>authView();
 document.querySelectorAll('.gohome').forEach(el=>{el.onclick=()=>{$('#menu').hidden=true;home()};el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();home()}}});
 $('#bMenu').onclick=()=>{const m=$('#menu'),o=m.hidden;m.hidden=!o;$('#bMenu').setAttribute('aria-expanded',o)};
 document.addEventListener('click',ev=>{const m=$('#menu');if(!m.hidden&&!m.contains(ev.target)&&ev.target.id!='bMenu'){m.hidden=true;$('#bMenu').setAttribute('aria-expanded',false)}});
-document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>{$('#menu').hidden=true;const k=b.dataset.m;if(k.startsWith('s:')){if(!document.getElementById(k.slice(2)))home();const d=document.getElementById(k.slice(2));if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)}}else if(k=='med')medalsView();else if(k=='err'){if(S.wrong.length)startErrors();else alertMsg('Aucune erreur pour le moment')}else if(k=='seen'){if((S.seen||[]).length)startSeen();else alertMsg('Aucune question vue pour le moment')}else if(k=='avis')avisView();else if(k=='legal')legalView();else if(k=='rank')rankView()});
+document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>{$('#menu').hidden=true;const k=b.dataset.m;if(k.startsWith('s:')){if(!document.getElementById(k.slice(2)))home();const d=document.getElementById(k.slice(2));if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)}}else if(k=='med')medalsView();else if(k=='tro')trophiesView();else if(k=='err'){if(S.wrong.length)startErrors();else alertMsg('Aucune erreur pour le moment')}else if(k=='seen'){if((S.seen||[]).length)startSeen();else alertMsg('Aucune question vue pour le moment')}else if(k=='avis')avisView();else if(k=='legal')legalView();else if(k=='priv')location.href='/confidentialite.html';else if(k=='rank')rankView()});
 /* Partager son score du jour */
 const shareOk=()=>{const X=S.days[today()];return (run.mode=='daily'||run.mode=='review')&&!!(X&&X.done)};
 function shareTxt(){const d=today(),X=S.days[d],st=streak();
  return `Posologik · ${fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}\n${(X.res||[]).map(v=>v?'🟩':'🟥').join('')} ${score(X.res)}/${(X.res||[]).length}${st>1?`\n🔥 ${st} jours d’affilée`:''}\nhttps://posologik.fr`}
 async function shareScore(){const t=shareTxt();
- if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name=='AbortError')return}}
- try{await navigator.clipboard.writeText(t);alertMsg('Score copié : collez-le dans un message.');return}catch(e){}
- const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();alertMsg(ok?'Score copié : collez-le dans un message.':'Copie impossible sur cet appareil.')}
+ if(navigator.share){try{await navigator.share({text:t});tGot('share');return}catch(e){if(e&&e.name=='AbortError')return}}
+ try{await navigator.clipboard.writeText(t);tGot('share');alertMsg('Score copié : collez-le dans un message.');return}catch(e){}
+ const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)tGot('share');alertMsg(ok?'Score copié : collez-le dans un message.':'Copie impossible sur cet appareil.')}
+
+/* Inviter un ami : partage natif du lien du site (rien d'autre n'est envoyé) */
+const SITE='https://posologik.fr';
+async function copyOr(t,ok){try{await navigator.clipboard.writeText(t);alertMsg(ok);return}catch(e){}
+ const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let r=false;try{r=document.execCommand('copy')}catch(e){}ta.remove();alertMsg(r?ok:'Copie impossible sur cet appareil.')}
+async function inviteFriend(){const text='Je révise le médicament avec Posologik : 5 questions par jour, gratuit, en 3 minutes. Viens me défier !';
+ if(navigator.share){try{await navigator.share({title:'Posologik',text,url:SITE});return}catch(e){if(e&&e.name=='AbortError')return}}
+ copyOr(text+'\n'+SITE,'Lien copié : collez-le dans un message.')}
+
+/* Partager en story : image 1080x1920 dessinée dans le navigateur, rien n'est envoyé à un serveur */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function capsule(c,x,y,len,ang,a,col){const h=len*.42;c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(ang);rr(c,-len/2,-h/2,len,h,h/2);c.fillStyle='#fff';c.fill();
+ c.save();rr(c,-len/2,-h/2,len,h,h/2);c.clip();c.fillStyle=col;c.fillRect(0,-h/2,len/2,h);c.restore();c.restore()}
+function storyLogo(c,x,y,s){c.save();c.translate(x,y);c.scale(s/48,s/48);
+ c.fillStyle='#fff';c.fill(new Path2D('M10 2h28a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H18l-9 7v-7.3A8 8 0 0 1 2 32V10a8 8 0 0 1 8-8z'));
+ c.translate(24,21);c.rotate(-40*Math.PI/180);c.translate(-24,-21);rr(c,10,15,28,12,6);c.fillStyle='#1557b0';c.fill();
+ c.fillStyle='#34d399';c.fill(new Path2D('M24 15h8a6 6 0 0 1 0 12h-8z'));c.strokeStyle='#cfe0f7';c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(15,19.5);c.lineTo(20,19.5);c.stroke();c.restore()}
+function wrapTxt(c,t,x,y,maxW,lh){const w=t.split(' ');let l='';for(const m of w){const tt=l?l+' '+m:m;if(c.measureText(tt).width>maxW&&l){c.fillText(l,x,y);y+=lh;l=m}else l=tt}if(l)c.fillText(l,x,y);return y+lh}
+async function storyCanvas(){
+ try{await Promise.all(['700 118px Lexend','600 40px Lexend','400 40px "Atkinson Hyperlegible"','700 40px "Atkinson Hyperlegible"'].map(f=>document.fonts.load(f)))}catch(e){}
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const LX='Lexend,system-ui,sans-serif',AT='"Atkinson Hyperlegible",system-ui,sans-serif',GR='#4ade80',NV='#0b2545';
+ c.fillStyle=NV;c.fillRect(0,0,W,H);
+ let g=c.createRadialGradient(918,154,0,918,154,900);g.addColorStop(0,'#1557b0');g.addColorStop(.6,'rgba(21,87,176,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ g=c.createRadialGradient(0,H,0,0,H,800);g.addColorStop(0,'rgba(14,159,110,.4)');g.addColorStop(.6,'rgba(14,159,110,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ [[950,520,150,.6,.16],[110,1840,130,-.5,.14],[1040,1690,90,-.9,.12],[860,80,80,.3,.1]].forEach(p=>capsule(c,p[0],p[1],p[2],p[3],p[4],'#34d399'));
+ storyLogo(c,90,120,110);
+ c.textBaseline='alphabetic';c.fillStyle='#fff';c.font=`700 64px ${LX}`;c.fillText('Poso',230,180);const pw=c.measureText('Poso').width;c.fillStyle=GR;c.fillText('logik',230+pw,180);
+ c.fillStyle='#b9cbe4';c.font=`400 30px ${AT}`;c.fillText('Le bon conseil, à la bonne dose',232,226);
+ const d=today(),X=S.days[d],done=!!(X&&X.done),res=done?(X.res||[]):[],st=streak(),tot=Object.values(S.days).filter(x=>x.done),
+  good=tot.reduce((a,x)=>a+score(x.res),0),pct=tot.length?Math.round(good/(tot.length*5)*100):0,lv=lvl(S.xp||0);
+ const tag=done?'DÉFI DU JOUR':'DÉFI POSOLOGIK';c.font=`700 46px ${LX}`;const tw=c.measureText(tag).width+80;rr(c,90,290,tw,82,41);c.fillStyle=GR;c.fill();c.fillStyle=NV;c.fillText(tag,130,348);
+ c.fillStyle='#fff';c.font=`700 118px ${LX}`;c.fillText('Viens me',86,500);c.fillText('défier sur',86,622);c.fillStyle=GR;c.fillText('Posologik !',86,744);
+ c.fillStyle='#dbe7f7';c.font=`400 44px ${AT}`;c.fillText(done?'Tu fais mieux que moi ?':'Tu tiens la cadence ?',90,830);
+ /* carte blanche */
+ const cy=894,ch=done?586:470;c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=70;c.shadowOffsetY=28;rr(c,90,cy,900,ch,40);c.fillStyle='#fff';c.fill();c.restore();
+ c.fillStyle=NV;c.font=`700 42px ${LX}`;c.fillText(done?'Mon score du jour':'Ma progression',134,cy+80);
+ const chip=done?fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}):(tot.length+' jour'+(tot.length>1?'s':'')+' joué'+(tot.length>1?'s':''));
+ c.font=`700 26px ${AT}`;const cw=c.measureText(chip).width+44;rr(c,946-cw,cy+40,cw,54,27);c.fillStyle='#e8f0fb';c.fill();c.fillStyle='#4a5d78';c.fillText(chip,968-cw,cy+76);
+ let y=cy+130;
+ if(done){const n=Math.max(res.length,5),sz=118,gap=24,x0=134;
+  for(let i=0;i<n;i++){const v=res[i],x=x0+i*(sz+gap);rr(c,x,y,sz,sz,26);c.fillStyle=v===true?'#0e9f6e':v===false?'#c0262d':'#dbe3ee';c.fill();
+   c.strokeStyle='#fff';c.lineWidth=12;c.lineCap='round';c.lineJoin='round';c.beginPath();
+   if(v===true){c.moveTo(x+32,y+62);c.lineTo(x+52,y+82);c.lineTo(x+88,y+40)}else if(v===false){c.moveTo(x+38,y+38);c.lineTo(x+80,y+80);c.moveTo(x+80,y+38);c.lineTo(x+38,y+80)}c.stroke()}
+  y+=sz+40;const sc=score(res),big=sc+'/'+res.length;c.fillStyle=sc==5?'#0e9f6e':NV;c.font=`700 110px ${LX}`;c.fillText(big,134,y+92);const bw=c.measureText(big).width;
+  c.fillStyle='#4a5d78';c.font=`700 34px ${AT}`;c.fillText(sc==5?'Sans faute !':'À toi de faire mieux !',134+bw+36,y+64);y+=126}
+ else{c.fillStyle=NV;c.font=`700 92px ${LX}`;c.fillText(pct+' %',134,y+90);c.fillStyle='#4a5d78';c.font=`400 34px ${AT}`;c.fillText('de bonnes réponses',134,y+140);y+=180}
+ c.strokeStyle='#dbe3ee';c.lineWidth=3;c.beginPath();c.moveTo(134,y);c.lineTo(946,y);c.stroke();y+=30;
+ const stat=(x,big,small,col)=>{c.fillStyle=col;c.font=`700 52px ${LX}`;c.fillText(big,x,y+58);c.fillStyle='#4a5d78';c.font=`400 30px ${AT}`;c.fillText(small,x,y+100)};
+ stat(134,'🔥 '+st,st>1?'jours d’affilée':'jour d’affilée','#c2410c');stat(560,'🏅 Niv. '+(lv+1),LV[lv][1],'#1557b0');
+ /* bas */
+ const by=cy+ch+86;c.fillStyle='#fff';c.font=`700 44px ${AT}`;
+ const who=S.pseudo&&String(S.pseudo).slice(0,16);c.fillText(who?'Défi lancé par '+who:'5 questions par jour sur le médicament',90,by);
+ c.fillStyle='#dbe7f7';c.font=`400 38px ${AT}`;const ey=wrapTxt(c,'Gratuit, sans pub, 3 minutes par jour.',90,by+62,900,50),uy=Math.max(1640,ey+20);
+ c.font=`700 64px ${LX}`;const uw=c.measureText('posologik.fr').width+110;rr(c,(W-uw)/2,uy,uw,112,56);c.fillStyle=GR;c.fill();c.fillStyle=NV;c.textAlign='center';c.fillText('posologik.fr',W/2,uy+78);c.textAlign='left';
+ return cv}
+async function shareStory(){const btns=document.querySelectorAll('[data-a="story"]');btns.forEach(b=>b.disabled=true);
+ let blob,url;try{const cv=await storyCanvas();blob=await new Promise(r=>cv.toBlob(r,'image/png'));url=cv.toDataURL('image/png')}catch(e){alertMsg('Image impossible à créer sur cet appareil.');btns.forEach(b=>b.disabled=false);return}
+ btns.forEach(b=>b.disabled=false);
+ const file=new File([blob],'posologik-defi.png',{type:'image/png'}),canF=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+ const w=document.createElement('div');w.className='psm stm';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Ta story est prête');
+ w.innerHTML=`<div class="card"><h2 style="margin:0 0 4px">📸 Ta story est prête</h2><p class="mut sm" style="margin:0 0 10px">${canF?'Touchez « Partager l’image » puis choisissez Instagram, Snapchat, WhatsApp…':'Enregistrez l’image, puis ajoutez-la à votre story depuis votre galerie.'}</p><img class="stimg" alt="Aperçu de la story : Viens me défier sur Posologik" src="${url}"><div class="row">${canF?'<button class="btn" id="stSh">📤 Partager l’image</button>':''}<a class="btn${canF?' alt':''}" id="stDl" href="${url}" download="posologik-defi.png">⬇️ Enregistrer l’image</a></div><button class="btn alt" id="stX">Fermer</button></div>`;
+ document.body.appendChild(w);const close=()=>w.remove();
+ $('#stX').onclick=close;w.onclick=e=>{if(e.target===w)close()};w.onkeydown=e=>{if(e.key=='Escape')close()};
+ const sb=$('#stSh');if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:'Posologik',text:'Viens me défier sur Posologik ! '+SITE})}catch(e){}};
+ setTimeout(()=>{const f=sb||$('#stDl');if(f)f.focus()},50)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="invite"],[data-a="story"],[data-m="invite"]');if(!b)return;
+ if(b.dataset.m=='invite'){$('#menu').hidden=true;$('#bMenu').setAttribute('aria-expanded',false)}
+ if(b.dataset.a=='story')shareStory();else inviteFriend()});
 
 /* Installer Posologik sur l'écran d'accueil */
 let INST=null;
@@ -481,7 +574,7 @@ if('serviceWorker' in navigator&&location.protocol=='https:')window.addEventList
 
 /* Immunité : affichage */
 function imShields(n){return [0,1].map(i=>`<span class="ims${i<n?' on':''}" aria-hidden="true">🛡️</span>`).join('')}
-function imReveal(){return `<div class="card imc imnew"><b>🤫 Récompense secrète débloquée !</b><p style="margin:6px 0">${imShields((S.im&&S.im.n)||0)}</p><p class="sm" style="margin:0">Une semaine parfaite vous offre une <b>immunité</b> : si vous manquez un jour, elle protégera votre 🔥 série. Retrouvez-la dans <b>Mes médailles</b>.</p></div>`}
+function imReveal(){return `<div class="card imc imnew"><b>🤫 Récompense secrète débloquée !</b><p style="margin:6px 0">${imShields((S.im&&S.im.n)||0)}</p><p class="sm" style="margin:0">Une semaine parfaite vous offre une <b>immunité</b> : si vous manquez un jour, elle protégera votre 🔥 série. Retrouvez-la dans <b>Trophées et grades</b>.</p></div>`}
 function imSection(){const im=S.im;if(!im||!(im.won||[]).length)return '';const n=im.n||0,sv=(im.saved||[]).length;
  return `<h2>🤫 Récompense secrète</h2><div class="card imc"><p style="margin:0 0 6px">${imShields(n)}</p><b>${n} immunité${n>1?'s':''} en réserve sur ${IM_MAX}</b>
  <p class="mut sm" style="margin:6px 0">Une immunité protège votre 🔥 série si vous manquez un jour : elle s’utilise toute seule. Elle se gagne en réussissant toutes les questions du quiz du jour, chaque jour du lundi au dimanche. Une seule par mois, deux en réserve au maximum.</p>
@@ -490,6 +583,137 @@ function alertMsg(t){const p=document.createElement('div');p.className='toast';p
 document.querySelectorAll('#segSize button').forEach(b=>b.onclick=()=>{S.size=+b.dataset.s;save();applyA()});
 $('#bHc').onclick=()=>{S.hc=S.hc?0:1;save();applyA()};
 applyA();
+
+/* Trophées : succès à débloquer (bronze, argent, or, platine) et trophées cachés (easter eggs).
+   S.tr = {id: date de déblocage}. La rareté affichée est une estimation (r = % de joueurs). */
+const TCOND_X={};
+const TR=[
+ ['premier','b','💊','Première dose','Terminer son premier quiz du jour.',92],
+ ['p5','b','✅','Sans faute','Obtenir 5/5 au quiz du jour.',55],
+ ['bonus','b','⭐','Étoile filante','Réussir une question bonus.',70],
+ ['flash','b','⚡','Flash info','Réussir une question de l’Actu-Flash.',48],
+ ['compte','b','👤','Bienvenue au comptoir','Créer son compte Posologik et s’y connecter.',35],
+ ['pseudo','b','😎','Qui suis-je ?','Choisir son pseudo.',28],
+ ['signal','b','🚩','Lanceur d’alerte','Signaler une erreur dans une question.',6],
+ ['avis','b','💬','Votre avis compte','Donner son avis sur Posologik.',9],
+ ['share','b','📤','Bouche-à-oreille','Partager son score du jour.',14],
+ ['s3','b','🔥','Trois jours de suite','Tenir une série de 3 jours.',40],
+ ['second','b','🔁','Deuxième chance','Réussir une question ratée auparavant.',33],
+ ['s7','a','🔥','Une semaine au comptoir','Tenir une série de 7 jours.',18],
+ ['semc','a','📅','Semaine complète','Jouer le quiz du jour du lundi au dimanche.',15],
+ ['p10','a','🎯','Dix sans faute','Obtenir 5/5 au quiz du jour 10 fois.',9],
+ ['b10','a','🌟','Collectionneur de bonus','Réussir 10 questions bonus.',16],
+ ['tout','a','🧭','Touche-à-tout','Répondre à au moins une question de chaque thème.',12],
+ ['alch','a','⚗️','Alchimiste','Atteindre le niveau 4.',21],
+ ['v100','a','📚','Centurion','Voir 100 questions différentes.',17],
+ ['rase','a','🧹','Table rase','Vider sa liste d’erreurs après en avoir accumulé 10.',4],
+ ['s30','o','🔥','Pilier de l’officine','Tenir une série de 30 jours.',3.5],
+ ['s365','o','☀️','Une année au comptoir','Tenir une série de 365 jours.',.1],
+ ['quid','o','📖','Vous êtes le Quid ?','Répondre à toutes les questions de Posologik.',.05],
+ ['sempar','o','💯','Semaine parfaite','Réussir toutes les questions du quiz du jour, du lundi au dimanche.',2.1],
+ ['spec','o','🎓','Spécialiste','Maîtriser à 100 % un thème d’au moins 10 questions.',3],
+ ['gard','o','🐍','Gardien des poisons','Atteindre le niveau 8.',1.8],
+ ['v300','o','🦉','Encyclopédie vivante','Voir 300 questions différentes.',1.2],
+ ['podium','o','🏆','Sur le podium','Apparaître dans le top 5 du classement.',2.5],
+ ['plat','p','👑','Maître du comptoir','Obtenir tous les trophées bronze, argent, or et exploration, dont la série de 365 jours et le Quid.',.3],
+ ['x_semaine','b','📅','Coup d’œil','Ouvrir « Ma semaine ».',60,0,1],
+ ['x_revue','b','🧐','Correction','Revoir les réponses du quiz du jour.',45,0,1],
+ ['x_actu','b','📰','Revue de presse','Ouvrir « L’actu médicament ».',38,0,1],
+ ['x_theme','b','🎯','Entraînement libre','S’entraîner sur un thème.',30,0,1],
+ ['x_rejoue','b','⏪','Retour vers le passé','Rejouer un jour déjà joué de la semaine.',18,0,1],
+ ['x_rank','b','👀','Spectateur','Consulter le classement.',42,0,1],
+ ['x_med','b','🎖️','Vitrine','Ouvrir la page Trophées et grades.',50,0,1],
+ ['x_social','b','📱','Abonné ?','Passer voir Posologik sur Instagram ou TikTok.',12,0,1],
+ ['x_apropos','b','💡','Curieux','Lire la page « À propos de Posologik ».',10,0,1],
+ ['x_legal','b','⚖️','Petits caractères','Lire les mentions légales.',5,0,1],
+ ['explo','a','🧭','Explorateur','Débloquer tous les trophées d’exploration.',3,0,1],
+ ['logo','b','🌀','Pilule magique','Toucher 7 fois de suite le logo Posologik.',4,1],
+ ['konami','o','🕹️','Rétro-pharmacien','Taper le code Konami : ↑ ↑ ↓ ↓ ← → ← → B A.',.8,1],
+ ['placebo','b','🍬','Placebo','Obtenir 0/5 au quiz du jour. Ça arrive aux meilleurs !',7,1],
+ ['nuit','a','🦇','Oiseau de nuit','Finir le quiz du jour entre minuit et 5 h.',5,1],
+ ['tot','a','🐓','Lève-tôt','Finir le quiz du jour entre 5 h et 7 h.',6,1],
+ ['garde','o','🎄','Pharmacie de garde','Finir le quiz du jour un 25 décembre ou un 1er janvier.',3,1],
+ ['gong','a','🛡️','Sauvé par le gong','Voir une immunité protéger sa série.',2,1],
+ ['retour','b','🧳','Le retour du patient','Revenir jouer après 7 jours d’absence ou plus.',11,1],
+ ['loupe','a','🔎','Loupe du pharmacien','Essayer les 3 tailles de texte et le contraste élevé.',1.5,1]
+].map(([id,t,ic,n,d,r,h,e])=>({id,t,ic,n,d,r,h:!!h,e:!!e}));
+const XK=TR.filter(x=>x.e&&x.id.startsWith('x_')).map(x=>x.id.slice(2));
+function visit(k){S.vis=S.vis||{};if(!S.vis[k]){S.vis[k]=1;save()}}
+XK.forEach(k=>TCOND_X['x_'+k]=()=>!!(S.vis&&S.vis[k]));
+const TRB={};TR.forEach(x=>TRB[x.id]=x);
+const TT={b:['Bronze','#f0b27a','#a85a24'],a:['Argent','#f4f7fa','#8f9cab'],o:['Or','#ffe07a','#c99412'],p:['Platine','#eaf6ff','#6f9fc4']};
+const rarL=r=>r>=50?'Commun':r>=20?'Peu commun':r>=5?'Rare':r>=1?'Très rare':'Ultra rare';
+const rarP=r=>(r<1?String(r).replace('.',','):Math.round(r))+' %';
+function cup(x,on,sz){sz=sz||48;const [,a,b]=TT[x.t],g='tg'+x.t+(on?'':'f');
+ return `<svg class="cup${on?'':' off'}" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${on?a:'#d5dbe3'}"/><stop offset="1" stop-color="${on?b:'#8b97a6'}"/></linearGradient></defs><path d="M17 12H8v5c0 7 5 12 12 12M47 12h9v5c0 7-5 12-12 12" fill="none" stroke="url(#${g})" stroke-width="4"/><path d="M15 6h34v13c0 11-7 19-17 19S15 30 15 19z" fill="url(#${g})" stroke="${on?b:'#8b97a6'}" stroke-width="2"/><rect x="28" y="37" width="8" height="10" fill="${on?b:'#8b97a6'}"/><rect x="18" y="47" width="28" height="10" rx="3" fill="url(#${g})" stroke="${on?b:'#8b97a6'}" stroke-width="2"/><text x="32" y="27" text-anchor="middle" font-size="15">${on?x.ic:x.h?'❔':'🔒'}</text></svg>`}
+/* Calculs sur la progression */
+const doneDays=()=>Object.keys(S.days||{}).map(Number).filter(d=>S.days[d]&&S.days[d].done).sort((a,b)=>a-b);
+function bestStreak(){const ds=[...new Set(doneDays().concat((S.im&&S.im.saved)||[]))].sort((a,b)=>a-b);let best=0,cur=0,prev=null;ds.forEach(d=>{cur=prev!==null&&d==prev+1?cur+1:1;best=Math.max(best,cur);prev=d});return best}
+const weekAll=f=>doneDays().some(d=>wIdx(d)==0&&[0,1,2,3,4,5,6].every(i=>f(d+i)));
+function themeStats(){const sn=new Set(S.seen||[]),wr=new Set(S.wrong||[]);return CATS.map(c=>{const qs=ALL.filter(q=>q.c==c);return {n:qs.length,vu:qs.filter(q=>sn.has(q.id)).length,ok:qs.filter(q=>sn.has(q.id)&&!wr.has(q.id)).length}})}
+const TCOND={
+ premier:()=>doneDays().length>0,
+ p5:()=>doneDays().some(perfectDay),
+ bonus:()=>Object.values(S.days||{}).some(D=>D&&D.bonus===true),
+ flash:()=>{const sn=new Set(S.seen||[]),wr=new Set(S.wrong||[]);return Object.values((DATA&&DATA.flash)||{}).some(id=>sn.has(id)&&!wr.has(id))},
+ compte:()=>isLog(),
+ pseudo:()=>!!S.pseudo,
+ signal:()=>(S.flags||[]).length>0,
+ avis:()=>(S.avis||[]).length>0,
+ s3:()=>bestStreak()>=3,s7:()=>bestStreak()>=7,s30:()=>bestStreak()>=30,s365:()=>bestStreak()>=365,
+ semc:()=>weekAll(d=>S.days[d]&&S.days[d].done),
+ sempar:()=>weekAll(perfectDay),
+ p10:()=>doneDays().filter(perfectDay).length>=10,
+ b10:()=>Object.values(S.days||{}).filter(D=>D&&D.bonus===true).length>=10,
+ tout:()=>CATS.length>0&&themeStats().every(t=>t.vu>0),
+ spec:()=>themeStats().some(t=>t.n>=10&&t.ok==t.n),
+ alch:()=>lvl(S.xp||0)>=3,gard:()=>lvl(S.xp||0)>=7,
+ v100:()=>(S.seen||[]).length>=100,quid:()=>{const sn=new Set(S.seen||[]);return ALL.length>0&&ALL.every(q=>sn.has(q.id))},v300:()=>(S.seen||[]).length>=300,
+ rase:()=>(S.wmax||0)>=10&&!(S.wrong||[]).length,
+ placebo:()=>doneDays().some(d=>(S.days[d].res||[]).length&&!score(S.days[d].res)),
+ garde:()=>doneDays().some(d=>{const s=iso(d).slice(5);return s=='12-25'||s=='01-01'}),
+ gong:()=>!!(S.im&&(S.im.saved||[]).length),
+ retour:()=>{const ds=doneDays();return ds.some((d,i)=>i&&d-ds[i-1]>=8)},
+ loupe:()=>((S.tlx||0)&15)==15,
+explo:()=>XK.every(k=>S.vis&&S.vis[k]),
+ plat:()=>TR.every(x=>x.h||x.t=='p'||(S.tr&&S.tr[x.id]))
+};
+let TQ=[],TBUSY=false;
+function tWin(id){if(!TRB[id]||(S.tr&&S.tr[id]))return false;S.tr=S.tr||{};S.tr[id]=Date.now();TQ.push(id);return true}
+function tCheck(){if(!DATA||TBUSY)return;TBUSY=true;try{
+ S.wmax=Math.max(S.wmax||0,(S.wrong||[]).length);S.tr=S.tr||{};
+ const n0=TQ.length;TR.forEach(x=>{const C=TCOND[x.id]||TCOND_X[x.id];if(x.id!='plat'&&C&&!S.tr[x.id]){try{if(C())tWin(x.id)}catch(e){}}});
+ if(!S.tr.plat&&TCOND.plat())tWin('plat');
+ if(TQ.length>n0){save();const bt=$('#bTro');if(bt)bt.textContent='🎖️ Trophées et grades · '+tCount()+'/'+TR.length+' trophées'}}finally{TBUSY=false}tShow()}
+const tGot=id=>{const r=tWin(id);if(r){if(TRB.plat&&!S.tr.plat&&TCOND.plat())tWin('plat');save();tShow()}return r};
+/* Bandeau « Trophée débloqué » : un par trophée, ou un résumé s'il y en a beaucoup d'un coup */
+let TSHOW=false;
+function tShow(){if(TSHOW||!TQ.length)return;let html,len=3600;
+ if(TQ.length>3){const n=TQ.length,best=TQ.map(i=>TRB[i]).sort((a,b)=>'poab'.indexOf(a.t)-'poab'.indexOf(b.t))[0];TQ=[];html=`${cup(best,true,40)}<span><small>🏆 ${n} trophées débloqués</small><b>Dont « ${esc(best.n)} »</b><span>Retrouvez-les dans Trophées et grades</span></span>`;len=4600}
+ else{const x=TRB[TQ.shift()];html=`${cup(x,true,40)}<span><small>🏆 Trophée débloqué${x.h?' · caché':''}</small><b>${esc(x.n)}</b><span>${TT[x.t][0]} · ${rarL(x.r)}</span></span>`;if(x.t=='p')pillRain()}
+ TSHOW=true;const el=document.createElement('button');el.className='trt';el.setAttribute('role','status');el.innerHTML=html;el.onclick=()=>{el.remove();trophiesView()};document.body.appendChild(el);
+ setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();TSHOW=false;tShow()},350)},len)}
+function pillRain(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='prain';box.setAttribute('aria-hidden','true');
+ for(let i=0;i<28;i++){const s=document.createElement('span');s.textContent=['💊','💊','🏆','⭐','💚'][i%5];s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*1.2)+'s';s.style.fontSize=(18+Math.random()*18)+'px';box.appendChild(s)}
+ document.body.appendChild(box);setTimeout(()=>box.remove(),3600)}
+const tCount=()=>TR.filter(x=>S.tr&&S.tr[x.id]).length;
+function trophiesView(){window.scrollTo(0,0);S.vis=S.vis||{};if(!S.vis.med){S.vis.med=1;save()}tCheck();const got=x=>!!(S.tr&&S.tr[x.id]),n=tCount(),p=Math.round(n*100/TR.length);
+ const item=x=>{const on=got(x),sec=x.h&&!on;return `<div class="tri${on?' on':''} t-${x.t}">${cup(x,on,52)}<div><b>${sec?'Trophée caché':esc(x.n)}</b><p class="sm">${sec?'??? Continuez à explorer Posologik pour le découvrir.':esc(x.d)}</p><p class="sm mut">${TT[x.t][0]} · ${rarL(x.r)} · ${rarP(x.r)} des joueurs (estimation)${on?' · obtenu le '+new Date(S.tr[x.id]).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):''}</p></div></div>`};
+ const sect=(ti,xs)=>xs.length?`<details class="acc tra"><summary><span>${ti} <span class="mut sm">${xs.filter(got).length}/${xs.length}</span></span></summary><div class="trl">${xs.map(item).join('')}</div></details>`:'';
+ const vis=t=>TR.filter(x=>!x.h&&!x.e&&x.t==t),hid=TR.filter(x=>x.h),exp=TR.filter(x=>x.e),lv=lvl(S.xp||0),nx=LV[lv+1];
+ app.innerHTML=`<p><button class="btn alt sm2" id="tb">← Accueil</button></p><h1>🎖️ Trophées et grades</h1>
+ <div class="card trs"><div class="xph"><span class="xmd">${medal(lv,true,40)}</span><span class="xpb">Niv. ${lv+1}</span><b>${esc(LV[lv][1])}</b><span class="mut sm" style="margin-left:auto">${S.xp||0} XP</span></div><p class="mut sm" style="margin:8px 0 0">${nx?`Encore ${nx[0]-(S.xp||0)} XP pour devenir <b>${esc(nx[1])}</b>.`:'Grade maximum atteint : bravo !'} 1 XP par nouvelle bonne réponse.</p></div>
+ <div class="card trs"><b>${n} trophée${n>1?'s':''} sur ${TR.length}</b><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="Trophées obtenus"><i style="width:${p}%"></i></span>
+ <p class="sm" style="margin:8px 0 0">${['p','o','a','b'].map(t=>{const xs=TR.filter(x=>x.t==t);return `<span class="trc t-${t}">${TT[t][0]} ${xs.filter(got).length}/${xs.length}</span>`}).join(' ')}</p>
+ <p class="mut sm" style="margin:8px 0 0">Certains trophées sont cachés : à vous de trouver comment les débloquer. ${isLog()?'Vos trophées vous suivent sur tous vos appareils.':'Créez un compte gratuit pour les garder sur tous vos appareils.'}</p></div>
+ ${sect('👑 Platine',vis('p'))}${sect('🥇 Or',vis('o'))}${sect('🥈 Argent',vis('a'))}${sect('🥉 Bronze',vis('b'))}${sect('🧭 Explorer le site',exp)}${sect('🤫 Trophées cachés',hid)}
+ <details class="acc tra"><summary><span>🏅 Mes grades <span class="mut sm">${lv+1}/${LV.length}</span></span></summary><p class="mut sm" style="margin:10px 0 0">Chaque grade se gagne avec l’XP des bonnes réponses.</p>${medalGrid()}</details>${imSection()}`;
+ $('#tb').onclick=home}
+document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href]');if(!l)return;const h=l.getAttribute('href')||'';if(/instagram\.com|tiktok\.com/.test(h))visit('social');else if(/a-propos\.html/.test(h))visit('apropos');else if(/mentions-legales\.html/.test(h))visit('legal')},true);
+/* Easter eggs : 7 touches sur le logo, code Konami */
+{let taps=0,last=0;const lg=$('.top .logo');if(lg)lg.addEventListener('click',()=>{const t=Date.now();taps=t-last<1200?taps+1:1;last=t;if(taps>=7){taps=0;lg.classList.remove('spin');void lg.getBBox();lg.classList.add('spin');if(DATA)tGot('logo')}})}
+{const K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let k=0;
+ document.addEventListener('keydown',e=>{const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;const key=e.key.length==1?e.key.toLowerCase():e.key;k=key==K[k]?k+1:key==K[0]?1:0;if(k==K.length){k=0;pillRain();if(DATA)tGot('konami')}})}
 
 /* Chargement des questions de la semaine, puis connexion (facultative) pour les errata */
 /* Sur téléphone, le réseau peut rester bloqué sans jamais répondre : on abandonne au bout de 15 s,
@@ -504,8 +728,9 @@ Promise.all([loadQ(),getJSON('flash.json',10000).catch(()=>({items:[]}))]).then(
   try{UID=await us.id()}catch(e){refreshView();return}
   try{CANEDIT=!!(await us.canEdit())}catch(e){}
   await pullCloud();
+  try{await sendFlags()}catch(e){}
   if(S.pseudo){claimPseudo(S.pseudo).then(r=>{if(r=='ok')pushRank();if(r=='pris'){S.pseudo='';save();try{sessionStorage.removeItem('psLater')}catch(e){}try{refreshView();askPseudo()}catch(e){}}})}
-  if(CANEDIT)try{const snap=await db.collection('errata').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));RECEIVED=out}catch(e){}
+  if(CANEDIT)try{const snap=await db.collection('errata').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));RECEIVED=out.filter((x,i)=>i==0||flagKey(x)!==flagKey(out[i-1]))}catch(e){}
   if(CANEDIT)try{const snap=await db.collection('avis').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));AVIS=out}catch(e){}
   if(!run&&!$('#f_send'))home();
  }).catch(()=>{});

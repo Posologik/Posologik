@@ -1,6 +1,6 @@
 // Tests des règles du classement (classement/{uid}).
 // Usage : voir FIREBASE.md (même commande que firestore-rules.test.mjs, avec ce fichier).
-// Les règles réelles n'ouvrent le classement que le 21/12/2026 à 6h00 (Paris) : on teste
+// Les règles réelles n'ouvrent le classement qu'à partir du 14/12/2026 0h (Paris) : on teste
 // aussi une copie « ouverte » (date passée) et une copie sans contrainte de date du jour,
 // pour vérifier le calcul des périodes sur plusieurs dates.
 import {initializeTestEnvironment, assertSucceeds as ok, assertFails as ko} from '@firebase/rules-unit-testing';
@@ -22,10 +22,17 @@ async function env(id,rules){const e=await initializeTestEnvironment({projectId:
  return {e,a:e.authenticatedContext('A',V).firestore(),b:e.authenticatedContext('B',V).firestore(),aNV:e.authenticatedContext('A',{email_verified:false}).firestore(),anon:e.unauthenticatedContext().firestore()}}
 const d=Math.floor(Date.now()/864e5);
 
-// 1. Règles réelles : tout est fermé avant le lancement (si on est avant le 21/12/2026 5h00 UTC)
+// 1. Règles réelles : tout est fermé avant le lancement (si on est avant le 13/12/2026 23h00 UTC)
 if(Date.now()<Date.UTC(2026,11,13,23)){const {e,a,anon}=await env('demo-rank-real',RULES);
  await t('avant lancement : liste refusée',ko(getDocs(query(collection(anon,'classement'),orderBy('y2026','desc'),limit(5)))));
  await t('avant lancement : écriture refusée',ko(setDoc(doc(a,'classement/A'),row({},'Potard','potard',d,5,5))));
+ await e.cleanup()}
+
+// 1 bis. Règles réelles, après le lancement : un joueur peut enregistrer ses points du jour et le top est lisible
+if(Date.now()>=Date.UTC(2026,11,13,23)){const {e,a,anon}=await env('demo-rank-live',RULES);
+ await t('règles réelles : écrit ses points du jour',ok(setDoc(doc(a,'classement/A'),row({},'Potard','potard',d,5,5))));
+ await t('règles réelles : top 5 lisible',ok(getDocs(query(collection(anon,'classement'),orderBy(perKeys(d).w,'desc'),limit(5)))));
+ await t('règles réelles : top 50 refusé',ko(getDocs(query(collection(anon,'classement'),orderBy(perKeys(d).w,'desc'),limit(50)))));
  await e.cleanup()}
 
 // 2. Classement ouvert

@@ -186,6 +186,30 @@ textarea.fin{min-height:96px}
 @keyframes imIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.imc.imnew{animation:none}}
 h1[tabindex="-1"]:focus,#qt:focus{outline:none}
+/* Trophées */
+.xpl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.cup{flex:none}.cup.off{opacity:.55}
+.trs{margin:12px 0}.trs .pbar{display:block;height:10px;border-radius:99px;background:var(--bd);overflow:hidden;margin-top:8px}.trs .pbar i{display:block;height:100%;background:var(--gr);border-radius:99px}
+.trc{display:inline-block;padding:2px 10px;border-radius:999px;border:2px solid;font-weight:700;margin:2px 2px 0 0}
+.trc.t-b{border-color:#a85a24}.trc.t-a{border-color:#8f9cab}.trc.t-o{border-color:#c99412}.trc.t-p{border-color:#6f9fc4}
+.trl{display:flex;flex-direction:column;gap:8px;margin:10px 0 18px}
+.tri{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.tri b{display:block}.tri p{margin:2px 0}
+.tri:not(.on) b,.tri:not(.on) p{color:var(--mut)}
+.tri.on.t-o{border-color:#c99412}.tri.on.t-p{border:2px solid #6f9fc4;background:light-dark(#f0f8ff,#13253a)}
+.trt{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:70;display:flex;width:max-content;min-width:min(300px,calc(100vw - 24px));align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:10px 18px 10px 12px;border:0;border-radius:16px;background:#0b2545;color:#fff;font:inherit;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.3);cursor:pointer;animation:trIn .45s ease-out}
+.trt>span{display:flex;flex-direction:column;line-height:1.25}.trt small{opacity:.8;font-size:.8em}.trt b{font-size:1.05em}.trt span span{font-size:.85em;opacity:.85}
+.trt.out{transition:opacity .35s,transform .35s;opacity:0;transform:translate(-50%,-20px)}
+@keyframes trIn{from{opacity:0;transform:translate(-50%,-30px)}to{opacity:1;transform:translateX(-50%)}}
+.top .logo.spin{animation:lgSpin 1s ease-in-out}
+@keyframes lgSpin{to{transform:rotate(720deg) scale(1)}50%{transform:rotate(360deg) scale(1.4)}}
+.prain{position:fixed;inset:0;pointer-events:none;z-index:65;overflow:hidden}
+.prain span{position:absolute;top:-40px;animation:prFall 2.4s ease-in forwards}
+@keyframes prFall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.trt,.top .logo.spin{animation:none}.trt.out{transition:none}}
+.tra{margin:10px 0}.tra .trl{margin:10px 0 4px}
+.newc{position:relative;margin:14px 0;border:2px solid #c99412;background:light-dark(#fffbea,#2a2310);padding-right:44px}.newx{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:1.1em;cursor:pointer}
+.row.shr .btn{margin-top:8px}.stm .card{max-height:96vh;overflow:auto}.stimg{display:block;width:auto;max-width:100%;max-height:52vh;margin:0 auto 4px;border-radius:14px;box-shadow:var(--sh)}a.btn{text-decoration:none}
 /* Micro-animations : des retours visuels discrets à chaque geste (désactivés si l'appareil demande moins de mouvement). */
 :root{interpolate-size:allow-keywords;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.8,.2,1)}
 /* Appui : le bouton s'enfonce légèrement sous le doigt */

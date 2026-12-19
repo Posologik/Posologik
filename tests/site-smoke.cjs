@@ -1,0 +1,58 @@
+// Test automatique du site Posologik (sans compte) : à lancer avant chaque publication.
+// Usage : npm install --no-save playwright && npx playwright install chromium && node tests/site-smoke.cjs
+// Il sert le dépôt sur un petit serveur local, puis vérifie les données et le parcours principal.
+const http = require('http'), fs = require('fs'), path = require('path');
+const {chromium} = require('playwright');
+const ROOT = path.resolve(__dirname, '..');
+const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webmanifest':'application/manifest+json','.xml':'application/xml','.txt':'text/plain'};
+let fails = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fails++; };
+
+// 1. Données : JSON valides, questions complètes, identifiants uniques
+const Q = JSON.parse(fs.readFileSync(path.join(ROOT, 'questions.json'), 'utf8'));
+const F = JSON.parse(fs.readFileSync(path.join(ROOT, 'flash.json'), 'utf8'));
+const qs = Q.questions || [];
+ok(qs.length > 0, `questions.json : ${qs.length} questions`);
+const bad = qs.filter(q => !q.id || !q.q || !q.c || (q.yn ? typeof q.ans != 'boolean' : (!Array.isArray(q.o) || q.o.length < 2 || q.o.some(o => !o || typeof o != 'string'))));
+ok(bad.length == 0, 'questions complètes (id, catégorie, énoncé, au moins 2 réponses, ou oui/non)' + (bad.length ? ' : ' + bad.map(q => q.id).join(', ') : ''));
+const ids = [...qs, ...(F.items || [])].map(q => q.id), dup = ids.filter((x, i) => ids.indexOf(x) != i);
+ok(dup.length == 0, 'identifiants uniques' + (dup.length ? ' : ' + dup.join(', ') : ''));
+const flashBad = (F.items || []).filter(x => !x.id || !x.date || !Array.isArray(x.o));
+ok(flashBad.length == 0, `flash.json : ${(F.items || []).length} actus valides`);
+
+// 2. Parcours dans un vrai navigateur
+const srv = http.createServer((req, res) => {
+  let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, {'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(res);
+}).listen(0, async () => {
+  const URL = `http://localhost:${srv.address().port}/`;
+  const b = await chromium.launch(); const p = await b.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  try {
+    await p.goto(URL);
+    await p.getByRole('button', {name: 'Commencer'}).waitFor({timeout: 10000});
+    ok(true, 'accueil : le quiz du jour s’affiche');
+    await p.getByRole('button', {name: 'Commencer'}).click();
+    let n = 0;
+    for (let i = 0; i < 5; i++) {
+      await p.locator('.opt').first().waitFor({timeout: 5000});
+      if (i == 0) {
+        await p.locator('.opt').first().click();
+        await p.locator('[data-open]').first().click();
+        ok(await p.getByText('Connecte-toi pour signaler une erreur').isVisible(), 'signalement sans compte : connexion demandée');
+        await p.locator('.flag [data-x]').first().click();
+      } else await p.locator('.opt').first().click();
+      n++;
+      const next = p.getByRole('button', {name: /Continuer|Question suivante|Suivante|Voir mon résultat|Résultat/});
+      if (i < 4 && await next.count()) await next.first().click();
+    }
+    ok(n == 5, '5 questions du jour jouées');
+    const saved = await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('pharmaj') || '{}').days || {}; return Object.values(d).map(x => (x.res || []).length); });
+    ok(saved.some(x => x >= 1), 'réponses enregistrées sur l’appareil');
+    await p.goto(URL + 'a-propos.html'); ok((await p.title()).length > 0, 'page À propos');
+  } catch (e) { ok(false, 'parcours : ' + e.message.split('\n')[0]); }
+  ok(errs.length == 0, 'aucune erreur JavaScript' + (errs.length ? ' : ' + errs.join(' | ') : ''));
+  await b.close(); srv.close();
+  console.log(fails ? `\n${fails} vérification(s) en échec` : '\nTout est bon'); process.exit(fails ? 1 : 0);
+});

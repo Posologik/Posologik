@@ -14,7 +14,7 @@ try{S=Object.assign(S,JSON.parse(localStorage.getItem('pharmaj')||'{}'))}catch(e
 if(S.xp===undefined&&Object.keys(S.days||{}).length){let x=0;Object.values(S.days).forEach(D=>{if(!D||!D.done)return;const s=(D.res||[]).filter(v=>v===true).length;x+=s+(D.bonus===true?1:0)+(s==5&&D.bonus===true?1:0);if(s==5&&D.bonus===true)D.perfect=true});S.xp=x;const w=new Set(S.wrong||[]);S.xpIds=(S.seen||[]).filter(id=>!w.has(id))}
 let CLOUD='off',cloudT=null,tcT=null;
 const save=()=>{S.t=Date.now();try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}if(CLOUD!='off'){clearTimeout(cloudT);cloudT=setTimeout(pushCloud,1200)}clearTimeout(tcT);tcT=setTimeout(()=>tCheck(),0)};
-/* Progression synchronisée sur le compte Claude du joueur (document privé : data/users/<id>/progress) */
+/* Progression synchronisée sur le compte Posologik du joueur (document privé : data/users/<id>/progress) */
 const progRef=()=>DB&&UID?DB.doc('data/users/'+UID+'/progress'):null;
 function syncable(){const{size,hc,...rest}=S;return JSON.parse(JSON.stringify(rest))}
 async function pushCloud(){const r=progRef();if(!r)return;try{await r.set({s:JSON.stringify(syncable()),t:S.t||Date.now()});CLOUD='ok'}catch(e){CLOUD='err'}showCloud()}
@@ -94,7 +94,7 @@ function bindFlags(root){root.querySelectorAll('[data-edit]').forEach(b=>b.oncli
  f.innerHTML=`<label class="sm" for="ft${esc(id)}">Qu’est-ce qui vous semble faux ? (réponse, posologie, source…)</label><textarea id="ft${esc(id)}"></textarea><div class="row" style="margin-top:6px"><button class="btn sm2" data-send>Envoyer le signalement</button><button class="btn alt sm2" data-x>Annuler</button></div>`;
  f.querySelector('textarea').focus();
  f.querySelector('[data-x]').onclick=()=>{f.outerHTML=flagBox(BYID[id]);bindFlags(root)};
- f.querySelector('[data-send]').onclick=async()=>{const note=f.querySelector('textarea').value.trim();const it={qid:id,q:BYID[id]?BYID[id].q:'',note,t:new Date().toISOString(),semaine:DATA.lundi};
+ f.querySelector('[data-send]').onclick=async()=>{const sb=f.querySelector('[data-send]');sb.disabled=true;sb.classList.add('busy');sb.setAttribute('aria-busy','true');const note=f.querySelector('textarea').value.trim();const it={qid:id,q:BYID[id]?BYID[id].q:'',note,t:new Date().toISOString(),semaine:DATA.lundi};
   S.flags.push(it);save();const ok=await sendFlag(it);
   f.innerHTML=`<p class="sm" style="color:var(--or);margin:6px 0">🚩 Merci ! ${ok?'Votre signalement a été transmis à l’équipe Posologik.':'Signalement enregistré sur cet appareil (envoi indisponible ici).'} La question sera revérifiée.</p>`}}})}
 async function sendFlag(it){if(!DB||!UID)return false;try{const ref=DB.doc('errata/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}const items=((cur&&cur.items)||[]).concat([it]).slice(-200);await ref.set({items,maj:it.t});return true}catch(e){return false}}
@@ -115,6 +115,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  ${!S.newTr&&Date.now()<Date.UTC(2026,11,27,23)?`<div class="card newc"><button class="newx" data-a="newx" aria-label="Masquer la nouveauté">✕</button><b>✨ Nouveauté de la semaine : les trophées !</b><p class="sm" style="margin:4px 0 8px">${TR.length} trophées bronze, argent, or et platine à débloquer en jouant et en explorant Posologik. Certains sont bien cachés… à vous de les trouver !</p><button class="btn sm2" data-a="newgo">🎖️ Voir mes trophées</button></div>`:''}
  ${xpCard()}
  ${tot.length?`<div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>`:''}
+ <div class="row shr">${tot.length?'<button class="btn alt" data-a="story">📸 Partager en story</button>':''}<button class="btn alt" data-a="invite">👋 Inviter un ami</button></div>
  ${instCard(done)}
  ${rankOn()?`<button class="tile rk" data-a="rank"><span class="ic">🏆</span><span><b>Classement des meilleurs joueurs</b><span class="s">Top 5 de la semaine, du mois, du trimestre, du semestre et de l’année</span></span></button>`:''}
  <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
@@ -131,7 +132,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
   <a href="https://www.tiktok.com/@posologik" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur TikTok"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.3c0-3.4 2.8-5.9 6.3-5.6v3.3c-.3-.1-.6-.1-.9-.1-1.5 0-2.6 1.1-2.6 2.5s1.1 2.5 2.5 2.5c1.5 0 2.6-1.1 2.6-2.7V3h3.7z"/></svg><span>TikTok</span></a>
  </div>
  <p class="disc">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin. Actualités issues de l’ANSM et de la HAS, valables pour la France métropolitaine ; dans les DROM-COM, certaines mesures (contingentements, remplacements) peuvent différer, ce qui est précisé quand l’ANSM l’indique. Une erreur ? Utilisez « Signaler une erreur » sous chaque question.</p>
- <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue,#1557b0)">À propos de Posologik</a><br><button class="lk" data-a="legal">Mentions légales et confidentialité</button></p>`;
+ <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue,#1557b0)">À propos de Posologik</a><br><a class="lk" href="/mentions-legales.html">Mentions légales</a> · <a class="lk" href="/confidentialite.html">Confidentialité et vos données</a></p>`;
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>b.dataset.c=='__err'?startErrors():startTrain(b.dataset.c));
  const a=k=>app.querySelector(`[data-a="${k}"]`);
  if($('#bMed'))$('#bMed').onclick=medalsView;if($('#bTro'))$('#bTro').onclick=trophiesView;
@@ -140,7 +141,7 @@ function home(){try{acctBtn()}catch(e){}const d=today(),T=S.days[d],qs=dayQs(d),
  if(a('errors'))a('errors').onclick=startErrors;
  if(a('bonus'))a('bonus').onclick=startBonus;
  if(a('avis'))a('avis').onclick=avisView;
- if(a('legal'))a('legal').onclick=legalView;if(a('rank'))a('rank').onclick=()=>rankView();
+ if(a('rank'))a('rank').onclick=()=>rankView();
  if(a('acct'))a('acct').onclick=authView;
  if(a('logout'))a('logout').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};
  if(a('err2'))a('err2').onclick=startErrors;
@@ -173,7 +174,7 @@ function avisView(){window.scrollTo(0,0);const F={};
  app.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));if(F[g.dataset.k]===b.dataset.v){delete F[g.dataset.k]}else{b.setAttribute('aria-pressed','true');F[g.dataset.k]=b.dataset.v}}));
  $('#f_send').onclick=async()=>{const it=Object.assign({},F,{plus:$('#f_plus').value.trim(),moins:$('#f_moins').value.trim(),nom:$('#f_nom').value.trim(),t:new Date().toISOString()});
   if(Object.keys(F).length==0&&!it.plus&&!it.moins){$('#f_msg').textContent='Répondez à au moins une question avant d’envoyer.';return}
-  $('#f_send').disabled=true;S.avis=(S.avis||[]).concat([it]);save();let ok=false;
+  $('#f_send').disabled=true;$('#f_send').classList.add('busy');$('#f_send').setAttribute('aria-busy','true');S.avis=(S.avis||[]).concat([it]);save();let ok=false;
   if(DB&&UID){try{const ref=DB.doc('avis/'+UID);let cur=null;try{const s=await ref.get();cur=s&&(typeof s.data=='function'?s.data():s)}catch(e){}await ref.set({items:((cur&&cur.items)||[]).concat([it]).slice(-50),maj:it.t});ok=true}catch(e){}}
   app.innerHTML=`<h1>Merci ! 💚</h1><p>${ok?'Votre avis a bien été envoyé.':'Votre avis est enregistré sur cet appareil (l’envoi n’est pas disponible ici).'} Il servira directement à améliorer Posologik.</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=home}
 }
@@ -215,30 +216,8 @@ function medal(i,on,sz){sz=sz||64;const [a,b]=MT(i),g='mg'+i+(on?'o':'f')+sz;
  return `<svg class="mdl${on?'':' off'}" width="${sz}" height="${Math.round(sz*1.25)}" viewBox="0 0 64 80" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path d="M18 0h12l6 22H24z" fill="#0b2545"/><path d="M34 0h12l-6 22H28z" fill="#4ade80"/><circle cx="32" cy="48" r="26" fill="url(#${g})" stroke="${b}" stroke-width="3"/><circle cx="32" cy="48" r="19" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><text x="32" y="57" text-anchor="middle" font-size="24">${on?MD[i]:'🔒'}</text></svg>`}
 function medalGrid(){const i=lvl(S.xp||0);return `<div class="mdg">${LV.map((l,k)=>`<div class="mdi">${medal(k,k<=i,56)}<b>${esc(l[1])}</b><span class="mut sm">${k<=i?MT(k)[2]+' · obtenue':l[0]+' XP'}</span></div>`).join('')}</div>`}
 
-function legalView(){window.scrollTo(0,0);visit('legal');app.innerHTML=`<p><button class="btn alt sm2" id="lb">← Accueil</button></p>
-<h1>Mentions légales</h1>
-<div class="card legalc">
-<h2>Éditeur du site</h2>
-<p>posologik.fr est édité à titre non professionnel par une personne physique qui, conformément à la loi pour la confiance dans l’économie numérique (article 1-1), a choisi de préserver son anonymat ; ses informations d’identification ont été communiquées à l’hébergeur.<br>Contact : <a href="mailto:contact.posologik@gmail.com">contact.posologik@gmail.com</a></p>
-<h2>Hébergeur</h2>
-<p>GitHub, Inc. (GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br><a href="https://support.github.com" target="_blank" rel="noopener noreferrer">support.github.com</a></p>
-<h2>Nature du service</h2>
-<p>Posologik est un outil gratuit de révision sur le médicament. Il ne remplace ni le RCP, ni la notice, ni l’avis d’un pharmacien ou d’un médecin. Les questions s’appuient sur des sources officielles (ANSM, HAS, base de données publique des médicaments…), citées sous chaque réponse. Une erreur ? Utilisez « Signaler une erreur » sous la question ou écrivez-nous.</p>
-<h2>Propriété intellectuelle</h2>
-<p>Le nom, le logo, les textes et les questions de Posologik sont protégés. Toute reproduction sans autorisation est interdite.</p>
-</div>
-<h1>Confidentialité</h1>
-<div class="card legalc">
-<h2>Sans compte</h2>
-<p>Votre progression (réponses, XP, série) est enregistrée uniquement dans votre navigateur, sur votre appareil.</p>
-<h2>Avec un compte Posologik</h2>
-<p>Si vous créez un compte, nous enregistrons votre adresse email, votre progression, vos signalements d’erreurs et vos avis, afin de synchroniser votre progression entre vos appareils. Ces données sont hébergées par Google Firebase et ne sont ni vendues ni utilisées à des fins publicitaires.</p>
-<h2>Statistiques de visite</h2>
-<p>Nous mesurons l’audience avec GoatCounter, un outil sans cookies qui ne collecte pas de données personnelles permettant de vous identifier.</p>
-<h2>Vos droits</h2>
-<p>Vous pouvez demander l’accès, la rectification ou la suppression de vos données (et de votre compte) en écrivant à <a href="mailto:contact.posologik@gmail.com">contact.posologik@gmail.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).</p>
-</div>
-<p class="mut sm">Dernière mise à jour : 12 décembre 2026.</p>`;$('#lb').onclick=home}
+/* Mentions légales et confidentialité : pages statiques, lisibles sans JavaScript et partageables. */
+function legalView(){visit('legal');location.href='/mentions-legales.html'}
 function medalsView(){trophiesView()}
 const lvl=x=>{let i=0;LV.forEach((l,k)=>{if(x>=l[0])i=k});return i};
 function xpCard(){const x=S.xp||0,i=lvl(x),nx=LV[i+1],cur=LV[i][0],p=nx?Math.round((x-cur)*100/(nx[0]-cur)):100;
@@ -271,7 +250,7 @@ function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,d
  app.innerHTML=`<p style="display:flex;gap:8px;justify-content:space-between;align-items:center"><button class="btn alt sm2" data-a="home">← Accueil</button>${canAg?`<button class="btn sm2" data-a="again" style="margin-left:auto">Continuer →</button>`:''}</p>
  <h1 tabindex="-1">${run.mode=='review'?'Réponses du jour':sc==n?'Bravo : '+sc+'/'+n:'Résultat : '+sc+'/'+n}</h1>
  ${daily?pill(run.res,-1,true):''}
- ${shareOk()?`<button class="btn share" data-a="share">📤 Partager mon score</button>`:''}
+ ${shareOk()?`<button class="btn share" data-a="share">📤 Partager mon score</button><div class="row shr"><button class="btn alt" data-a="story">📸 Partager en story</button><button class="btn alt" data-a="invite">👋 Inviter un ami</button></div>`:''}
  ${run.mode=='daily'?`<p class="mut">${streak()>1?'🔥 '+streak()+' jours d’affilée, continuez !':'Revenez demain pour 5 nouvelles questions.'}</p>${run.imNew?imReveal():''}${!isLog()&&window.PKAUTH?`<div class="card savec"><b>💾 Sauvegardez votre série</b><p class="mut sm" style="margin:4px 0 8px">Votre progression n’est enregistrée que sur cet appareil. Avec un compte gratuit, vous la retrouvez partout, même si vous changez de téléphone.</p><button class="btn alt" data-a="save">Créer mon compte gratuit</button></div>`:''}${bonusQ(today())&&S.days[today()].bonus===undefined?`<button class="btn" id="bb" style="background:var(--or)">⭐ Question bonus : délivrable sans ordonnance ?</button>`:''}`:''}
  ${run.qs.map((q,i)=>`<div class="card" style="margin:12px 0;border-left:6px solid var(--${run.res[i]?'ok':'ko'})"><span class="tag ${q.c=='Actualité'?'actu':''}">${esc(q.c)}${q.org?' '+esc(q.org):''}</span>
  <p style="font-weight:700;margin:8px 0">${run.res[i]?'✓':'✗'} ${esc(q.q)}</p>${run.res[i]?'':`<p class="sm" style="margin:0 0 6px;color:var(--ko)">Votre réponse : ${esc(run.picks[i]||'')}</p>`}<p style="margin:0 0 6px"><b>Bonne réponse :</b> ${esc(good(q))}</p><p class="mut sm" style="margin:0">${esc(q.w)}</p>${q.tip?`<div class="tip sm"><b>Au comptoir :</b> ${esc(q.tip)}</div>`:''}${srcBox(q)}${editLink(q)}${flagBox(q)}</div>`).join('')}
@@ -336,8 +315,12 @@ function editView(id,back){window.scrollTo(0,0);const q=id?BYID[id]:null;const i
   if(val('u')&&!/^https:\/\//.test(val('u')))return msg('Le lien doit commencer par https://');
   $('#e_ok').disabled=true;const ok=await put({c:val('c'),th:val('th'),dif:$('#e_dif').value,q:val('q'),o:os,w:val('w'),tip:val('tip'),s:val('s'),u:val('u')});
   if(ok){goBack()}else $('#e_ok').disabled=false};
- if($('#e_del'))$('#e_del').onclick=async()=>{if($('#e_del').dataset.c!='1'){$('#e_del').dataset.c='1';$('#e_del').textContent='Confirmer la suppression';return}
-  if(isBase){if(await put({del:true}))goBack()}else{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){msg('Suppression refusée.')}}};
+ if($('#e_del')){const db=$('#e_del');const doDel=async()=>{db.disabled=true;if(isBase){if(await put({del:true}))goBack();else db.disabled=false}else{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){db.disabled=false;msg('Suppression refusée.')}}};
+  /* Maintenir appuyé pour supprimer (souris, doigt) ; au clavier, deux appuis comme avant. */
+  db.classList.add('hold');db.innerHTML='<span>Maintenir pour supprimer</span>';let ht=null;const stop=()=>{clearTimeout(ht);db.classList.remove('holding')};
+  db.onpointerdown=e=>{if(e.button)return;db.setPointerCapture&&db.setPointerCapture(e.pointerId);db.classList.add('holding');ht=setTimeout(()=>{stop();doDel()},matchMedia('(prefers-reduced-motion:reduce)').matches?600:1200)};
+  db.onpointerup=db.onpointercancel=db.onpointerleave=stop;db.oncontextmenu=e=>e.preventDefault();
+  db.onclick=e=>{if(e.detail!==0)return;if(db.dataset.c!='1'){db.dataset.c='1';db.innerHTML='<span>Confirmer la suppression</span>';return}doDel()}}
  if($('#e_rst'))$('#e_rst').onclick=async()=>{try{await DB.doc('edits/'+id).delete();goBack()}catch(e){msg('Échec, réessayez.')}};
 }
 
@@ -371,8 +354,8 @@ async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v
 function rankView(per){window.scrollTo(0,0);visit('rank');per=per||'w';const d=today(),K=perKeys(d),f=K[per],log=isLog();
  app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1 class="rh">🏆 Top 5 <select id="rsel" class="rsel" aria-label="Période du classement">${RK.map(([k,l])=>`<option value="${k}"${k==per?' selected':''}>${l}</option>`).join('')}</select></h1>
  <p class="mut">Les 5 meilleurs joueurs de Posologik. 1 point par bonne réponse aux questions du jour, +1 point pour la question bonus.</p>
- <div class="card rcard"><h2 class="rper">${esc(perLabel(per,d))}</h2><div id="rlist"><p class="mut sm">Chargement du classement…</p></div><div id="rme"></div></div>
- ${!log?`<p class="sm mut">Pour participer, <button class="lk" data-a="acct">connecte-toi ou crée ton compte gratuit</button>, puis choisis un pseudo.</p>`:!S.pseudo?`<p class="sm mut"><button class="lk" data-a="setps">😎 Choisis ton pseudo</button> pour apparaître dans le classement.</p>`:''}`;
+ <div class="card rcard"><h2 class="rper">${esc(perLabel(per,d))}</h2><div id="rlist"><p class="mut sm">Chargement du classement…</p><div class="skel sk-rk" aria-hidden="true"><i></i><i></i><i></i></div></div><div id="rme"></div></div>
+ ${log&&unverified()?verifyBox():''}${!log?`<p class="sm mut">Pour participer, <button class="lk" data-a="acct">connecte-toi ou crée ton compte gratuit</button>, puis choisis un pseudo.</p>`:!S.pseudo?`<p class="sm mut"><button class="lk" data-a="setps">😎 Choisis ton pseudo</button> pour apparaître dans le classement.</p>`:''}`;
  app.querySelector('[data-a="home"]').onclick=home;
  $('#rsel').onchange=e=>rankView(e.target.value);
  if(app.querySelector('[data-a="acct"]'))app.querySelector('[data-a="acct"]').onclick=authView;
@@ -384,7 +367,7 @@ function rankView(per){window.scrollTo(0,0);visit('rank');per=per||'w';const d=t
 /* Compte Posologik (connexion facultative, via Firebase) */
 function acctBar(){if(!window.PKAUTH)return '';const u=window.PKAUTH.current();
  return u?`<p class="sm mut" style="margin:0 0 12px">Connecté : <b>${esc(u.email)}</b> · <button class="lk" data-a="logout">Se déconnecter</button></p>`:`<p style="margin:0 0 12px"><button class="btn alt sm2" data-a="acct">👤 Se connecter ou créer mon compte Posologik</button></p>`}
-function authErr(e){const c=(e&&e.code)||'';return c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Adresse ou mot de passe incorrect.':c.includes('email-already-in-use')?'Un compte existe déjà avec cette adresse : connectez-vous.':c.includes('weak-password')?'Mot de passe trop court : 6 caractères minimum.':c.includes('invalid-email')?'Adresse email invalide.':c.includes('popup-closed')?'Fenêtre de connexion fermée.':c.includes('too-many-requests')?'Trop de tentatives : réessayez dans quelques minutes.':'La connexion a échoué. Réessayez.'}
+function authErr(e){const c=(e&&e.code)||'';return c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Adresse ou mot de passe incorrect.':c.includes('email-already-in-use')?'Un compte existe déjà avec cette adresse : connectez-vous.':c.includes('weak-password')||c.includes('password-does-not-meet-requirements')?'Mot de passe trop faible : 8 caractères minimum, avec des lettres et des chiffres.':c.includes('invalid-email')?'Adresse email invalide.':c.includes('popup-closed')?'Fenêtre de connexion fermée.':c.includes('too-many-requests')?'Trop de tentatives : réessayez dans quelques minutes.':'La connexion a échoué. Réessayez.'}
 const BADW=['con','conne','connard','connasse','pute','putain','salope','encule','enculé','merde','bite','couille','nique','niquer','pd','pede','pédé','batard','bâtard','fdp','ntm','nazi','hitler','negro','nègre','sexe','porn','admin','posologik','moderateur','modérateur'];
 function pseudoErr(v){if(v.length<3)return'3 caractères minimum.';if(v.length>16)return'16 caractères maximum.';if(!/^[A-Za-zÀ-ÖØ-öø-ÿ0-9_.-]+$/.test(v))return'Lettres, chiffres, point, tiret et _ uniquement (pas d’espace).';const n=v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[0-9_.-]/g,'');if(BADW.some(w=>{const x=w.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return n==x||(x.length>3&&n.includes(x))}))return'Ce pseudo n’est pas autorisé.';return''}
 function pseudoBox(){return`<div class="card" id="psBox"><h2 style="margin-top:0">😎 Mon pseudo</h2><p class="mut sm" style="margin-top:0">Il s’affiche à côté de ta médaille. Évite ton nom complet.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="psIn" maxlength="16" autocomplete="nickname" placeholder="ex. Potard_du_74" value="${esc(S.pseudo||'')}" style="flex:1;min-width:160px;min-height:44px;border-radius:12px;border:1px solid var(--bd);padding:0 12px;font:inherit;background:var(--card);color:inherit" aria-label="Pseudo"><button class="btn" id="psOk" style="margin:0">Enregistrer</button></div><p class="sm" id="psMsg" role="status" style="margin:8px 0 0"></p></div>`}
@@ -392,46 +375,84 @@ function askPseudo(){const u=window.PKAUTH&&window.PKAUTH.current&&window.PKAUTH
  const w=document.createElement('div');w.className='psm';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Choisis ton pseudo');
  w.innerHTML=`<div class="card"><h2 style="margin-top:0">😎 Nouveau : choisis ton pseudo</h2><p class="mut sm" style="margin-top:0">Il personnalise ton profil Posologik. Évite ton nom complet.</p><input id="psIn" maxlength="16" autocomplete="nickname" placeholder="ex. Potard_du_74" style="width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid var(--bd);padding:0 12px;font:inherit;background:var(--card);color:inherit" aria-label="Pseudo"><p class="sm" id="psMsg" role="status" style="margin:8px 0"></p><div style="display:flex;gap:8px"><button class="btn alt" id="psLater" style="margin:0;flex:1">Plus tard</button><button class="btn" id="psOk" style="margin:0;flex:1">Valider</button></div></div>`;
  document.body.appendChild(w);bindPseudo(()=>{w.remove();try{home()}catch(e){}});$('#psLater').onclick=()=>{try{sessionStorage.setItem('psLater','1')}catch(e){}w.remove()};setTimeout(()=>{const i=$('#psIn');if(i)i.focus()},50)}
+/* Compte créé avec email + mot de passe dont l'adresse n'est pas encore confirmée */
+const unverified=()=>{const u=window.PKAUTH&&window.PKAUTH.current&&window.PKAUTH.current();return !!(u&&u.verified===false)};
+function verifyBox(){return unverified()?`<div class="card vfy"><b>📧 Confirmez votre adresse email</b><p class="sm" style="margin:6px 0">Un lien vous a été envoyé par email. Cliquez dessus pour activer votre pseudo et le classement (pensez à regarder dans les spams).</p><div class="row" style="flex-wrap:wrap"><button class="btn sm2" data-v="done">J’ai cliqué sur le lien</button><button class="btn alt sm2" data-v="send">Renvoyer l’email</button></div><p class="sm" data-v="msg" role="status"></p></div>`:''}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-v]');if(!b||!window.PKAUTH)return;const box=b.closest('.vfy'),m=box&&box.querySelector('[data-v="msg"]'),say=(t,ok)=>{if(m){m.style.color=ok?'var(--ok)':'var(--ko)';m.textContent=t}};
+ if(b.dataset.v=='done'){b.disabled=true;const ok=await window.PKAUTH.refreshVerified();b.disabled=false;if(ok)location.reload();else say('Adresse pas encore confirmée : ouvrez le lien reçu par email, puis réessayez.')}
+ else if(b.dataset.v=='send'){b.disabled=true;try{await window.PKAUTH.sendVerify();say('Email renvoyé. Il peut mettre quelques minutes à arriver.',true)}catch(x){say((x&&x.code||'').includes('too-many')?'Trop de demandes : réessayez dans quelques minutes.':'Envoi impossible pour le moment, réessayez plus tard.')}}});
 const psKey=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 /* Réserve le pseudo pour ce compte. 'pris' = déjà utilisé par un autre ; 'ok' = réservé ; 'hors' = vérification impossible (règles Firebase absentes) */
 async function claimPseudo(v,old){if(!DB||!UID)return'hors';const k=psKey(v);if(!k)return'pris';try{const d=await DB.doc('pseudos/'+k).get();const x=d&&(typeof d.data=='function'?d.data():d);if(x&&x.uid&&x.uid!==UID)return'pris';await DB.doc('pseudos/'+k).set({uid:UID,p:v,t:new Date().toISOString()});if(old&&psKey(old)!==k){try{await DB.doc('pseudos/'+psKey(old)).delete()}catch(e){}}return'ok'}catch(e){return'hors'}}
-function bindPseudo(done){const i=$('#psIn'),b=$('#psOk'),m=$('#psMsg');if(!i)return;const go=()=>{const v=i.value.trim();const e=pseudoErr(v);if(e){m.style.color='var(--ko)';m.textContent=e;return}b.disabled=true;m.style.color='var(--mut)';m.textContent='Vérification…';claimPseudo(v,S.pseudo).then(r=>{b.disabled=false;if(r=='pris'){m.style.color='var(--ko)';m.textContent='Ce pseudo est déjà pris. Essaie une variante, par exemple en ajoutant un chiffre.';return}S.pseudo=v;save();pushRank();try{acctBtn()}catch(x){}m.style.color='var(--ok)';m.textContent='✅ Pseudo enregistré : '+v;if(done)setTimeout(done,600)})};b.onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()}}
+function bindPseudo(done){const i=$('#psIn'),b=$('#psOk'),m=$('#psMsg');if(!i)return;const go=()=>{const v=i.value.trim();const e=pseudoErr(v);if(e){m.style.color='var(--ko)';m.textContent=e;return}b.disabled=true;m.style.color='var(--mut)';m.textContent='Vérification…';claimPseudo(v,S.pseudo).then(r=>{b.disabled=false;if(r=='pris'){m.style.color='var(--ko)';m.textContent='Ce pseudo est déjà pris. Essaie une variante, par exemple en ajoutant un chiffre.';return}S.pseudo=v;save();pushRank();try{acctBtn()}catch(x){}m.style.color='var(--ok)';m.textContent='✅ Pseudo enregistré : '+v+(r=='hors'&&unverified()?'. Confirmez votre adresse email pour apparaître au classement.':'');if(done)setTimeout(done,600)})};b.onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()}}
+/* Vos données (RGPD) : télécharger tout ce qui est enregistré, ou supprimer définitivement le compte. */
+function dataBox(){const pw=window.PKAUTH.usesPassword&&window.PKAUTH.usesPassword();
+ return`<div class="card" id="dataBox"><h2 style="margin-top:0">🔒 Mes données</h2><p class="mut sm" style="margin-top:0">Ce que Posologik enregistre et pourquoi : <a href="/confidentialite.html">politique de confidentialité</a>.</p>
+ <div class="row" style="flex-wrap:wrap"><button class="btn alt sm2" id="dExp">📥 Télécharger mes données</button><button class="btn alt sm2" id="dDel">🗑️ Supprimer mon compte</button></div>
+ <div id="dZone" hidden><p class="sm" style="margin:12px 0 6px"><b>Suppression définitive.</b> Seront effacés : votre compte, votre progression en ligne, votre pseudo, votre place au classement, vos signalements d’erreurs et vos avis, ainsi que la progression enregistrée sur cet appareil. Rien ne pourra être récupéré.</p>
+ ${pw?`<label class="sm">Votre mot de passe, pour confirmer<input id="dPw" type="password" autocomplete="current-password" style="display:block;width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid var(--bd);padding:0 12px;font:inherit;background:var(--card);color:inherit;margin-top:4px"></label>`:`<p class="sm mut" style="margin:0 0 6px">Une fenêtre Google va s’ouvrir pour confirmer qu’il s’agit bien de vous.</p>`}
+ <label class="sm" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="dOk" style="width:22px;height:22px"> Je comprends que la suppression est définitive.</label>
+ <div class="row" style="flex-wrap:wrap"><button class="btn sm2" id="dGo" style="background:var(--ko)">Supprimer définitivement</button><button class="btn alt sm2" id="dNo">Annuler</button></div></div>
+ <p class="sm" id="dMsg" role="status" style="margin:8px 0 0"></p></div>`}
+const docVal=s=>s&&(typeof s.data=='function'?s.data():s);
+async function myCloudData(){const out={};if(!DB||!UID)return out;
+ for(const [k,p] of [['progression','data/users/'+UID+'/progress'],['classement','classement/'+UID],['signalements','errata/'+UID],['avis','avis/'+UID]]){try{const v=docVal(await DB.doc(p).get());if(v)out[k]=k=='progression'&&v.s?Object.assign({},v,{s:JSON.parse(v.s)}):v}catch(e){}}
+ const k=S.pseudo&&psKey(S.pseudo);if(k)try{const v=docVal(await DB.doc('pseudos/'+k).get());if(v&&v.uid==UID)out.pseudo=v}catch(e){}
+ return out}
+async function exportData(){const m=$('#dMsg');m.style.color='var(--mut)';m.textContent='Préparation du fichier…';
+ const d={site:'posologik.fr',exporteLe:new Date().toISOString(),compte:window.PKAUTH.info?window.PKAUTH.info():null,surCetAppareil:JSON.parse(JSON.stringify(S)),enLigne:await myCloudData()};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='posologik-mes-donnees-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ m.style.color='var(--ok)';m.textContent='✅ Fichier téléchargé (format JSON, lisible par un éditeur de texte).'}
+async function wipeCloud(){if(!DB||!UID)return;const keys=new Set();if(S.pseudo)keys.add(psKey(S.pseudo));
+ try{const c=docVal(await DB.doc('classement/'+UID).get());if(c&&c.k)keys.add(c.k)}catch(e){}
+ for(const k of keys)if(k)try{const v=docVal(await DB.doc('pseudos/'+k).get());if(v&&v.uid==UID)await DB.doc('pseudos/'+k).delete()}catch(e){}
+ for(const p of ['classement/'+UID,'errata/'+UID,'avis/'+UID,'data/users/'+UID+'/progress'])try{await DB.doc(p).delete()}catch(e){}}
+function bindData(){if(!$('#dataBox'))return;const m=$('#dMsg'),z=$('#dZone'),say=(t,ok)=>{m.style.color=ok?'var(--ok)':'var(--ko)';m.textContent=t};
+ $('#dExp').onclick=()=>exportData().catch(()=>say('Export impossible pour le moment, réessayez ou écrivez à contact.posologik@gmail.com.'));
+ $('#dDel').onclick=()=>{z.hidden=false;m.textContent=''};$('#dNo').onclick=()=>{z.hidden=true;m.textContent=''};
+ $('#dGo').onclick=async()=>{const pw=$('#dPw')?$('#dPw').value:'';if($('#dPw')&&!pw)return say('Indiquez votre mot de passe.');if(!$('#dOk').checked)return say('Cochez la case pour confirmer.');
+  const b=$('#dGo');b.disabled=true;say('Suppression en cours…',true);m.style.color='var(--mut)';
+  try{CLOUD='off';clearTimeout(cloudT);await window.PKAUTH.deleteAccount(pw,wipeCloud);try{localStorage.removeItem('pharmaj');sessionStorage.removeItem('psLater')}catch(e){}
+   app.innerHTML=`<h1>Compte supprimé</h1><p>Votre compte et vos données Posologik ont été effacés. Merci d’avoir joué avec nous 💚</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=()=>location.reload()}
+  catch(x){b.disabled=false;const c=(x&&x.code)||'';say(c.includes('wrong-password')||c.includes('invalid-credential')?'Mot de passe incorrect.':c.includes('popup')?'La fenêtre de confirmation a été fermée : rien n’a été supprimé.':c.includes('too-many')?'Trop de tentatives : réessayez dans quelques minutes.':'Suppression impossible pour le moment. Réessayez, ou écrivez à contact.posologik@gmail.com.')}}}
 function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
  const cu=window.PKAUTH.current();
  if(cu){app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
  <div class="card"><p style="margin-top:0">Connecté avec <b>${esc(cu.email)}</b>.</p><p class="mut sm">${CLOUD=='ok'?'☁️ Votre progression est sauvegardée sur votre compte et vous suit sur tous vos appareils.':'Votre progression se synchronise avec votre compte.'}</p>
- <button class="btn alt" id="alo">Se déconnecter</button></div>${pseudoBox()}<button class="btn alt" id="atr">🎖️ Mes trophées et grades (${tCount()}/${TR.length} trophées)</button>`;bindPseudo();$('#atr').onclick=trophiesView;
+ <button class="btn alt" id="alo">Se déconnecter</button></div>${verifyBox()}${pseudoBox()}${dataBox()}<button class="btn alt" id="atr">🎖️ Mes trophées et grades (${tCount()}/${TR.length} trophées)</button>`;bindPseudo();bindData();$('#atr').onclick=trophiesView;
  $('#ab').onclick=home;$('#alo').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};return}
  app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
  <p class="mut">Facultatif : il sert à retrouver votre progression (série, semaine, erreurs) sur votre téléphone et votre ordinateur.</p>
  <div class="card edf">
  <button class="btn" id="ag" style="width:100%">Continuer avec Google</button>
+ <p class="sm mut" style="text-align:center;margin:6px 0 0">🔒 Connexion sécurisée par Google : aucun mot de passe à retenir, votre compte est vérifié d’office.</p>
  <p class="mut sm" style="text-align:center;margin:14px 0 4px">ou avec votre adresse email</p>
  <label>Adresse email<input id="ae" type="email" autocomplete="email"></label>
  <label>Mot de passe<input id="ap" type="password" autocomplete="current-password" minlength="6"></label>
+ <p class="mut sm" style="margin:10px 0 6px">📧 En créant un compte par email, vous recevrez un lien pour confirmer votre adresse : il protège votre compte et vos données. Chaque membre du classement est ainsi une vraie personne : pas de faux comptes, des pseudos respectés, une communauté de confiance.</p>
  <p id="am" class="sm" role="status" style="color:var(--ko)"></p>
  <div class="row" style="flex-wrap:wrap"><button class="btn" id="ai">Se connecter</button><button class="btn alt" id="au">Créer mon compte</button></div>
  <p style="margin-top:10px"><button class="lk" id="ar">Mot de passe oublié ?</button></p>
  </div>
- <p class="sm mut">Nous enregistrons uniquement votre adresse email et votre progression dans le quiz. Aucune donnée de santé.</p>`;
+ <p class="sm mut">Nous enregistrons votre adresse email et votre progression dans le quiz, pour synchroniser vos appareils. Aucune donnée de santé, aucune publicité. En créant un compte, vous acceptez les <a href="/mentions-legales.html#cgu">conditions d’utilisation</a> ; détails et droits dans la <a href="/confidentialite.html">politique de confidentialité</a>. Moins de 15 ans : demandez l’accord d’un parent.</p>`;
  const m=t=>$('#am').textContent=t,ok=()=>location.reload();
  $('#ab').onclick=home;
  $('#ag').onclick=async()=>{try{await window.PKAUTH.google();ok()}catch(e){m(authErr(e))}};
  const ev=()=>[$('#ae').value.trim(),$('#ap').value];
  $('#ai').onclick=async()=>{const[e,p]=ev();if(!e||!p)return m('Indiquez votre email et votre mot de passe.');try{await window.PKAUTH.signIn(e,p);ok()}catch(x){m(authErr(x))}};
- $('#au').onclick=async()=>{const[e,p]=ev();if(!e||p.length<6)return m('Indiquez votre email et un mot de passe de 6 caractères minimum.');try{await window.PKAUTH.signUp(e,p);ok()}catch(x){m(authErr(x))}};
+ $('#au').onclick=async()=>{const[e,p]=ev();if(!e||p.length<8)return m('Indiquez votre email et un mot de passe de 8 caractères minimum.');try{await window.PKAUTH.signUp(e,p);ok()}catch(x){m(authErr(x))}};
  $('#ar').onclick=async()=>{const[e]=ev();if(!e)return m('Indiquez d’abord votre adresse email.');try{await window.PKAUTH.reset(e);$('#am').style.color='var(--ok)';m('Un email pour choisir un nouveau mot de passe vient de vous être envoyé.')}catch(x){m(authErr(x))}};
 }
 
 /* Accessibilité */
 const root=document.documentElement;
-const applyA=()=>{S.tlx=(S.tlx||0)|(1<<(S.size-1))|(S.hc?8:0);root.dataset.size=S.size;root.dataset.hc=S.hc;$('#bSize').textContent=['A+','A++','A'][S.size-1];$('#bSize').setAttribute('aria-label','Taille du texte : '+['normale','grande','très grande'][S.size-1]+'. Appuyer pour changer');$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
+const applyA=()=>{S.tlx=(S.tlx||0)|(1<<(S.size-1))|(S.hc?8:0);root.dataset.size=S.size;root.dataset.hc=S.hc;const sg=$('#segSize');sg.style.setProperty('--i',S.size-1);sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==S.size?'true':'false'));$('#bHc').setAttribute('aria-pressed',S.hc?'true':'false')};
 function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=window.PKAUTH.current();b.hidden=false;b.classList.add('ico');b.setAttribute('aria-label',u?'Mon compte':'Se connecter');b.title=u?'Mon compte':'Se connecter';b.innerHTML=u?`<span class="amd">${medal(lvl(S.xp||0),true,22)}</span>`:`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;b.setAttribute('aria-label',u?'Mon compte Posologik ('+u.email+')':'Se connecter ou créer mon compte Posologik');if(u)setTimeout(askPseudo,400)}
 $('#bAcct').onclick=()=>authView();
 document.querySelectorAll('.gohome').forEach(el=>{el.onclick=()=>{$('#menu').hidden=true;home()};el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();home()}}});
 $('#bMenu').onclick=()=>{const m=$('#menu'),o=m.hidden;m.hidden=!o;$('#bMenu').setAttribute('aria-expanded',o)};
 document.addEventListener('click',ev=>{const m=$('#menu');if(!m.hidden&&!m.contains(ev.target)&&ev.target.id!='bMenu'){m.hidden=true;$('#bMenu').setAttribute('aria-expanded',false)}});
-document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>{$('#menu').hidden=true;const k=b.dataset.m;if(k.startsWith('s:')){if(!document.getElementById(k.slice(2)))home();const d=document.getElementById(k.slice(2));if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)}}else if(k=='med')medalsView();else if(k=='tro')trophiesView();else if(k=='err'){if(S.wrong.length)startErrors();else alertMsg('Aucune erreur pour le moment')}else if(k=='seen'){if((S.seen||[]).length)startSeen();else alertMsg('Aucune question vue pour le moment')}else if(k=='avis')avisView();else if(k=='legal')legalView();else if(k=='rank')rankView()});
+document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>{$('#menu').hidden=true;const k=b.dataset.m;if(k.startsWith('s:')){if(!document.getElementById(k.slice(2)))home();const d=document.getElementById(k.slice(2));if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)}}else if(k=='med')medalsView();else if(k=='tro')trophiesView();else if(k=='err'){if(S.wrong.length)startErrors();else alertMsg('Aucune erreur pour le moment')}else if(k=='seen'){if((S.seen||[]).length)startSeen();else alertMsg('Aucune question vue pour le moment')}else if(k=='avis')avisView();else if(k=='legal')legalView();else if(k=='priv')location.href='/confidentialite.html';else if(k=='rank')rankView()});
 /* Partager son score du jour */
 const shareOk=()=>{const X=S.days[today()];return (run.mode=='daily'||run.mode=='review')&&!!(X&&X.done)};
 function shareTxt(){const d=today(),X=S.days[d],st=streak();
@@ -440,6 +461,75 @@ async function shareScore(){const t=shareTxt();
  if(navigator.share){try{await navigator.share({text:t});tGot('share');return}catch(e){if(e&&e.name=='AbortError')return}}
  try{await navigator.clipboard.writeText(t);tGot('share');alertMsg('Score copié : collez-le dans un message.');return}catch(e){}
  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)tGot('share');alertMsg(ok?'Score copié : collez-le dans un message.':'Copie impossible sur cet appareil.')}
+
+/* Inviter un ami : partage natif du lien du site (rien d'autre n'est envoyé) */
+const SITE='https://posologik.fr';
+async function copyOr(t,ok){try{await navigator.clipboard.writeText(t);alertMsg(ok);return}catch(e){}
+ const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let r=false;try{r=document.execCommand('copy')}catch(e){}ta.remove();alertMsg(r?ok:'Copie impossible sur cet appareil.')}
+async function inviteFriend(){const text='Je révise le médicament avec Posologik : 5 questions par jour, gratuit, en 3 minutes. Viens me défier !';
+ if(navigator.share){try{await navigator.share({title:'Posologik',text,url:SITE});return}catch(e){if(e&&e.name=='AbortError')return}}
+ copyOr(text+'\n'+SITE,'Lien copié : collez-le dans un message.')}
+
+/* Partager en story : image 1080x1920 dessinée dans le navigateur, rien n'est envoyé à un serveur */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function capsule(c,x,y,len,ang,a,col){const h=len*.42;c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(ang);rr(c,-len/2,-h/2,len,h,h/2);c.fillStyle='#fff';c.fill();
+ c.save();rr(c,-len/2,-h/2,len,h,h/2);c.clip();c.fillStyle=col;c.fillRect(0,-h/2,len/2,h);c.restore();c.restore()}
+function storyLogo(c,x,y,s){c.save();c.translate(x,y);c.scale(s/48,s/48);
+ c.fillStyle='#fff';c.fill(new Path2D('M10 2h28a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H18l-9 7v-7.3A8 8 0 0 1 2 32V10a8 8 0 0 1 8-8z'));
+ c.translate(24,21);c.rotate(-40*Math.PI/180);c.translate(-24,-21);rr(c,10,15,28,12,6);c.fillStyle='#1557b0';c.fill();
+ c.fillStyle='#34d399';c.fill(new Path2D('M24 15h8a6 6 0 0 1 0 12h-8z'));c.strokeStyle='#cfe0f7';c.lineWidth=2;c.lineCap='round';c.beginPath();c.moveTo(15,19.5);c.lineTo(20,19.5);c.stroke();c.restore()}
+function wrapTxt(c,t,x,y,maxW,lh){const w=t.split(' ');let l='';for(const m of w){const tt=l?l+' '+m:m;if(c.measureText(tt).width>maxW&&l){c.fillText(l,x,y);y+=lh;l=m}else l=tt}if(l)c.fillText(l,x,y);return y+lh}
+async function storyCanvas(){
+ try{await Promise.all(['700 118px Lexend','600 40px Lexend','400 40px "Atkinson Hyperlegible"','700 40px "Atkinson Hyperlegible"'].map(f=>document.fonts.load(f)))}catch(e){}
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const LX='Lexend,system-ui,sans-serif',AT='"Atkinson Hyperlegible",system-ui,sans-serif',GR='#4ade80',NV='#0b2545';
+ c.fillStyle=NV;c.fillRect(0,0,W,H);
+ let g=c.createRadialGradient(918,154,0,918,154,900);g.addColorStop(0,'#1557b0');g.addColorStop(.6,'rgba(21,87,176,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ g=c.createRadialGradient(0,H,0,0,H,800);g.addColorStop(0,'rgba(14,159,110,.4)');g.addColorStop(.6,'rgba(14,159,110,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ [[950,520,150,.6,.16],[110,1840,130,-.5,.14],[1040,1690,90,-.9,.12],[860,80,80,.3,.1]].forEach(p=>capsule(c,p[0],p[1],p[2],p[3],p[4],'#34d399'));
+ storyLogo(c,90,120,110);
+ c.textBaseline='alphabetic';c.fillStyle='#fff';c.font=`700 64px ${LX}`;c.fillText('Poso',230,180);const pw=c.measureText('Poso').width;c.fillStyle=GR;c.fillText('logik',230+pw,180);
+ c.fillStyle='#b9cbe4';c.font=`400 30px ${AT}`;c.fillText('Le bon conseil, à la bonne dose',232,226);
+ const d=today(),X=S.days[d],done=!!(X&&X.done),res=done?(X.res||[]):[],st=streak(),tot=Object.values(S.days).filter(x=>x.done),
+  good=tot.reduce((a,x)=>a+score(x.res),0),pct=tot.length?Math.round(good/(tot.length*5)*100):0,lv=lvl(S.xp||0);
+ const tag=done?'DÉFI DU JOUR':'DÉFI POSOLOGIK';c.font=`700 46px ${LX}`;const tw=c.measureText(tag).width+80;rr(c,90,290,tw,82,41);c.fillStyle=GR;c.fill();c.fillStyle=NV;c.fillText(tag,130,348);
+ c.fillStyle='#fff';c.font=`700 118px ${LX}`;c.fillText('Viens me',86,500);c.fillText('défier sur',86,622);c.fillStyle=GR;c.fillText('Posologik !',86,744);
+ c.fillStyle='#dbe7f7';c.font=`400 44px ${AT}`;c.fillText(done?'Tu fais mieux que moi ?':'Tu tiens la cadence ?',90,830);
+ /* carte blanche */
+ const cy=894,ch=done?586:470;c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=70;c.shadowOffsetY=28;rr(c,90,cy,900,ch,40);c.fillStyle='#fff';c.fill();c.restore();
+ c.fillStyle=NV;c.font=`700 42px ${LX}`;c.fillText(done?'Mon score du jour':'Ma progression',134,cy+80);
+ const chip=done?fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}):(tot.length+' jour'+(tot.length>1?'s':'')+' joué'+(tot.length>1?'s':''));
+ c.font=`700 26px ${AT}`;const cw=c.measureText(chip).width+44;rr(c,946-cw,cy+40,cw,54,27);c.fillStyle='#e8f0fb';c.fill();c.fillStyle='#4a5d78';c.fillText(chip,968-cw,cy+76);
+ let y=cy+130;
+ if(done){const n=Math.max(res.length,5),sz=118,gap=24,x0=134;
+  for(let i=0;i<n;i++){const v=res[i],x=x0+i*(sz+gap);rr(c,x,y,sz,sz,26);c.fillStyle=v===true?'#0e9f6e':v===false?'#c0262d':'#dbe3ee';c.fill();
+   c.strokeStyle='#fff';c.lineWidth=12;c.lineCap='round';c.lineJoin='round';c.beginPath();
+   if(v===true){c.moveTo(x+32,y+62);c.lineTo(x+52,y+82);c.lineTo(x+88,y+40)}else if(v===false){c.moveTo(x+38,y+38);c.lineTo(x+80,y+80);c.moveTo(x+80,y+38);c.lineTo(x+38,y+80)}c.stroke()}
+  y+=sz+40;const sc=score(res),big=sc+'/'+res.length;c.fillStyle=sc==5?'#0e9f6e':NV;c.font=`700 110px ${LX}`;c.fillText(big,134,y+92);const bw=c.measureText(big).width;
+  c.fillStyle='#4a5d78';c.font=`700 34px ${AT}`;c.fillText(sc==5?'Sans faute !':'À toi de faire mieux !',134+bw+36,y+64);y+=126}
+ else{c.fillStyle=NV;c.font=`700 92px ${LX}`;c.fillText(pct+' %',134,y+90);c.fillStyle='#4a5d78';c.font=`400 34px ${AT}`;c.fillText('de bonnes réponses',134,y+140);y+=180}
+ c.strokeStyle='#dbe3ee';c.lineWidth=3;c.beginPath();c.moveTo(134,y);c.lineTo(946,y);c.stroke();y+=30;
+ const stat=(x,big,small,col)=>{c.fillStyle=col;c.font=`700 52px ${LX}`;c.fillText(big,x,y+58);c.fillStyle='#4a5d78';c.font=`400 30px ${AT}`;c.fillText(small,x,y+100)};
+ stat(134,'🔥 '+st,st>1?'jours d’affilée':'jour d’affilée','#c2410c');stat(560,'🏅 Niv. '+(lv+1),LV[lv][1],'#1557b0');
+ /* bas */
+ const by=cy+ch+86;c.fillStyle='#fff';c.font=`700 44px ${AT}`;
+ const who=S.pseudo&&String(S.pseudo).slice(0,16);c.fillText(who?'Défi lancé par '+who:'5 questions par jour sur le médicament',90,by);
+ c.fillStyle='#dbe7f7';c.font=`400 38px ${AT}`;const ey=wrapTxt(c,'Gratuit, sans pub, 3 minutes par jour.',90,by+62,900,50),uy=Math.max(1640,ey+20);
+ c.font=`700 64px ${LX}`;const uw=c.measureText('posologik.fr').width+110;rr(c,(W-uw)/2,uy,uw,112,56);c.fillStyle=GR;c.fill();c.fillStyle=NV;c.textAlign='center';c.fillText('posologik.fr',W/2,uy+78);c.textAlign='left';
+ return cv}
+async function shareStory(){const btns=document.querySelectorAll('[data-a="story"]');btns.forEach(b=>b.disabled=true);
+ let blob,url;try{const cv=await storyCanvas();blob=await new Promise(r=>cv.toBlob(r,'image/png'));url=cv.toDataURL('image/png')}catch(e){alertMsg('Image impossible à créer sur cet appareil.');btns.forEach(b=>b.disabled=false);return}
+ btns.forEach(b=>b.disabled=false);
+ const file=new File([blob],'posologik-defi.png',{type:'image/png'}),canF=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+ const w=document.createElement('div');w.className='psm stm';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Ta story est prête');
+ w.innerHTML=`<div class="card"><h2 style="margin:0 0 4px">📸 Ta story est prête</h2><p class="mut sm" style="margin:0 0 10px">${canF?'Touchez « Partager l’image » puis choisissez Instagram, Snapchat, WhatsApp…':'Enregistrez l’image, puis ajoutez-la à votre story depuis votre galerie.'}</p><img class="stimg" alt="Aperçu de la story : Viens me défier sur Posologik" src="${url}"><div class="row">${canF?'<button class="btn" id="stSh">📤 Partager l’image</button>':''}<a class="btn${canF?' alt':''}" id="stDl" href="${url}" download="posologik-defi.png">⬇️ Enregistrer l’image</a></div><button class="btn alt" id="stX">Fermer</button></div>`;
+ document.body.appendChild(w);const close=()=>w.remove();
+ $('#stX').onclick=close;w.onclick=e=>{if(e.target===w)close()};w.onkeydown=e=>{if(e.key=='Escape')close()};
+ const sb=$('#stSh');if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:'Posologik',text:'Viens me défier sur Posologik ! '+SITE})}catch(e){}};
+ setTimeout(()=>{const f=sb||$('#stDl');if(f)f.focus()},50)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="invite"],[data-a="story"],[data-m="invite"]');if(!b)return;
+ if(b.dataset.m=='invite'){$('#menu').hidden=true;$('#bMenu').setAttribute('aria-expanded',false)}
+ if(b.dataset.a=='story')shareStory();else inviteFriend()});
 
 /* Installer Posologik sur l'écran d'accueil */
 let INST=null;
@@ -461,7 +551,7 @@ function imSection(){const im=S.im;if(!im||!(im.won||[]).length)return '';const 
  <p class="mut sm" style="margin:6px 0">Une immunité protège votre 🔥 série si vous manquez un jour : elle s’utilise toute seule. Elle se gagne en réussissant toutes les questions du quiz du jour, chaque jour du lundi au dimanche. Une seule par mois, deux en réserve au maximum.</p>
  <p class="sm" style="margin:0">${im.won.length} gagnée${im.won.length>1?'s':''}${sv?` · ${sv} jour${sv>1?'s':''} de série sauvé${sv>1?'s':''}`:''}</p></div>`}
 function alertMsg(t){const p=document.createElement('div');p.className='toast';p.textContent=t;document.body.appendChild(p);setTimeout(()=>p.remove(),2200)}
-$('#bSize').onclick=()=>{S.size=S.size%3+1;save();applyA()};
+document.querySelectorAll('#segSize button').forEach(b=>b.onclick=()=>{S.size=+b.dataset.s;save();applyA()});
 $('#bHc').onclick=()=>{S.hc=S.hc?0:1;save();applyA()};
 applyA();
 
@@ -590,7 +680,7 @@ function trophiesView(){window.scrollTo(0,0);S.vis=S.vis||{};if(!S.vis.med){S.vi
  ${sect('👑 Platine',vis('p'))}${sect('🥇 Or',vis('o'))}${sect('🥈 Argent',vis('a'))}${sect('🥉 Bronze',vis('b'))}${sect('🧭 Explorer le site',exp)}${sect('🤫 Trophées cachés',hid)}
  <details class="acc tra"><summary><span>🏅 Mes grades <span class="mut sm">${lv+1}/${LV.length}</span></span></summary><p class="mut sm" style="margin:10px 0 0">Chaque grade se gagne avec l’XP des bonnes réponses.</p>${medalGrid()}</details>${imSection()}`;
  $('#tb').onclick=home}
-document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href]');if(!l)return;const h=l.getAttribute('href')||'';if(/instagram\.com|tiktok\.com/.test(h))visit('social');else if(/a-propos\.html/.test(h))visit('apropos')},true);
+document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href]');if(!l)return;const h=l.getAttribute('href')||'';if(/instagram\.com|tiktok\.com/.test(h))visit('social');else if(/a-propos\.html/.test(h))visit('apropos');else if(/mentions-legales\.html/.test(h))visit('legal')},true);
 /* Easter eggs : 7 touches sur le logo, code Konami */
 {let taps=0,last=0;const lg=$('.top .logo');if(lg)lg.addEventListener('click',()=>{const t=Date.now();taps=t-last<1200?taps+1:1;last=t;if(taps>=7){taps=0;lg.classList.remove('spin');void lg.getBBox();lg.classList.add('spin');if(DATA)tGot('logo')}})}
 {const K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let k=0;

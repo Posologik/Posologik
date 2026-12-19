@@ -69,9 +69,9 @@ ou d'utiliser le pseudo d'un autre. Les règles doivent être déployées **avan
   synchroniser sa progression, mais pas réserver de pseudo ni marquer de points au classement.
   Les comptes Google sont confirmés d'office.
 - **Page** : politique de sécurité du contenu (CSP) dans `index.html` et `a-propos.html` (seuls
-  Firebase, Google Fonts, reCAPTCHA et GoatCounter peuvent être chargés), et refus d'être affiché
+  Firebase, reCAPTCHA et GoatCounter peuvent être chargés ; les polices sont hébergées dans `fonts/`), et refus d'être affiché
   dans le cadre d'un autre site (`js/bridge.js`). Si un nouveau service externe est ajouté, l'ajouter
-  à la CSP.
+  à la CSP **et** à `confidentialite.html` (liste des prestataires, transferts hors UE).
 
 ### App Check (anti-robots)
 
@@ -80,3 +80,14 @@ ou d'utiliser le pseudo d'un autre. Les règles doivent être déployées **avan
 3. Coller la même clé de site dans `APPCHECK_SITE_KEY` de `js/firebase.js` et publier le site.
 4. Attendre quelques jours que les métriques App Check montrent ~100 % de requêtes vérifiées,
    puis seulement **Appliquer** (Enforce) pour Cloud Firestore et Authentication.
+
+## Données personnelles (RGPD)
+
+- Politique : `confidentialite.html` ; mentions légales et conditions d'utilisation : `mentions-legales.html`.
+- « Mon compte » > « Mes données » : export JSON (`exportData()` de `js/app.js`) et suppression du compte
+  (`wipeCloud()` efface `classement`, `errata`, `avis`, `data/users/<uid>/progress` et le pseudo, puis
+  `PKAUTH.deleteAccount()` supprime le compte après reconnexion). Toute nouvelle collection liée à un membre
+  doit être ajoutée à `myCloudData()` et `wipeCloud()`.
+- Statistiques GoatCounter chargées par `js/stats.js`, sauf refus (`skipgc`), Global Privacy Control ou Do Not Track.
+- Activer App Check avec reCAPTCHA envoie des données à Google à chaque visite : mettre à jour la politique
+  de confidentialité avant (et vérifier s'il faut un consentement).

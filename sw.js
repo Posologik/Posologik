@@ -1,7 +1,7 @@
 /* Posologik : fonctionnement hors connexion.
    Réseau d'abord (le site reste toujours à jour), copie locale si la connexion manque. */
-const CACHE='posologik-v1';
-const SHELL=['/','/css/style.css','/js/bridge.js','/js/firebase.js','/js/app.js','/questions.json','/flash.json','/icon-192.png','/favicon.png','/a-propos.html'];
+const CACHE='posologik-v2';
+const SHELL=['/','/css/style.css','/js/bridge.js','/js/firebase.js','/js/app.js','/questions.json','/flash.json','/icon-192.png','/favicon.png','/a-propos.html','/mentions-legales.html','/confidentialite.html','/css/page.css','/js/stats.js','/js/confidentialite.js','/fonts/fonts.css','/fonts/atkinson-hyperlegible-400-latin.woff2','/fonts/atkinson-hyperlegible-700-latin.woff2','/fonts/lexend-var-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);

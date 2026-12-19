@@ -6626,6 +6626,431 @@
    "tip": "Pour une femme susceptible d’avoir des enfants, le topiramate impose de toute façon une contraception hautement efficace.",
    "s": "RCP Epitomax 50 mg (rubrique 4.5)",
    "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69946106/extrait"
+  },
+  {
+   "id": "f191",
+   "c": "Posologie",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "Naproxène sodique 220 mg (Alevetabs) chez l’adulte : quelle dose maximale par jour ?",
+   "o": [
+    "3 comprimés, soit 660 mg par jour",
+    "4 comprimés, soit 880 mg par jour",
+    "6 comprimés, soit 1 320 mg par jour",
+    "2 comprimés, soit 440 mg par jour"
+   ],
+   "w": "Le RCP prévoit 1 comprimé, à renouveler si besoin toutes les 8 à 12 heures (2 comprimés en une prise si la douleur est intense), sans dépasser 3 comprimés, soit 660 mg par jour.",
+   "tip": "Réservé à l’adulte et à l’enfant à partir de 15 ans : rappelez la durée la plus courte possible.",
+   "s": "RCP Alevetabs 220 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62237910/extrait"
+  },
+  {
+   "id": "f192",
+   "c": "Interaction",
+   "th": "AINS et aspirine",
+   "dif": "Moyen",
+   "q": "Naproxène et méthotrexate : à partir de quelle dose de méthotrexate l’association est-elle déconseillée ?",
+   "o": [
+    "Plus de 20 mg par semaine",
+    "Plus de 7,5 mg par semaine",
+    "Plus de 50 mg par semaine",
+    "Jamais, quelle que soit la dose"
+   ],
+   "w": "Le RCP déconseille l’association avec le méthotrexate utilisé à des doses supérieures à 20 mg par semaine, en raison d’une majoration de sa toxicité.",
+   "tip": "Un patient sous méthotrexate qui demande un AINS en automédication doit être orienté vers son médecin.",
+   "s": "RCP Alevetabs 220 mg (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62237910/extrait"
+  },
+  {
+   "id": "f193",
+   "c": "Contre-indication",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "Lequel de ces patients ne doit pas prendre de naproxène ?",
+   "o": [
+    "Un patient ayant déjà eu une hémorragie digestive sous AINS",
+    "Une patiente de 17 ans avec des règles douloureuses",
+    "Un patient qui prend du paracétamol de temps en temps",
+    "Un adulte de 40 ans avec une entorse de cheville"
+   ],
+   "w": "Les antécédents d’hémorragie ou de perforation digestive sous AINS figurent parmi les contre-indications du RCP, avec l’ulcère évolutif et l’insuffisance hépatique, rénale ou cardiaque sévère.",
+   "tip": "Questionnez toujours sur les antécédents d’ulcère ou de saignement digestif avant de délivrer un AINS.",
+   "s": "RCP Alevetabs 220 mg (rubrique 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62237910/extrait"
+  },
+  {
+   "id": "f194",
+   "c": "Effet indésirable",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "Quels sont les effets indésirables les plus fréquents du naproxène ?",
+   "o": [
+    "Digestifs : dyspepsie, nausées, douleurs abdominales",
+    "Une toux sèche",
+    "Une prise de poids",
+    "Une somnolence importante"
+   ],
+   "w": "Le RCP indique que les effets indésirables les plus fréquents sont de nature gastro-intestinale ; plus rarement, des ulcères ou des hémorragies digestives peuvent survenir.",
+   "tip": "Conseillez la prise au cours d’un repas et l’arrêt en cas de douleur gastrique ou de selles noires.",
+   "s": "RCP Alevetabs 220 mg (rubrique 4.8)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62237910/extrait"
+  },
+  {
+   "id": "f195",
+   "c": "Bon usage",
+   "th": "AINS et aspirine",
+   "dif": "Moyen",
+   "q": "Naproxène chez une personne âgée : quel message retenir ?",
+   "o": [
+    "Le risque d’effets indésirables est accru : dose la plus faible, durée la plus courte",
+    "Le naproxène est sans risque particulier après 65 ans",
+    "Il faut doubler la dose car l’effet est moins marqué",
+    "Il faut le prendre uniquement le soir à jeun"
+   ],
+   "w": "Selon le RCP, les sujets âgés présentent un risque accru d’effets indésirables aux AINS, notamment digestifs. On utilise la dose la plus faible pendant la durée la plus courte.",
+   "tip": "Chez la personne âgée, vérifiez aussi les traitements associés (diurétiques, IEC, sartans, anticoagulants).",
+   "s": "RCP Alevetabs 220 mg (rubrique 4.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62237910/extrait"
+  },
+  {
+   "id": "f196",
+   "c": "Posologie",
+   "th": "AINS et aspirine",
+   "dif": "Moyen",
+   "q": "Kétoprofène 100 mg (Profenid) : quelle dose maximale par jour, et comment le prendre ?",
+   "o": [
+    "200 mg par jour, au cours des repas avec un grand verre d’eau",
+    "300 mg par jour, à jeun",
+    "400 mg par jour, au coucher",
+    "100 mg par jour, à jeun le matin"
+   ],
+   "w": "Le RCP fixe la dose maximale à 200 mg par jour, en 1 ou 2 prises, au cours des repas et avec un grand verre d’eau. La dose initiale est réduite chez l’insuffisant rénal et la personne âgée.",
+   "tip": "Rappelez de ne pas associer un autre AINS en automédication (ibuprofène, aspirine à dose antalgique).",
+   "s": "RCP Profenid 100 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66771790/extrait"
+  },
+  {
+   "id": "f197",
+   "c": "Interaction",
+   "th": "AINS et aspirine",
+   "dif": "Moyen",
+   "q": "Patient sous apixaban avec une ordonnance de kétoprofène : quel est le niveau de l’association ?",
+   "o": [
+    "Association déconseillée : risque hémorragique majoré",
+    "Contre-indication absolue",
+    "Simple précaution d’emploi, sans surveillance",
+    "Aucune interaction"
+   ],
+   "w": "Le RCP classe les anticoagulants oraux (warfarine, dabigatran, apixaban, rivaroxaban, édoxaban) parmi les associations déconseillées, en raison d’une majoration du risque hémorragique.",
+   "tip": "Contactez le prescripteur ; si l’association est maintenue, une surveillance clinique étroite s’impose.",
+   "s": "RCP Profenid 100 mg (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66771790/extrait"
+  },
+  {
+   "id": "f198",
+   "c": "Contre-indication",
+   "th": "AINS et aspirine",
+   "dif": "Moyen",
+   "q": "Lequel de ces antécédents contre-indique le kétoprofène ?",
+   "o": [
+    "Une crise d’asthme déclenchée par l’aspirine",
+    "Une allergie à la pénicilline",
+    "Une hypothyroïdie traitée",
+    "Des migraines"
+   ],
+   "w": "Le RCP contre-indique le kétoprofène en cas d’antécédent de réaction allergique au kétoprofène, à l’aspirine ou à un autre AINS, en raison d’un risque de réaction anaphylactique.",
+   "tip": "Demandez systématiquement si un AINS ou l’aspirine a déjà provoqué de l’asthme ou une allergie.",
+   "s": "RCP Profenid 100 mg (rubrique 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66771790/extrait"
+  },
+  {
+   "id": "f199",
+   "c": "Effet indésirable",
+   "th": "AINS et aspirine",
+   "dif": "Moyen",
+   "q": "Kétoprofène par voie orale : quel effet indésirable grave peut survenir à tout moment du traitement ?",
+   "o": [
+    "Une hémorragie ou une perforation digestive",
+    "Une hypoglycémie sévère",
+    "Une rupture tendineuse",
+    "Une torsade de pointes"
+   ],
+   "w": "Le RCP signale un risque d’hémorragie, d’ulcération ou de perforation digestive, parfois fatale, à tout moment du traitement ; il pourrait être plus élevé avec le kétoprofène qu’avec d’autres AINS, surtout à forte dose.",
+   "tip": "Selles noires, vomissements sanglants ou douleur gastrique intense : arrêt et consultation en urgence.",
+   "s": "RCP Profenid 100 mg (rubrique 4.4 et 4.8)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66771790/extrait"
+  },
+  {
+   "id": "f200",
+   "c": "Bon usage",
+   "th": "AINS et aspirine",
+   "dif": "Difficile",
+   "q": "Traitement prolongé par kétoprofène : quelles surveillances le RCP prévoit-il ?",
+   "o": [
+    "Fonction rénale, kaliémie, bilan hépatique et numération sanguine",
+    "Glycémie et HbA1c uniquement",
+    "Un électrocardiogramme chaque mois",
+    "Aucune surveillance particulière"
+   ],
+   "w": "Le RCP recommande, lors d’un traitement prolongé, de surveiller la fonction rénale, la kaliémie, le bilan hépatique et la formule sanguine.",
+   "tip": "Le risque rénal est majoré chez le patient âgé, déshydraté ou sous diurétique, IEC ou sartan.",
+   "s": "RCP Profenid 100 mg (rubrique 4.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66771790/extrait"
+  },
+  {
+   "id": "f201",
+   "c": "Posologie",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "Aspirine 500 mg chez l’adulte : quelle dose maximale par jour, et quel intervalle entre deux prises ?",
+   "o": [
+    "3 g par jour (6 comprimés), au moins 4 heures entre deux prises",
+    "4 g par jour, au moins 2 heures entre deux prises",
+    "6 g par jour, au moins 4 heures entre deux prises",
+    "1 g par jour, une prise toutes les 12 heures"
+   ],
+   "w": "Le RCP prévoit 1 comprimé de 500 mg (2 si la douleur ou la fièvre est intense), prises espacées d’au moins 4 heures, sans dépasser 3 g par jour. Chez le sujet âgé, le maximum est de 2 g par jour.",
+   "tip": "Réservé à l’adulte et à l’enfant à partir de 30 kg (environ 9 à 15 ans).",
+   "s": "RCP Aspirine du Rhône 500 mg, comprimé à croquer (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69029253/extrait"
+  },
+  {
+   "id": "f202",
+   "c": "Interaction",
+   "th": "AINS et aspirine",
+   "dif": "Moyen",
+   "q": "Aspirine à doses anti-inflammatoires (1 g ou plus par prise, ou 3 g ou plus par jour) et anticoagulant oral : quel est le niveau de l’association ?",
+   "o": [
+    "Contre-indiquée",
+    "Simple précaution d’emploi",
+    "Aucune interaction",
+    "Autorisée si l’INR est bien contrôlé"
+   ],
+   "w": "Le RCP contre-indique l’association de l’aspirine à doses anti-inflammatoires avec les anticoagulants oraux, en raison d’une majoration du risque hémorragique.",
+   "tip": "Patient sous anticoagulant avec douleur ou fièvre : orientez vers le paracétamol.",
+   "s": "RCP Aspirine du Rhône 500 mg, comprimé à croquer (rubrique 4.3 et 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69029253/extrait"
+  },
+  {
+   "id": "f203",
+   "c": "Contre-indication",
+   "th": "AINS et aspirine",
+   "dif": "Moyen",
+   "q": "Pourquoi l’Aspirine 500 mg, comprimé à croquer, est-elle contre-indiquée chez l’enfant de moins de 6 ans ?",
+   "o": [
+    "À cause du risque de fausse route",
+    "Parce que le goût est trop amer",
+    "Parce que le dosage est trop faible",
+    "Parce qu’elle contient de la caféine"
+   ],
+   "w": "Le RCP contre-indique cette forme chez l’enfant de moins de 6 ans en raison du risque de fausse route.",
+   "tip": "Pour un jeune enfant, choisissez une forme et un dosage adaptés au poids.",
+   "s": "RCP Aspirine du Rhône 500 mg, comprimé à croquer (rubrique 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69029253/extrait"
+  },
+  {
+   "id": "f204",
+   "c": "Effet indésirable",
+   "th": "AINS et aspirine",
+   "dif": "Difficile",
+   "q": "Après l’arrêt de l’aspirine, combien de temps l’allongement du temps de saignement peut-il persister ?",
+   "o": [
+    "4 à 8 jours",
+    "24 heures",
+    "2 semaines",
+    "1 mois"
+   ],
+   "w": "Le RCP décrit des syndromes hémorragiques (épistaxis, gingivorragies, purpura) avec allongement du temps de saignement, un effet qui persiste 4 à 8 jours après l’arrêt.",
+   "tip": "C’est pourquoi un patient doit signaler toute prise d’aspirine avant un geste chirurgical ou dentaire.",
+   "s": "RCP Aspirine du Rhône 500 mg, comprimé à croquer (rubrique 4.8)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69029253/extrait"
+  },
+  {
+   "id": "f205",
+   "c": "Bon usage",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "Patient qui prend de l’aspirine et doit se faire extraire une dent : quel conseil ?",
+   "o": [
+    "Prévenir le dentiste, car le risque de saignement existe même pour un geste mineur",
+    "Doubler la dose la veille pour éviter la douleur",
+    "Aucun conseil particulier, l’extraction dentaire est sans risque",
+    "Remplacer l’aspirine par de l’ibuprofène"
+   ],
+   "w": "Le RCP précise que le patient doit être prévenu des risques hémorragiques en cas de geste chirurgical, même mineur, comme une extraction dentaire.",
+   "tip": "Ne jamais arrêter de soi-même une aspirine prescrite en prévention cardiovasculaire : c’est au médecin ou au dentiste de décider.",
+   "s": "RCP Aspirine du Rhône 500 mg, comprimé à croquer (rubrique 4.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69029253/extrait"
+  },
+  {
+   "id": "f206",
+   "c": "Posologie",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "Voltarenactigo 1 % gel : combien d’applications par jour, et pendant combien de temps sans avis médical ?",
+   "o": [
+    "2 à 3 fois par jour, pendant 4 jours au maximum",
+    "5 fois par jour, pendant 15 jours",
+    "1 fois par jour, pendant 1 mois",
+    "À volonté, pendant 7 jours"
+   ],
+   "w": "Le RCP prévoit une application locale 2 à 3 fois par jour, pendant 4 jours au maximum. Au-delà, il faut consulter un médecin.",
+   "tip": "Réservé à l’adulte et à l’adolescent à partir de 15 ans.",
+   "s": "RCP Voltarenactigo 1 %, gel (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69207994/extrait"
+  },
+  {
+   "id": "f207",
+   "c": "Interaction",
+   "th": "AINS et aspirine",
+   "dif": "Difficile",
+   "q": "Pourquoi les interactions décrites pour le diclofénac oral sont-elles peu probables avec le gel ?",
+   "o": [
+    "Grâce au faible passage systémique lors d’un usage normal",
+    "Parce que le diclofénac du gel est inactif",
+    "Parce que le gel est détruit par la peau",
+    "Parce que le gel contient un protecteur gastrique"
+   ],
+   "w": "Le RCP explique qu’en raison du faible passage systémique lors d’un usage normal du gel, les interactions signalées avec le diclofénac par voie orale sont peu probables.",
+   "tip": "Le passage augmente si le gel est appliqué sur une grande surface, longtemps ou sur une peau lésée : respectez la posologie.",
+   "s": "RCP Voltarenactigo 1 %, gel (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69207994/extrait"
+  },
+  {
+   "id": "f208",
+   "c": "Contre-indication",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "Dans quelle situation Voltarenactigo 1 % gel est-il contre-indiqué ?",
+   "o": [
+    "Sur une peau lésée",
+    "Pour une entorse de cheville",
+    "Chez un adulte de 70 ans",
+    "Pour une contusion du genou"
+   ],
+   "w": "Le RCP contre-indique le gel sur une peau lésée, ainsi qu’en cas d’hypersensibilité, d’antécédent d’asthme ou d’urticaire liés aux AINS, chez l’enfant de moins de 15 ans et à partir du 6e mois de grossesse.",
+   "tip": "Ne pas appliquer sur une plaie, les muqueuses ou les yeux.",
+   "s": "RCP Voltarenactigo 1 %, gel (rubrique 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69207994/extrait"
+  },
+  {
+   "id": "f209",
+   "c": "Effet indésirable",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "Quels effets indésirables sont fréquents avec le gel de diclofénac ?",
+   "o": [
+    "Des réactions cutanées locales : dermatite, éruption, érythème, prurit",
+    "Un ulcère gastrique",
+    "Une insuffisance rénale",
+    "Des vertiges"
+   ],
+   "w": "Le RCP classe comme fréquents les dermatites, éruptions cutanées, érythèmes, eczéma et prurit. La photosensibilité est très rare.",
+   "tip": "En cas d’éruption cutanée, le traitement doit être arrêté immédiatement.",
+   "s": "RCP Voltarenactigo 1 %, gel (rubrique 4.8)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69207994/extrait"
+  },
+  {
+   "id": "f210",
+   "c": "Bon usage",
+   "th": "AINS et aspirine",
+   "dif": "Moyen",
+   "q": "Gel de diclofénac : quelle utilisation le RCP interdit-il ?",
+   "o": [
+    "L’application sous un pansement occlusif",
+    "L’application 2 fois par jour",
+    "L’utilisation pour une contusion",
+    "L’utilisation chez un adulte de 40 ans"
+   ],
+   "w": "Le RCP précise que ce médicament ne doit pas être utilisé sous pansement occlusif.",
+   "tip": "Rappelez aussi de ne pas l’appliquer sur les muqueuses ni près des yeux.",
+   "s": "RCP Voltarenactigo 1 %, gel (rubrique 4.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69207994/extrait"
+  },
+  {
+   "id": "f211",
+   "c": "Posologie",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "Strefen 8,75 mg (flurbiprofène) : quelle dose maximale et quelle durée de traitement ?",
+   "o": [
+    "5 pastilles par 24 heures, 3 jours au maximum",
+    "8 pastilles par 24 heures, 7 jours au maximum",
+    "3 pastilles par 24 heures, 10 jours au maximum",
+    "10 pastilles par 24 heures, 5 jours au maximum"
+   ],
+   "w": "Le RCP prévoit 1 pastille à renouveler si nécessaire au bout de 3 à 6 heures, sans dépasser 5 pastilles par 24 heures, jusqu’à 3 jours au maximum.",
+   "tip": "Si les symptômes persistent au 3e jour, la prise en charge doit être réévaluée.",
+   "s": "RCP Strefen 8,75 mg, pastille (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65407780/extrait"
+  },
+  {
+   "id": "f212",
+   "c": "Interaction",
+   "th": "AINS et aspirine",
+   "dif": "Difficile",
+   "q": "Strefen chez un patient âgé sous diurétique et IEC : que prévoit le RCP ?",
+   "o": [
+    "Une précaution d’emploi : bien hydrater et surveiller la fonction rénale en début de traitement",
+    "Aucune précaution, la pastille agit seulement localement",
+    "Une contre-indication absolue",
+    "Prendre les pastilles uniquement à jeun"
+   ],
+   "w": "Le RCP classe les diurétiques, IEC et sartans en précaution d’emploi : risque d’insuffisance rénale aiguë chez le malade à risque (sujet âgé ou déshydraté). Il faut hydrater le patient et surveiller la fonction rénale en début de traitement.",
+   "tip": "Le flurbiprofène des pastilles reste un AINS : il a les mêmes interactions que les AINS par voie orale.",
+   "s": "RCP Strefen 8,75 mg, pastille (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65407780/extrait"
+  },
+  {
+   "id": "f213",
+   "c": "Contre-indication",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "À partir de quel âge Strefen 8,75 mg peut-il être utilisé ?",
+   "o": [
+    "Après 12 ans",
+    "Dès 6 ans",
+    "Dès 3 ans",
+    "Uniquement après 18 ans"
+   ],
+   "w": "Le RCP réserve Strefen à l’adulte et à l’enfant de plus de 12 ans ; il est contre-indiqué chez l’enfant de moins de 12 ans.",
+   "tip": "Pour un enfant plus jeune, orientez vers un autre traitement adapté à son âge.",
+   "s": "RCP Strefen 8,75 mg, pastille (rubrique 4.2 et 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65407780/extrait"
+  },
+  {
+   "id": "f214",
+   "c": "Effet indésirable",
+   "th": "AINS et aspirine",
+   "dif": "Moyen",
+   "q": "Quel effet indésirable fréquent est propre à la forme pastille du flurbiprofène ?",
+   "o": [
+    "Une irritation de la gorge, une sensation de brûlure ou de picotement dans la bouche",
+    "Une perte de cheveux",
+    "Une coloration des urines",
+    "Une hypertension sévère dès la première prise"
+   ],
+   "w": "Le RCP classe comme fréquents l’irritation de la gorge, les ulcérations et douleurs buccales, et une sensation de brûlure, de picotement ou de goût métallique dans la bouche.",
+   "tip": "Si une irritation de la bouche apparaît, le traitement doit être interrompu.",
+   "s": "RCP Strefen 8,75 mg, pastille (rubrique 4.8)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65407780/extrait"
+  },
+  {
+   "id": "f215",
+   "c": "Bon usage",
+   "th": "AINS et aspirine",
+   "dif": "Facile",
+   "q": "Comment faut-il prendre une pastille de Strefen ?",
+   "o": [
+    "La sucer lentement, sans la croquer",
+    "L’avaler entière avec un verre d’eau",
+    "La croquer puis boire aussitôt",
+    "La dissoudre dans un verre d’eau"
+   ],
+   "w": "Le RCP précise que les pastilles doivent être sucées lentement sans être croquées.",
+   "tip": "Chaque pastille contient 2,5 g de sucre : à prendre en compte en cas de diabète.",
+   "s": "RCP Strefen 8,75 mg, pastille (rubrique 4.2 et 4.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65407780/extrait"
   }
  ]
 }

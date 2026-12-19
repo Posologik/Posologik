@@ -8,8 +8,8 @@ jobs:
   site:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
@@ -18,10 +18,10 @@ jobs:
   regles-firebase:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
       - run: npm install --no-save firebase-tools @firebase/rules-unit-testing firebase
       - run: npx firebase emulators:exec --only firestore --project demo-posologik "node tests/firestore-rules.test.mjs firestore.rules && node tests/classement-rules.test.mjs firestore.rules"

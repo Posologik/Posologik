@@ -79,6 +79,7 @@
    "w": "Ce sont les patients qui ont besoin d’une dose inférieure à 30 mg, que les gélules (30, 45, 75 mg) ne permettent pas de donner.",
    "tip": "Patient qui ne peut pas avaler ? La gélule peut être ouverte et son contenu mélangé à un peu d’aliment sucré, comme une compote.",
    "s": "ANSM, 27/11/2026",
+   "u": "https://ansm.sante.fr/actualites/tamiflu-6-mg-ml-suspension-buvable-reservez-temporairement-la-prescription-aux-plus-jeunes-enfants",
    "prog": [
     "2026-12-07"
    ]
@@ -99,6 +100,7 @@
    "w": "Recommandation exceptionnelle et temporaire de l’ANSM : mêmes substances actives, en deux médicaments séparés.",
    "tip": "Rassurez le patient : ce remplacement ne change rien à l’efficacité de son traitement. Expliquez bien qu’il prendra désormais 2 unités au lieu d’1.",
    "s": "ANSM, 10/11/2026",
+   "u": "https://ansm.sante.fr/actualites/tensions-sur-lantituberculeux-rifinah-une-recommandation-de-remplacement-temporaire-pour-preserver-la-continuite-des-traitements",
    "prog": [
     "2026-12-07"
    ]
@@ -119,6 +121,7 @@
    "w": "Des préparations magistrales peuvent remplacer les comprimés ; une importation de furosémide est aussi annoncée. Les DROM-COM sont approvisionnés normalement.",
    "tip": "Un diurétique ne s’arrête jamais sans avis médical. Chez l’insuffisant cardiaque, rappelez de surveiller le poids et les œdèmes.",
    "s": "ANSM, 18/11 et 03/12/2026",
+   "u": "https://ansm.sante.fr/actualites/furosemide-20-mg-et-40-mg-nouveau-point-de-situation",
    "prog": [
     "2026-12-07"
    ]
@@ -139,6 +142,7 @@
    "w": "8 cas déclarés entre 2024 et 2026, dont une hospitalisation. Une femme enceinte a pris six fois la dose prescrite d’antimigraineux.",
    "tip": "Si un patient cite « ce que l’IA lui a dit », vérifiez avec lui dans la notice ou la base de données publique des médicaments.",
    "s": "ANSM, 25/11/2026",
+   "u": "https://ansm.sante.fr/actualites/medicaments-et-traitements-attention-les-conseils-dune-ia-peuvent-etre-dangereux",
    "prog": [
     "2026-12-07"
    ]
@@ -159,6 +163,7 @@
    "w": "Les comprimés à 200 mg restent disponibles. La suspension est contingentée en ville ; les DROM-COM ne sont pas concernés par ce contingentement.",
    "tip": "Pour un enfant, voyez avec le prescripteur la forme la plus adaptée avant de changer quoi que ce soit.",
    "s": "ANSM, liste du 19/11/2026",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments",
    "prog": [
     "2026-12-07"
    ]
@@ -179,6 +184,7 @@
    "w": "Le lithium a une marge thérapeutique étroite : tout changement doit être encadré (lithémie). Un stock de dépannage d’urgence existe.",
    "tip": "Rappelez aussi d’éviter les AINS en automédication sous lithium : ils augmentent la lithémie.",
    "s": "ANSM, liste du 19/11/2026",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments",
    "prog": [
     "2026-12-07"
    ]
@@ -199,6 +205,7 @@
    "w": "Une erreur entre les deux dosages fait prendre 10 fois trop, ou 10 fois trop peu.",
    "tip": "Lisez le dosage à voix haute avec le patient au moment de la délivrance.",
    "s": "ANSM, 24/08/2026",
+   "u": "https://ansm.sante.fr/actualites/risque-de-confusion-entre-siklos-100-mg-et-siklos-1000-mg",
    "prog": [
     "2026-12-07"
    ]
@@ -219,6 +226,7 @@
    "w": "L’ANSM a alerté après des erreurs médicamenteuses récentes liées à ce remplacement.",
    "tip": "Délivrez exactement la spécialité prescrite ; en cas d’indisponibilité, contactez le prescripteur.",
    "s": "ANSM, 22/06/2026",
+   "u": "https://ansm.sante.fr/actualites/lansm-alerte-apres-des-erreurs-medicamenteuses-recentes-testosterone-besins-et-androtardyl-et-generique-ne-sont-pas-substituables",
    "prog": [
     "2026-12-07"
    ]
@@ -239,6 +247,7 @@
    "w": "Le risque est très faible ; l’information vise à ce que chaque femme puisse en parler avec son professionnel de santé.",
    "tip": "Conseillez de ne pas arrêter la pilule brutalement sans autre contraception, et d’en parler au médecin ou à la sage-femme.",
    "s": "ANSM, 10/09/2026",
+   "u": "https://ansm.sante.fr/actualites/contraception-a-base-de-desogestrel-et-risque-de-meningiome-questions-reponses",
    "prog": [
     "2026-12-07"
    ]
@@ -259,6 +268,7 @@
    "w": "Le VPC20 remplace l’ancienne stratégie chez le nourrisson et peut être fait en même temps que les autres vaccins de cet âge. La HAS a rendu un avis favorable à son remboursement de 6 semaines à moins de 18 ans.",
    "tip": "Parents inquiets du nombre d’injections ? Rassurez-les : la co-administration avec les autres vaccins du calendrier est possible.",
    "s": "HAS, 28/07 et 06/11/2026",
+   "u": "https://www.has-sante.fr/jcms/p_3601959/fr/revision-de-la-strategie-de-vaccination-contre-les-infections-invasives-a-pneumocoques-place-des-vaccins-a-haute-valence-prevenar-20-chez-les-nourrissons-les-enfants-et-les-adultes-et-capvaxive-chez-les-adultes",
    "prog": [
     "2026-12-07"
    ]
@@ -279,6 +289,7 @@
    "w": "La HAS a révisé toute sa stratégie pour tenir compte des vaccins couvrant plus de sérotypes et de ceux qui circulent en France.",
    "tip": "Profitez d’une vaccination antigrippale pour vérifier le statut pneumocoque des plus de 65 ans.",
    "s": "HAS, 28/07/2026",
+   "u": "https://www.has-sante.fr/jcms/p_3601959/fr/revision-de-la-strategie-de-vaccination-contre-les-infections-invasives-a-pneumocoques-place-des-vaccins-a-haute-valence-prevenar-20-chez-les-nourrissons-les-enfants-et-les-adultes-et-capvaxive-chez-les-adultes",
    "prog": [
     "2026-12-07"
    ]
@@ -299,6 +310,7 @@
    "w": "L’antibiotique est réservé aux situations qui le justifient. La HAS précise aussi qu’une prescription d’anti-inflammatoire ne nécessite pas d’antibiotique « de couverture ».",
    "tip": "Rage de dent au comptoir : antalgique adapté et orientation rapide vers le dentiste, qui traitera la cause.",
    "s": "HAS, 14/09/2026",
+   "u": "https://www.has-sante.fr/jcms/p_4423461/fr/en-soins-dentaires-aussi-les-antibiotiques-ne-sont-pas-automatiques",
    "prog": [
     "2026-12-07"
    ]
@@ -319,6 +331,7 @@
    "w": "L’objectif est de protéger les personnes les plus vulnérables, que les soignants côtoient chaque jour.",
    "tip": "Bon rappel pour l’équipe officinale elle-même : se faire vacciner, c’est aussi protéger les patients fragiles du comptoir.",
    "s": "HAS, 20/07/2026",
+   "u": "https://www.has-sante.fr/jcms/p_4214093/fr/la-has-se-prononce-sur-l-obligation-vaccinale-contre-la-grippe",
    "prog": [
     "2026-12-07"
    ]
@@ -339,6 +352,7 @@
    "w": "L’ANSM a annoncé la remise à disposition normale des stylos Anapen après une période de tension.",
    "tip": "Profitez du renouvellement pour vérifier la date de péremption et rappeler d’avoir toujours deux stylos sur soi.",
    "s": "ANSM, mise à jour du 04/12/2026",
+   "u": "https://ansm.sante.fr/actualites/tensions-dapprovisionnement-en-stylo-dadrenaline-anapen-recommandations-et-disponibilites-des-autres-stylos",
    "prog": [
     "2026-12-07"
    ]

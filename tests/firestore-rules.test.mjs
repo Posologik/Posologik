@@ -6,6 +6,7 @@ const ed=env.authenticatedContext('ED',{email:'contact.posologik@gmail.com',emai
 const edNV=env.authenticatedContext('X',{email:'contact.posologik@gmail.com',email_verified:false}).firestore();
 const a=env.authenticatedContext('A',{email:'a@x.fr',email_verified:true}).firestore();
 const b=env.authenticatedContext('B',{email:'b@x.fr',email_verified:true}).firestore();
+const c=env.authenticatedContext('C',{email:'c@x.fr',email_verified:false}).firestore();
 const anon=env.unauthenticatedContext().firestore();
 let n=0,f=0;const t=async(name,p)=>{try{await p;n++}catch(e){f++;console.log('ÉCHEC',name,e.message.slice(0,150))}};
 const E={c:'Cat',th:'',dif:'1',q:'Q?',o:['a','b'],w:'',tip:'',s:'',u:''};
@@ -44,6 +45,10 @@ await t('vol de pseudo',ko(setDoc(doc(b,'pseudos/potard'),{uid:'B',p:'Potard',t:
 await t('supprime pseudo autrui',ko(deleteDoc(doc(b,'pseudos/potard'))));
 await t('liste pseudos',ko(getDocs(collection(a,'pseudos'))));
 await t('anon lit pseudo',ko(getDoc(doc(anon,'pseudos/potard'))));
+await t('pseudo sans email confirmé',ko(setDoc(doc(c,'pseudos/cecile'),{uid:'C',p:'Cecile',t:'x'})));
+await t('pseudo avec espace ou balise',ko(setDoc(doc(a,'pseudos/xx'),{uid:'A',p:'<b>x</b>',t:'x'})));
+await t('pseudo trop court',ko(setDoc(doc(a,'pseudos/ab'),{uid:'A',p:'ab',t:'x'})));
+await t('pseudo accentué',ok(setDoc(doc(a,'pseudos/elodie'),{uid:'A',p:'Élodie_74',t:'x'})));
 await t('libère son pseudo',ok(deleteDoc(doc(a,'pseudos/potard'))));
 // reste fermé
 await t('collection inconnue',ko(setDoc(doc(a,'autre/x'),{a:1})));

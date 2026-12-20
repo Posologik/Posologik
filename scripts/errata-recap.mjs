@@ -13,7 +13,7 @@ import {fileURLToPath} from 'node:url';
 const API_KEY = 'AIzaSyDTsbMjc21PGgIom4JaeIPuWP4ez8XrHlI'; // clé web publique (déjà dans js/firebase.js)
 const PROJECT = 'posologik-49cea';
 const EMAIL = process.env.PK_ROBOT_EMAIL || 'robot-errata@posologik.fr';
-const PASSWORD = process.env.PK_ROBOT_PASSWORD;
+const PASSWORD = process.env.PK_ROBOT_PASSWORD || process.env.PK_ROBOT_PASSEWORD; // les deux orthographes
 
 const args = process.argv.slice(2);
 const opt = n => { const i = args.indexOf(n); return i >= 0 ? (args[i + 1] || true) : null; };

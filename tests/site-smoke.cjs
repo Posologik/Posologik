@@ -50,6 +50,25 @@ const srv = http.createServer((req, res) => {
     ok(n == 5, '5 questions du jour jouées');
     const saved = await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('pharmaj') || '{}').days || {}; return Object.values(d).map(x => (x.res || []).length); });
     ok(saved.some(x => x >= 1), 'réponses enregistrées sur l’appareil');
+    // Même quiz pour tous : l'historique du joueur ne change pas le tirage, et la semaine suit le planning
+    const flashDu = d => (F.items || []).some(x => x.date == d), toutes = qs.map(q => q.id);
+    const historiques = [{seen: [], wrong: []}, {seen: toutes, wrong: []}, {seen: toutes.filter((_, i) => i % 2), wrong: toutes.filter((_, i) => i % 4 == 1)}];
+    const tirage = async (jour, h) => {
+      const c = await b.newContext(); await c.addInitScript(x => { if (!localStorage.getItem('pharmaj')) localStorage.setItem('pharmaj', x); }, JSON.stringify({days: {}, ...h}));
+      const g = await c.newPage(); await g.clock.setFixedTime(new Date(jour + 'T12:00:00')); await g.goto(URL);
+      await g.getByRole('button', {name: 'Commencer'}).click(); await g.locator('.opt').first().click();
+      const r = await g.evaluate(() => (Object.values(JSON.parse(localStorage.getItem('pharmaj')).days)[0] || {}).ids || []); await c.close(); return r;
+    };
+    let pareil = true, cinq = true, suit = true;
+    for (let i = 0; i < 8; i++) { // les 7 jours du planning, puis un jour hors planning
+      const jour = new Date(Date.parse(Q.lundi) + i * 864e5).toISOString().slice(0, 10), t = [];
+      for (const h of historiques) t.push(await tirage(jour, h));
+      pareil = pareil && t.every(x => x.join() == t[0].join()); cinq = cinq && new Set(t[0]).size == 5;
+      if (i < 7) suit = suit && Q.jours[i].filter(id => !t[0].includes(id)).length <= (flashDu(jour) ? 1 : 0);
+    }
+    ok(pareil, 'même quiz du jour quel que soit l’historique du joueur');
+    ok(cinq, '5 questions différentes chaque jour, même hors planning');
+    ok(suit, 'le quiz du jour suit le planning de la semaine');
     await p.goto(URL + 'a-propos.html'); ok((await p.title()).length > 0, 'page À propos');
   } catch (e) { ok(false, 'parcours : ' + e.message.split('\n')[0]); }
   ok(errs.length == 0, 'aucune erreur JavaScript' + (errs.length ? ' : ' + errs.join(' | ') : ''));

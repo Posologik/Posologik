@@ -1,6 +1,24 @@
 {
- "maj": "2026-12-22",
+ "maj": "2026-12-23",
  "items": [
+  {
+   "id": "x20261223",
+   "date": "2026-12-23",
+   "org": "ANSM",
+   "d": "2026-12-14",
+   "t": "Microval : de la tension à la rupture",
+   "q": "L'ANSM classe désormais Microval (lévonorgestrel, Pfizer) en rupture de stock. Une patiente demande quand elle retrouvera sa pilule : que lui répondre, selon la fiche ANSM du 14 décembre 2026 ?",
+   "o": [
+    "Retour prévu mi-janvier 2027 chez le laboratoire, puis quelques jours à plusieurs semaines avant l'officine",
+    "Retour prévu fin décembre 2026, directement dans toutes les officines",
+    "Seule la boîte de 3 plaquettes manque : la boîte de 1 plaquette reste disponible",
+    "Microval est définitivement arrêté : aucun retour n'est prévu"
+   ],
+   "w": "En tension depuis octobre, Microval est passé en rupture, en ville comme à l'hôpital. La fiche ANSM vise les deux présentations : boîte de 1 plaquette (3400932200672) et boîte de 3 plaquettes (3400932200733). Le retour, d'abord annoncé pour fin décembre 2026, est repoussé à mi-janvier 2027 au niveau du laboratoire ; il faut ensuite compter de quelques jours à plusieurs semaines avant l'arrivée en pharmacie. L'exportation par les grossistes-répartiteurs est interdite. La fiche ne propose pas d'alternative.",
+   "tip": "Changer de pilule relève du prescripteur : orientez la patiente vers son médecin, sa sage-femme ou un centre de santé sexuelle avant la fin de sa plaquette. Rappelez aussi qu'avec Microval, un oubli de plus de 3 heures expose à un risque de grossesse.",
+   "s": "ANSM, disponibilité de Microval, fiche du 14/12/2026 ; conseils : Pharmactu et notice officielle",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/microval-comprime-enrobe-levonorgestrel"
+  },
   {
    "id": "x20261222",
    "date": "2026-12-22",

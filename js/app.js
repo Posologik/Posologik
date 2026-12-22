@@ -33,17 +33,19 @@ let DATA=null,ALL=[],BYID={},CATS=[],run=null,DB=null,UID=null,RECEIVED=null,AVI
 const today=()=>dayN(),wIdx=n=>(fromN(n).getUTCDay()+6)%7;
 const iso=n=>fromN(n).toISOString().slice(0,10);
 const flashId=n=>{const f=DATA.flash||{};return f[iso(n)]||f[iso(n+1)]};
-const pickDay=n=>{const R=rng(n*7919+13),seen=new Set(S.seen||[]),wrong=new Set(S.wrong||[]),reussie=id=>seen.has(id)&&!wrong.has(id),fl=flashId(n),hasF=!!(fl&&BYID[fl]&&!reussie(fl));
- /* Actus déjà réussies par le joueur : on ne les repropose pas (s'il n'en reste aucune, la journée n'a pas d'actu) */
- let actus=(DATA.jours[wIdx(n)]||[]).filter(id=>BYID[id]&&BYID[id].c=='Actualité'&&!reussie(id));if(hasF)actus=[fl].concat(actus.filter(x=>x!=fl));
- const nA=Math.min(actus.length,R()<.5?1:2);actus=actus.slice(0,nA);
- const used=new Set(actus),pool=ALL.filter(q=>q.c!='Actualité'&&!q.flash&&!q.yn&&Array.isArray(q.o)),isP=q=>q.c=='Posologie';
- const pref=a=>{a=a.filter(q=>!used.has(q.id));const f=a.filter(q=>!seen.has(q.id));return shuffle(f.length?f:a,R)};
- const nP=Math.min(1+Math.floor(R()*3),5-actus.length);const pos=pref(pool.filter(isP)).slice(0,nP).map(q=>q.id);pos.forEach(i=>used.add(i));
- const rest=[],keys=new Set(),oth=pref(pool.filter(q=>!isP(q)));
- for(const q of oth){if(rest.length>=5-actus.length-pos.length)break;const k=q.th||q.c;if(keys.has(k))continue;keys.add(k);rest.push(q.id);used.add(q.id)}
- for(const q of oth){if(rest.length>=5-actus.length-pos.length)break;if(!used.has(q.id)){rest.push(q.id);used.add(q.id)}}
- return shuffle(actus.concat(pos,rest),R)};const dayQs=n=>{const X=S.days[n];const ids=(X&&X.ids)?X.ids:pickDay(n);return ids.map(id=>BYID[id]).filter(Boolean)};
+/* Même quiz du jour pour tous les joueurs : le tirage ne dépend que de la date et du planning, jamais de l'historique (S). */
+const pickDay=n=>{const R=rng(n*7919+13),planifie=iso(n-wIdx(n))==DATA.lundi,fl=(DATA.flash||{})[iso(n)];
+ /* Semaine en cours : les 5 questions du planning. L'Actu-Flash datée du jour remplace la 2e actualité. */
+ let ids=planifie?[...new Set(DATA.jours[wIdx(n)]||[])].filter(id=>BYID[id]):[];
+ if(fl&&BYID[fl]&&!ids.includes(fl)){const act=ids.filter(id=>BYID[id].c=='Actualité');if(act.length>1)ids=ids.filter(id=>id!=act[act.length-1]);ids=[fl].concat(ids)}
+ ids=ids.slice(0,5);
+ /* Hors planning, ou question supprimée : on complète avec un tirage commun, sans piocher dans la semaine programmée. */
+ const prevues=new Set((DATA.jours||[]).flat()),libres=shuffle(ALL.filter(q=>q.c!='Actualité'&&!q.flash&&!q.yn&&Array.isArray(q.o)&&!prevues.has(q.id)),R),cle=q=>q.th||q.c,themes=new Set(ids.map(id=>cle(BYID[id])));
+ const ajoute=q=>{if(q&&ids.length<5&&!ids.includes(q.id)){ids.push(q.id);themes.add(cle(q))}};
+ if(!ids.some(id=>BYID[id].c=='Posologie'))ajoute(libres.find(q=>q.c=='Posologie'));
+ libres.forEach(q=>{if(!themes.has(cle(q)))ajoute(q)});libres.forEach(ajoute);
+ return shuffle(ids,R)};
+const dayQs=n=>{const X=S.days[n];const ids=(X&&X.ids)?X.ids:pickDay(n);return ids.map(id=>BYID[id]).filter(Boolean)};
 const optsFor=(q,seed)=>q.yn?[{t:'✅ Oui, sans ordonnance',ok:q.ans},{t:'📝 Non, ordonnance obligatoire',ok:!q.ans}]:shuffle(q.o.map((t,i)=>({t,ok:i==0})),rng(seed));
 const good=q=>q.yn?(q.ans?'Oui, délivrable sans ordonnance':'Non, ordonnance obligatoire'):q.o[0];
 const bonusQ=n=>BYID[(DATA.bonus||[])[wIdx(n)]];

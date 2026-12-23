@@ -111,6 +111,28 @@ const srv = http.createServer((req, res) => {
     const rg = await pr.locator('.rank li').evaluateAll(x => x.map(l => l.querySelector('.rpos').getAttribute('aria-label') + ' ' + l.querySelector('.rname b').textContent));
     ok(rg.join() == '1er Zoe,2e ex æquo Ana,2e ex æquo Ben,4e Cam,5e Dan,6e Eve,7e Fay,8e Gus,9e Hal,10e ex æquo Ida,10e ex æquo Jo,10e ex æquo Kim', 'classement : top 10, ex æquo au même rang et tous affichés');
     await pr.close();
+    // Compte dont l'email n'est pas confirmé : prévenu dès l'accueil ; une fois confirmé, ses jours joués sont rattrapés
+    for (const confirme of [false, true]) {
+      const pv = await b.newPage(); pv.on('pageerror', e => errs.push(e.message));
+      await pv.addInitScript(() => { const n = new Date(), d = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5), j = (k, bonus) => ({done: true, res: [0,1,2,3,4].map(i => i < k), picks: [], bonus});
+        localStorage.setItem('pharmaj', JSON.stringify({days: {[d-2]: j(3, false), [d-1]: j(4, true), [d]: j(4, true)}, wrong: [], seen: [], flags: [], pseudo: 'Essai', t: 1})); });
+      await pv.route('**/js/firebase.js', r => r.fulfill({contentType: 'text/javascript', body: `
+        const V = ${confirme}, B = {}; window.ECRITS = [];
+        window.PKAUTH = {current: () => ({email: 'essai@exemple.fr', verified: V}), sendVerify: async () => { window.ENVOIS = (window.ENVOIS || 0) + 1; }, refreshVerified: async () => false};
+        window.__pkfb({use: n => n=='db' ? {collection:()=>({onSnapshot(){}}), top:async()=>[], doc:p=>({get:async()=>B[p]?{data:()=>B[p]}:null, delete:async()=>{}, set:async v=>{if(!V&&/^(pseudos|classement)/.test(p))throw Error('refus');B[p]=v;if(p.startsWith('classement'))ECRITS.push(v.jp)}})} : {id:async()=>'moi',canEdit:async()=>false}});`}));
+      await pv.goto(URL); await pv.getByText('Connecté :').waitFor({timeout: 10000}); await pv.waitForTimeout(1000);
+      const boite = await pv.locator('#app .vfy').count(), fenetre = await pv.locator('.psm .vfy').count(), ecrits = (await pv.evaluate(() => window.ECRITS)).join();
+      ok(confirme ? boite == 0 && fenetre == 0 && ecrits == '3,5,5' : boite == 1 && fenetre == 1 && ecrits == '', confirme ? 'email confirmé : les jours déjà joués sont rattrapés au classement' : 'email non confirmé : fenêtre à la connexion et rappel sur l’accueil');
+      if (!confirme) {
+        if (process.env.APERCU) { await pv.setViewportSize({width: 390, height: 844}); await pv.waitForTimeout(6000); await pv.screenshot({path: process.env.APERCU}); }
+        await pv.locator('.psm [data-v="send"]').click(); await pv.locator('.psm [data-v="msg"]', {hasText: 'Email envoyé'}).waitFor({timeout: 5000});
+        await pv.locator('.psm [data-v="done"]').click(); await pv.locator('.psm [data-v="msg"]', {hasText: 'pas encore confirmée'}).waitFor({timeout: 5000});
+        ok(await pv.evaluate(() => window.ENVOIS) == 1, 'fenêtre : le lien est envoyé une fois');
+        await pv.locator('#vfLater').click(); await pv.reload(); await pv.getByText('Connecté :').waitFor({timeout: 10000}); await pv.waitForTimeout(1000);
+        ok(await pv.locator('.psm').count() == 0, 'fenêtre : « Plus tard » la ferme jusqu’à la prochaine visite');
+      }
+      await pv.close();
+    }
   } catch (e) { ok(false, 'parcours : ' + e.message.split('\n')[0]); }
   ok(errs.length == 0, 'aucune erreur JavaScript' + (errs.length ? ' : ' + errs.join(' | ') : ''));
   await b.close(); srv.close();

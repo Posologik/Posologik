@@ -1519,14 +1519,14 @@
   {
    "id": "m39",
    "c": "Stupéfiants",
-   "q": "Péthidine injectable : durée maximale de prescription ?",
+   "q": "Péthidine injectable (Péthidine Renaudin 50 mg/ml) : durée maximale de prescription ?",
    "o": [
     "7 jours",
     "14 jours",
     "28 jours",
     "12 semaines"
    ],
-   "w": "La péthidine injectable fait partie des stupéfiants limités à 7 jours.",
+   "w": "La péthidine est un opioïde réservé aux douleurs intenses ou rebelles aux antalgiques plus faibles. Sa forme injectable fait partie des stupéfiants limités à 7 jours.",
    "s": "ANSM – Durées maximales de prescription des stupéfiants",
    "th": "Stupéfiants – par molécule",
    "dif": "Difficile",
@@ -5733,14 +5733,14 @@
    "c": "Contre-indication",
    "th": "Rhume et toux",
    "dif": "Facile",
-   "q": "Sirop mucolytique à la carbocistéine pour un enfant qui tousse : à partir de quel âge ?",
+   "q": "Sirop mucolytique à la carbocistéine 2 % enfants pour un enfant qui tousse : à partir de quel âge ?",
    "o": [
     "À partir de 2 ans : contre-indiqué chez le nourrisson",
     "Dès la naissance : la dose est adaptée au poids",
     "À partir de 6 mois : contre-indiqué avant cet âge",
     "À partir de 12 ans uniquement"
    ],
-   "w": "Les mucolytiques comme la carbocistéine sont contre-indiqués chez le nourrisson de moins de 2 ans : ils peuvent aggraver l’encombrement bronchique, car le nourrisson n’arrive pas à expectorer.",
+   "w": "Les mucolytiques comme la carbocistéine sont contre-indiqués chez le nourrisson de moins de 2 ans : ils peuvent aggraver l’encombrement bronchique, car le nourrisson n’arrive pas à expectorer. Avec le sirop à 2 % : 200 mg par jour de 2 à 5 ans (5 mL, 2 fois par jour), puis 300 mg par jour après 5 ans (5 mL, 3 fois par jour).",
    "tip": "Chez le nourrisson qui tousse, misez sur les lavages de nez au sérum physiologique et une bonne hydratation.",
    "s": "RCP Broncathiol Enfants (rubrique 4.3)",
    "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69555470/extrait"
@@ -5791,7 +5791,7 @@
     "Aucune interaction : la simvastatine peut être augmentée jusqu’à 80 mg par jour si besoin",
     "Prendre la simvastatine le matin et l’amiodarone le soir suffit"
    ],
-   "w": "L’amiodarone augmente les concentrations de simvastatine et donc le risque de rhabdomyolyse, de façon dose-dépendante. Le thésaurus de l’ANSM classe l’association en précaution d’emploi : ne pas dépasser 20 mg par jour de simvastatine, ou utiliser une statine non concernée.",
+   "w": "L’amiodarone diminue le métabolisme de la simvastatine par le foie : la statine s’accumule, et le risque de rhabdomyolyse augmente avec la dose. Le thésaurus de l’ANSM classe l’association en précaution d’emploi : ne pas dépasser 20 mg par jour de simvastatine, ou utiliser une statine non concernée.",
    "tip": "Rappelez au patient de signaler toute douleur ou faiblesse musculaire inexpliquée.",
    "s": "ANSM, thésaurus des interactions médicamenteuses (septembre 2023)",
    "u": "https://ansm.sante.fr/uploads/2023/09/15/20230915-thesaurus-interactions-medicamenteuses-septembre-2023.pdf"
@@ -5838,14 +5838,14 @@
    "c": "Posologie",
    "th": "Antiparasitaires",
    "dif": "Facile",
-   "q": "Oxyures chez un enfant : comment prendre le flubendazole (Fluvermal 100 mg) ?",
+   "q": "Oxyures chez un enfant qui sait avaler un comprimé : comment prendre le flubendazole (Fluvermal 100 mg, comprimé) ?",
    "o": [
     "1 comprimé en prise unique, à renouveler 15 à 20 jours plus tard",
     "1 comprimé par jour pendant 3 jours, sans renouvellement",
     "1 comprimé matin et soir pendant une semaine",
     "Une seule prise, jamais renouvelée"
    ],
-   "w": "Dans l’oxyurose, le RCP prévoit 100 mg en prise unique, à renouveler 15 à 20 jours après pour éviter l’auto-infestation et la réinfestation.",
+   "w": "Dans l’oxyurose, le RCP prévoit 100 mg en prise unique, à renouveler 15 à 20 jours après pour éviter l’auto-infestation et la réinfestation. Si l’enfant ne peut pas avaler le comprimé, il existe une suspension buvable à 2 % : 1 cuillère-mesure en prise unique, à renouveler de la même façon.",
    "tip": "Traitez toute la famille, coupez les ongles court et lavez les mains souvent : les œufs se transmettent par les doigts.",
    "s": "RCP Fluvermal (rubrique 4.2)",
    "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60968336/extrait"
@@ -6555,7 +6555,7 @@
    "c": "Interaction",
    "th": "Valproate et topiramate",
    "dif": "Difficile",
-   "q": "Patient épileptique sous valproate hospitalisé et traité par un carbapénème (méropénème…). Quel risque ?",
+   "q": "Un patient épileptique sous valproate est hospitalisé et reçoit un carbapénème (méropénème…). Quel risque ?",
    "o": [
     "Une chute rapide de la valproatémie, avec un risque de crises convulsives",
     "Un surdosage en valproate, avec un risque de somnolence et de confusion",
@@ -6664,7 +6664,7 @@
     "6 comprimés, soit 1 320 mg par jour",
     "2 comprimés, soit 440 mg par jour"
    ],
-   "w": "Le RCP prévoit 1 comprimé, à renouveler si besoin toutes les 8 à 12 heures (2 comprimés en une prise si la douleur est intense), sans dépasser 3 comprimés, soit 660 mg par jour.",
+   "w": "Le RCP prévoit 1 comprimé, à renouveler si besoin toutes les 8 à 12 heures (2 comprimés en une prise si la douleur est intense), sans dépasser 3 comprimés, soit 660 mg par jour. Ne pas confondre avec le naproxène sodique 550 mg (Apranax), qui peut aller jusqu’à 1 100 mg par jour.",
    "tip": "Réservé à l’adulte et à l’enfant à partir de 15 ans : rappelez la durée la plus courte possible.",
    "s": "RCP Alevetabs 220 mg (rubrique 4.2)",
    "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62237910/extrait"

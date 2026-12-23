@@ -261,3 +261,7 @@ h1[tabindex="-1"]:focus,#qt:focus{outline:none}
 .btn.hold.holding::before{transform:none;transition:transform 1.2s linear}
 .btn.hold span{position:relative}
 @media (prefers-reduced-motion:reduce){.btn.busy::after{animation:spin 1.6s linear infinite!important}.btn,.opt,.tile,.cats button,.chips button,.tb,.sw i,.segi{transform:none!important}.sw[aria-pressed=true] i{transform:translateX(20px)!important}.segi{transform:translateX(calc(var(--i,0)*100%))!important}.skel i{background:var(--bd)}}
+
+/* Je délivre ? */
+.dlo{margin:14px 0;padding:0;overflow:hidden}.dlo .dlt{display:block;padding:10px 18px;font-size:.92em;background:var(--bb);border-bottom:1px solid var(--bd)}.dlo p{margin:0;padding:16px 18px;font-size:1.1em;outline:0}
+.dlr{margin:6px 0 0;padding-left:20px}.dlr li{margin:4px 0}.dll{margin:0;padding:0;list-style:none}.dll li{padding:10px 0;border-top:1px solid var(--bd)}.dll li:first-child{border:0}.dll .sm,.dlm .sm{display:block}.dlm{margin:10px 0}select.fin{margin-top:10px;min-height:48px;color:var(--ink)}

@@ -19,6 +19,14 @@ ok(dup.length == 0, 'identifiants uniques' + (dup.length ? ' : ' + dup.join(', '
 const flashBad = (F.items || []).filter(x => !x.id || !x.date || !Array.isArray(x.o));
 ok(flashBad.length == 0, `flash.json : ${(F.items || []).length} actus valides`);
 
+// « Je délivre ? » : listes officielles lisibles, cas complets et parties équilibrées
+const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'delivrance.json'), 'utf8')), PK = require(path.join(ROOT, 'js/delivre.js'));
+const cas = [...D.cas, ...D.l.flatMap(PK.casDe)];
+ok(D.l.length > 400 && cas.length > 900, `delivrance.json : ${D.l.length} règles, ${cas.length} cas (relevé du ${D.date})`);
+const casBad = cas.filter(c => !c.q || !c.faut || !c.w || !c.tip || !c.m || typeof c.ans != 'boolean' || !/^https:\/\/(www\.meddispar\.fr|base-donnees-publique\.medicaments\.gouv\.fr)\//.test(c.u) || /undefined|null|NaN/.test(JSON.stringify(c)));
+ok(casBad.length == 0, 'cas « Je délivre ? » complets, avec leur source officielle' + (casBad.length ? ' : ' + casBad.slice(0, 3).map(c => c.q).join(' | ') : ''));
+ok(PK.CATS.every(([k]) => { for (let i = 0; i < 50; i++) { const t = PK.tirer(D.l, D.cas, k); if (t.length != 10 || t.filter(c => c.ans).length != 5 || new Set(t.map(c => c.m)).size != 10) return false; } return true; }), 'parties de 10 cas : autant de oui que de non, jamais deux fois le même médicament');
+
 // 2. Parcours dans un vrai navigateur
 const srv = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
@@ -83,6 +91,16 @@ const srv = http.createServer((req, res) => {
     await p.locator('.fin .cta').click();
     await p.getByRole('heading', {name: 'Réservé aux membres'}).waitFor({timeout: 10000});
     ok(!p.url().includes('#'), 'entraînement sur un thème sans compte : compte gratuit proposé');
+    // Je délivre ? : réservé aux membres, puis une partie complète et les listes avec un compte simulé
+    await p.goto(URL + 'a-propos.html'); await p.goto(URL); await p.locator('#acc-dl summary').click(); await p.locator('[data-dl="securisee"]').click();
+    ok(await p.getByRole('heading', {name: 'Réservé aux membres'}).isVisible(), '« Je délivre ? » sans compte : compte gratuit proposé');
+    await p.goto(URL); await p.locator('#acc-dl summary').click();
+    await p.evaluate(() => { window.PKAUTH = Object.assign({}, window.PKAUTH, {current: () => ({uid: 'essai'})}); });
+    await p.locator('[data-dl="exception"]').click();
+    for (let i = 0; i < 10; i++) { await p.locator('.opt').nth(i % 2).click(); await p.locator('#nx').click(); }
+    ok(await p.locator('.dll li').count() == 10, '« Je délivre ? » : partie de 10 cas jouée, bilan affiché');
+    await p.locator('#dlL').click(); await p.locator('#dlC').fill('pregabaline');
+    ok(/Ordonnance sécurisée/.test(await p.locator('#dlO').innerText()), 'listes complètes : recherche d’un médicament');
   } catch (e) { ok(false, 'parcours : ' + e.message.split('\n')[0]); }
   ok(errs.length == 0, 'aucune erreur JavaScript' + (errs.length ? ' : ' + errs.join(' | ') : ''));
   await b.close(); srv.close();

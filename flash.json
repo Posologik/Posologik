@@ -2,6 +2,24 @@
  "maj": "2026-12-23",
  "items": [
   {
+   "id": "x20261224",
+   "date": "2026-12-24",
+   "org": "ANSM",
+   "d": "2026-12-22",
+   "t": "Fluoxétine 20 mg : les initiations peuvent reprendre",
+   "q": "Un adulte se présente avec une première ordonnance de fluoxétine 20 mg. Que dit l'ANSM depuis son point du 22 décembre 2026 ?",
+   "o": [
+    "La restriction est levée : un traitement peut de nouveau être débuté chez l'adulte, même si les stocks se reconstituent encore",
+    "La restriction est maintenue : les nouveaux traitements restent réservés aux enfants dès 8 ans et aux adolescents déprimés",
+    "La restriction est inversée : les nouveaux traitements sont désormais réservés aux adultes, le temps que les stocks remontent",
+    "La restriction est levée pour les comprimés dispersibles seulement : les gélules restent réservées aux patients déjà traités"
+   ],
+   "w": "Pendant la tension, qui durait depuis début septembre, l'ANSM demandait de réserver les débuts de traitement aux épisodes dépressifs de l'enfant à partir de 8 ans et de l'adolescent. Cette demande est levée le 22 décembre 2026. Les laboratoires remettent à disposition les spécialités à 20 mg, gélules et comprimés dispersibles sécables, mais il faut compter de quelques jours à plusieurs semaines avant que toutes les pharmacies soient réapprovisionnées. L'ANSM attend un retour à la normale dans les prochaines semaines.",
+   "tip": "Si votre grossiste n'est pas encore livré, vérifiez les autres laboratoires avant de renvoyer le patient. Un patient passé à un autre antidépresseur pendant la tension ne revient pas à la fluoxétine de lui-même : c'est au prescripteur d'en décider.",
+   "s": "ANSM, point de situation sur la fluoxétine 20 mg et fiche de disponibilité, mis à jour le 22/12/2026",
+   "u": "https://ansm.sante.fr/actualites/point-de-situation-sur-les-tensions-en-fluoxetine-20-mg"
+  },
+  {
    "id": "x20261223",
    "date": "2026-12-23",
    "org": "ANSM",

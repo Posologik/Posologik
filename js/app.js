@@ -32,7 +32,8 @@ function cloudMsg(){return CLOUD=='ok'?'☁️ Progression sauvegardée sur votr
 let DATA=null,ALL=[],BYID={},CATS=[],run=null,DB=null,UID=null,RECEIVED=null,AVIS=null,BASE=[],EDITS={},CANEDIT=false;
 const today=()=>dayN(),wIdx=n=>(fromN(n).getUTCDay()+6)%7;
 const iso=n=>fromN(n).toISOString().slice(0,10);
-const flashId=n=>{const f=DATA.flash||{};return f[iso(n)]||f[iso(n+1)]};
+/* L'Actu-Flash du jour (à défaut celle du lendemain). Les jours sans nouveauté, on garde la plus récente des 7 derniers jours pour que le bandeau ne disparaisse pas. */
+const flashId=n=>{const f=DATA.flash||{};if(f[iso(n)]||f[iso(n+1)])return f[iso(n)]||f[iso(n+1)];for(let k=1;k<=7;k++)if(f[iso(n-k)])return f[iso(n-k)]};
 /* Même quiz du jour pour tous les joueurs : le tirage ne dépend que de la date et du planning, jamais de l'historique (S). */
 const pickDay=n=>{const R=rng(n*7919+13),planifie=iso(n-wIdx(n))==DATA.lundi,fl=(DATA.flash||{})[iso(n)];
  /* Semaine en cours : les 5 questions du planning. L'Actu-Flash datée du jour remplace la 2e actualité. */

@@ -79,7 +79,7 @@ Une PR en rouge ne doit pas être publiée. En local : `npm install --no-save pl
 - **Identification** : à la création d'un compte email + mot de passe (8 caractères minimum), un lien
   de confirmation est envoyé. Tant que l'adresse n'est pas confirmée, le compte peut jouer et
   synchroniser sa progression, mais pas réserver de pseudo ni marquer de points au classement.
-  Les comptes Google sont confirmés d'office.
+  Une fenêtre le rappelle à chaque visite. Les comptes Google sont confirmés d'office.
 - **Page** : politique de sécurité du contenu (CSP) dans `index.html` et `a-propos.html` (seuls
   Firebase, reCAPTCHA et GoatCounter peuvent être chargés ; les polices sont hébergées dans `fonts/`), et refus d'être affiché
   dans le cadre d'un autre site (`js/bridge.js`). Si un nouveau service externe est ajouté, l'ajouter

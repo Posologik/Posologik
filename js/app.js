@@ -147,7 +147,7 @@ function home(){try{acctBtn()}catch(e){}
  ${tot.length?`<div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>`:''}
  <div class="row shr">${tot.length?'<button class="btn alt" data-a="story">📸 Partager en story</button>':''}<button class="btn alt" data-a="invite">👋 Inviter un ami</button></div>
  ${instCard(done)}
- ${rankOn()?`<button class="tile rk" data-a="rank"><span class="ic">🏆</span><span><b>Classement des meilleurs joueurs</b><span class="s">Top 5 de la semaine, du mois, du trimestre, du semestre et de l’année</span></span></button>`:''}
+ ${rankOn()?`<button class="tile rk" data-a="rank"><span class="ic">🏆</span><span><b>Classement des meilleurs joueurs</b><span class="s">Top 10 de la semaine, du mois, du trimestre, du semestre et de l’année</span></span></button>`:''}
  <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
  ${CANEDIT?`<div class="card edcard"><b>✏️ Espace éditeurs</b><p class="mut sm" style="margin:4px 0 8px">${ALL.filter(q=>Array.isArray(q.o)&&!q.flash).length} questions · ${Object.keys(EDITS).length} modification(s) en ligne. Vos changements sont visibles aussitôt sur le site.</p><button class="btn" data-a="bank">Gérer les questions</button></div>`:''}
  <details class="acc" id="acc-wk"><summary>📅 Ma semaine</summary><div class="card"><div class="week">${wk}</div><div class="legend"><span><i style="background:var(--ok)"></i>5/5</span><span><i style="background:var(--or)"></i>presque (1 à 4)</span><span><i style="background:var(--ko)"></i>0/5</span></div><p class="mut sm" style="margin:10px 0 0">Questions de la semaine ${esc(DATA.semaine)}, mises à jour le ${fdate(DATA.maj)}. Touchez un jour déjà joué pour refaire ses questions.</p></div></details>
@@ -371,7 +371,8 @@ function editView(id,back){window.scrollTo(0,0);const q=id?BYID[id]:null;const i
 }
 
 
-/* Classement des meilleurs joueurs (top 5 semaine, mois, trimestre, semestre, année).
+/* Classement des meilleurs joueurs (top 10 semaine, mois, trimestre, semestre, année).
+   Les ex æquo ont le même rang (1, 2, 2, 4…) ; ceux de la 10e place sont tous affichés.
    Points : 1 par bonne réponse aux 5 questions du jour, +1 pour la question bonus (6 max par jour).
    Document public classement/<uid> : pseudo + un compteur par période (w<lundi>, m<aaaamm>, q<aaaat>, s<aaaas>, y<aaaa>).
    Les règles Firestore plafonnent les points à 6 par jour et vérifient le pseudo. */
@@ -396,18 +397,20 @@ async function pushRank(){if(!DB||!UID||!S.pseudo||rankBusy)return;const t=today
    const n=Object.assign({},o,{p:S.pseudo,k:psKey(S.pseudo),j:d,jp:prev+delta});Object.values(perKeys(d)).forEach(x=>n[x]=(o[x]||0)+delta);
    await ref.set(n);o=n}
   RANKC={}}catch(e){}finally{rankBusy=false}}
-async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v;if(!DB||!DB.top)throw Error('hors');const v=(await DB.top('classement',f,5)).filter(x=>x.p&&x[f]>0);RANKC[f]={t:Date.now(),v};return v}
+async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v;if(!DB||!DB.top)throw Error('hors');let v=(await DB.top('classement',f,10)).filter(x=>x.p&&x[f]>0);
+ if(v.length==10&&DB.same)try{const e=await DB.same('classement',f,v[9][f]);v=v.concat(e.filter(x=>x.p&&!v.some(y=>y.id===x.id)))}catch(e){}
+ v.sort((a,b)=>b[f]-a[f]||a.p.localeCompare(b.p,'fr'));v.forEach(x=>{x.r=1+v.filter(y=>y[f]>x[f]).length;x.ex=v.some(y=>y!==x&&y[f]===x[f])});RANKC[f]={t:Date.now(),v};return v}
 function rankView(per){window.scrollTo(0,0);visit('rank');per=per||'w';const d=today(),K=perKeys(d),f=K[per],log=isLog();
- app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1 class="rh">🏆 Top 5 <select id="rsel" class="rsel" aria-label="Période du classement">${RK.map(([k,l])=>`<option value="${k}"${k==per?' selected':''}>${l}</option>`).join('')}</select></h1>
- <p class="mut">Les 5 meilleurs joueurs de Posologik. 1 point par bonne réponse aux questions du jour, +1 point pour la question bonus.</p>
+ app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1 class="rh">🏆 Top 10 <select id="rsel" class="rsel" aria-label="Période du classement">${RK.map(([k,l])=>`<option value="${k}"${k==per?' selected':''}>${l}</option>`).join('')}</select></h1>
+ <p class="mut">Les 10 meilleurs joueurs de Posologik, ex æquo compris. 1 point par bonne réponse aux questions du jour, +1 point pour la question bonus.</p>
  <div class="card rcard"><h2 class="rper">${esc(perLabel(per,d))}</h2><div id="rlist"><p class="mut sm">Chargement du classement…</p><div class="skel sk-rk" aria-hidden="true"><i></i><i></i><i></i></div></div><div id="rme"></div></div>
  ${log&&unverified()?verifyBox():''}${!log?`<p class="sm mut">Pour participer, <button class="lk" data-a="acct">connecte-toi ou crée ton compte gratuit</button>, puis choisis un pseudo.</p>`:!S.pseudo?`<p class="sm mut"><button class="lk" data-a="setps">😎 Choisis ton pseudo</button> pour apparaître dans le classement.</p>`:''}`;
  app.querySelector('[data-a="home"]').onclick=home;
  $('#rsel').onchange=e=>rankView(e.target.value);
  if(app.querySelector('[data-a="acct"]'))app.querySelector('[data-a="acct"]').onclick=authView;
  if(app.querySelector('[data-a="setps"]'))app.querySelector('[data-a="setps"]').onclick=()=>{try{sessionStorage.removeItem('psLater')}catch(e){}askPseudo()};
- const M=['🥇','🥈','🥉','4','5'];
- rankTop(f).then(v=>{if(UID&&v.some(x=>x.id===UID))tGot('podium');const L=$('#rlist');if(!L)return;L.innerHTML=v.length?`<ol class="rank">${v.map((x,i)=>`<li class="${x.id===UID?'me':''}"><span class="rpos" aria-label="${i+1}e">${M[i]}</span><b class="rname">${esc(x.p)}</b><span class="rpts">${x[f]} pt${x[f]>1?'s':''}</span></li>`).join('')}</ol>`:'<p class="mut">Personne n’a encore marqué de points sur cette période. Joue le quiz du jour pour prendre la tête !</p>'}).catch(()=>{const L=$('#rlist');if(L)L.innerHTML='<p class="mut">Classement indisponible pour le moment. Réessayez dans un instant.</p>'});
+ const M=['🥇','🥈','🥉'],nth=r=>r==1?'1er':r+'e';
+ rankTop(f).then(v=>{if(UID&&v.some(x=>x.id===UID&&x.r<=5))tGot('podium');const L=$('#rlist');if(!L)return;L.innerHTML=v.length?`<ol class="rank">${v.map(x=>`<li class="${x.id===UID?'me':''}"><span class="rpos" aria-label="${nth(x.r)}${x.ex?' ex æquo':''}">${M[x.r-1]||x.r}</span><span class="rname"><b>${esc(x.p)}</b>${x.ex?' <span class="rex">ex æquo</span>':''}</span><span class="rpts">${x[f]} pt${x[f]>1?'s':''}</span></li>`).join('')}</ol>`:'<p class="mut">Personne n’a encore marqué de points sur cette période. Joue le quiz du jour pour prendre la tête !</p>'}).catch(()=>{const L=$('#rlist');if(L)L.innerHTML='<p class="mut">Classement indisponible pour le moment. Réessayez dans un instant.</p>'});
  if(log&&UID&&DB)DB.doc('classement/'+UID).get().then(s=>{const o=s&&(typeof s.data=='function'?s.data():s),E=$('#rme');if(!E)return;const n=o&&o[f]||0;E.innerHTML=`<p class="sm rmine">Vous : <b>${n} point${n>1?'s':''}</b> sur cette période.</p>`}).catch(()=>{})}
 
 /* Compte Posologik (connexion facultative, via Firebase) */

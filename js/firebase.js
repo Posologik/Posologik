@@ -1,6 +1,6 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,reload,signOut,deleteUser,reauthenticateWithCredential,reauthenticateWithPopup,EmailAuthProvider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,onSnapshot,query,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,onSnapshot,query,orderBy,limit,where,documentId,startAfter} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 /* La configuration ci-dessous (dont apiKey) est publique par conception : elle identifie le projet,
    elle ne donne aucun droit. La protection vient des règles Firestore (firestore.rules), de la
    restriction de la clé aux domaines de Posologik et d'App Check. Aucun secret ne doit être mis ici. */
@@ -15,6 +15,8 @@ const wrap=d=>({id:d.id,data:()=>d.data()});
 const db={
  collection:p=>({onSnapshot:(cb,er)=>onSnapshot(collection(fs,p),s=>cb({docs:s.docs.map(wrap)}),er||(()=>{})),get:async()=>{const s=await getDocs(collection(fs,p));return {docs:s.docs.map(wrap)}}}),
  top:(p,f,n)=>getDocs(query(collection(fs,p),orderBy(f,'desc'),limit(n))).then(s=>s.docs.map(d=>({id:d.id,...d.data()}))),
+ /* Tous les documents dont le champ f vaut v (ex æquo), par pages de 10 : maximum autorisé par les règles */
+ same:async(p,f,v)=>{const out=[];let last=null;for(let i=0;i<5;i++){const s=await getDocs(query(collection(fs,p),where(f,'==',v),orderBy(documentId()),...(last?[startAfter(last)]:[]),limit(10)));s.docs.forEach(d=>out.push({id:d.id,...d.data()}));if(s.docs.length<10)break;last=s.docs[s.docs.length-1]}return out},
  doc:p=>{const r=doc(fs,p);return {get:async()=>{const s=await getDoc(r);return s.exists()?wrap(s):null},set:v=>setDoc(r,v),delete:()=>deleteDoc(r)}}
 };
 const isEditor=u=>!!(u&&u.email&&u.emailVerified&&window.PK_EDITORS.includes(u.email.toLowerCase()));

@@ -49,8 +49,9 @@ npx firebase emulators:exec --only firestore --project demo-posologik "node test
 
 Chaque joueur avec un pseudo a un document `classement/{uid}` : 1 point par bonne réponse
 aux 5 questions du jour, +1 pour la question bonus. Les compteurs par période
-(`w<lundi>`, `m<aaaamm>`, `q<aaaat>`, `s<aaaas>`, `y<aaaa>`) permettent d'afficher le top 5
-avec une simple requête triée, sans index composite à créer.
+(`w<lundi>`, `m<aaaamm>`, `q<aaaat>`, `s<aaaas>`, `y<aaaa>`) permettent d'afficher le top 10
+avec une simple requête triée, sans index composite à créer. Les ex æquo partagent le même rang ;
+ceux de la 10e place sont lus par une seconde requête (10 documents max par page).
 Le quiz étant corrigé dans le navigateur, les règles ne peuvent pas prouver qu'un point est
 mérité : elles empêchent en revanche de dépasser 6 points par jour, de toucher aux jours passés
 ou d'utiliser le pseudo d'un autre.

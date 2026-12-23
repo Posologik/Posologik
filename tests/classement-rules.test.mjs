@@ -4,7 +4,7 @@
 // aussi une copie « ouverte » (date passée) et une copie sans contrainte de date du jour,
 // pour vérifier le calcul des périodes sur plusieurs dates.
 import {initializeTestEnvironment, assertSucceeds as ok, assertFails as ko} from '@firebase/rules-unit-testing';
-import {doc,setDoc,getDoc,deleteDoc,collection,getDocs,query,orderBy,limit} from 'firebase/firestore';
+import {doc,setDoc,getDoc,deleteDoc,collection,getDocs,query,orderBy,limit,where,documentId} from 'firebase/firestore';
 import fs from 'node:fs';
 const RULES=fs.readFileSync(process.argv[2],'utf8');
 const OPEN=RULES.replace('timestamp.date(2026, 12, 13)','timestamp.date(2020, 1, 1)').replace('n.j >= 20801','n.j >= 0');
@@ -31,7 +31,8 @@ if(Date.now()<Date.UTC(2026,11,13,23)){const {e,a,anon}=await env('demo-rank-rea
 // 1 bis. Règles réelles, après le lancement : un joueur peut enregistrer ses points du jour et le top est lisible
 if(Date.now()>=Date.UTC(2026,11,13,23)){const {e,a,anon}=await env('demo-rank-live',RULES);
  await t('règles réelles : écrit ses points du jour',ok(setDoc(doc(a,'classement/A'),row({},'Potard','potard',d,5,5))));
- await t('règles réelles : top 5 lisible',ok(getDocs(query(collection(anon,'classement'),orderBy(perKeys(d).w,'desc'),limit(5)))));
+ await t('règles réelles : top 10 lisible',ok(getDocs(query(collection(anon,'classement'),orderBy(perKeys(d).w,'desc'),limit(10)))));
+ await t('règles réelles : ex æquo lisibles',ok(getDocs(query(collection(anon,'classement'),where(perKeys(d).w,'==',5),orderBy(documentId()),limit(10)))));
  await t('règles réelles : top 50 refusé',ko(getDocs(query(collection(anon,'classement'),orderBy(perKeys(d).w,'desc'),limit(50)))));
  await e.cleanup()}
 
@@ -57,7 +58,7 @@ if(Date.now()>=Date.UTC(2026,11,13,23)){const {e,a,anon}=await env('demo-rank-li
  const A3=row(A2,'Potard','potard',d+1,3,3);
  await t('jour suivant',ok(setDoc(doc(a,'classement/A'),A3)));
  await t('revient à la veille',ko(setDoc(doc(a,'classement/A'),row(A3,'Potard','potard',d,6,0))));
- await t('top 5 lisible par tous',ok(getDocs(query(collection(anon,'classement'),orderBy(perKeys(d).y,'desc'),limit(5)))));
+ await t('top 10 lisible par tous',ok(getDocs(query(collection(anon,'classement'),orderBy(perKeys(d).y,'desc'),limit(10)))));
  await t('liste sans limite refusée',ko(getDocs(collection(anon,'classement'))));
  await t('liste de 50 refusée',ko(getDocs(query(collection(anon,'classement'),orderBy(perKeys(d).y,'desc'),limit(50)))));
  await t('lit son document',ok(getDoc(doc(a,'classement/A'))));

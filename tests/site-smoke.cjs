@@ -101,6 +101,16 @@ const srv = http.createServer((req, res) => {
     ok(await p.locator('.dll li').count() == 10, '« Je délivre ? » : partie de 10 cas jouée, bilan affiché');
     await p.locator('#dlL').click(); await p.locator('#dlC').fill('pregabaline');
     ok(/Ordonnance sécurisée/.test(await p.locator('#dlO').innerText()), 'listes complètes : recherche d’un médicament');
+    // Classement : 10 places, même rang pour les ex æquo, y compris au-delà de la 10e ligne (base simulée)
+    const pr = await b.newPage(); pr.on('pageerror', e => errs.push(e.message));
+    await pr.route('**/js/firebase.js', r => r.fulfill({contentType: 'text/javascript', body: `
+      const J = [['Zoe',30],['Ana',25],['Ben',25],['Cam',20],['Dan',18],['Eve',15],['Fay',12],['Gus',11],['Hal',10],['Ida',7],['Jo',7],['Kim',7],['Lou',2]].map(([p,n],i) => ({id:'u'+i,p,n}));
+      const f = (x,k) => ({id:x.id,p:x.p,[k]:x.n});
+      window.__pkfb({use: n => n=='db' ? {collection:()=>({onSnapshot(){}}), top:async(p,k,n)=>J.slice(0,n).map(x=>f(x,k)), same:async(p,k,v)=>J.filter(x=>x.n==v).map(x=>f(x,k))} : {id:async()=>{throw Error('signed-out')}}});`}));
+    await pr.goto(URL); await pr.locator('[data-a="rank"]').first().click(); await pr.locator('.rank li').first().waitFor({timeout: 10000});
+    const rg = await pr.locator('.rank li').evaluateAll(x => x.map(l => l.querySelector('.rpos').getAttribute('aria-label') + ' ' + l.querySelector('.rname b').textContent));
+    ok(rg.join() == '1er Zoe,2e ex æquo Ana,2e ex æquo Ben,4e Cam,5e Dan,6e Eve,7e Fay,8e Gus,9e Hal,10e ex æquo Ida,10e ex æquo Jo,10e ex æquo Kim', 'classement : top 10, ex æquo au même rang et tous affichés');
+    await pr.close();
   } catch (e) { ok(false, 'parcours : ' + e.message.split('\n')[0]); }
   ok(errs.length == 0, 'aucune erreur JavaScript' + (errs.length ? ' : ' + errs.join(' | ') : ''));
   await b.close(); srv.close();

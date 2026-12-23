@@ -54,7 +54,8 @@ button,textarea{font:inherit;color:inherit}
 .acc[open]>summary::after{transform:rotate(180deg)}
 .acc[open]>summary{margin-bottom:14px}
 .cats{gap:16px!important}
-.cats button{padding:16px 12px!important;border-width:1px!important}
+.cats button,.cats a{padding:16px 12px!important;border-width:1px!important}
+.cats a{text-decoration:none;text-align:center;color:var(--ink)}.seh{font-size:1.15em;margin:24px 0 0}.seh+.acc{margin-top:10px}
 .tiles{gap:14px!important}
 .stats{gap:12px!important;margin:18px 0!important}
 .stat{flex:1 1 0!important;min-width:0}
@@ -113,8 +114,8 @@ h2{font:600 1.1em/1.2 Lexend,system-ui,sans-serif;margin:30px 0 10px}
 .flag textarea{width:100%;min-height:80px;border:2px solid var(--bd);border-radius:12px;padding:10px;background:var(--card);font-size:16px}
 .prog{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--gr));transition:width .3s}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.cats button{min-height:56px;border-radius:14px;border:2px solid var(--bd);background:var(--card);cursor:pointer;font-weight:700;padding:10px}
-.cats button span{display:block;font-weight:400;font-size:.8em;color:var(--mut)}
+.cats button,.cats a{min-height:56px;border-radius:14px;border:2px solid var(--bd);background:var(--card);cursor:pointer;font-weight:700;padding:10px}
+.cats button span,.cats a span{display:block;font-weight:400;font-size:.8em;color:var(--mut)}
 .news{list-style:none;padding:0;margin:0}.news li{padding:12px 0;border-bottom:1px solid var(--bd)}.news li:last-child{border:0}
 .news time{font-size:.8em;color:var(--or);font-weight:700}
 .news li{padding:0}
@@ -214,9 +215,9 @@ h1[tabindex="-1"]:focus,#qt:focus{outline:none}
 :root{interpolate-size:allow-keywords;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.8,.2,1)}
 /* Appui : le bouton s'enfonce légèrement sous le doigt */
 .btn,.opt,.tile,.cats button,.chips button,.tb,.soc a,.wd{transition:transform .15s var(--ease),border-color .2s,background-color .2s,box-shadow .2s,filter .2s}
-.btn:active:not([disabled]),.tile:active:not([disabled]),.cats button:active,.chips button:active,.tb:active,.soc a:active{transform:scale(.97)}
+.btn:active:not([disabled]),.tile:active:not([disabled]),.cats button:active,.cats a:active,.chips button:active,.tb:active,.soc a:active{transform:scale(.97)}
 .opt:active:not([disabled]){transform:scale(.985)}
-.tile:hover:not([disabled]),.cats button:hover{border-color:color-mix(in srgb,var(--g) 55%,var(--bd))}
+.tile:hover:not([disabled]),.cats button:hover,.cats a:hover{border-color:color-mix(in srgb,var(--g) 55%,var(--bd))}
 /* Menu : s'ouvre depuis le bouton ☰ (coin haut droit) au lieu d'apparaître d'un coup */
 .menu{transform-origin:calc(100% - 22px) 0;animation:menuIn .22s var(--ease)}
 @keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.94)}to{opacity:1;transform:none}}

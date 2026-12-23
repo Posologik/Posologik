@@ -70,6 +70,19 @@ const srv = http.createServer((req, res) => {
     ok(cinq, '5 questions différentes chaque jour, même hors planning');
     ok(suit, 'le quiz du jour suit le planning de la semaine');
     await p.goto(URL + 'a-propos.html'); ok((await p.title()).length > 0, 'page À propos');
+    // S'entraîner : deux menus, et des pages par thème ouvertes à tous
+    await p.goto(URL + '#themes'); await p.locator('#acc-th[open]').waitFor({timeout: 10000});
+    ok(true, 'lien /#themes : le menu « Par thème » s’ouvre');
+    ok(await p.locator('#acc-ct').count() == 1 && await p.locator('#acc-ct .cats button').count() > 5, 'menu « Par catégorie » : catégories présentes');
+    const liens = await p.locator('#acc-th .cats a').evaluateAll(x => x.map(a => a.getAttribute('href'))), plan = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+    ok(liens.length > 0, `${liens.length} thèmes proposés`);
+    for (const l of liens) {
+      const r = await p.goto(URL + l.slice(1));
+      ok(r.ok() && await p.locator('.qz').count() == 6 && plan.includes('https://posologik.fr' + l), `page ${l} : 6 QCM corrigés, présente dans le plan du site`);
+    }
+    await p.locator('.fin .cta').click();
+    await p.getByRole('heading', {name: 'Réservé aux membres'}).waitFor({timeout: 10000});
+    ok(!p.url().includes('#'), 'entraînement sur un thème sans compte : compte gratuit proposé');
   } catch (e) { ok(false, 'parcours : ' + e.message.split('\n')[0]); }
   ok(errs.length == 0, 'aucune erreur JavaScript' + (errs.length ? ' : ' + errs.join(' | ') : ''));
   await b.close(); srv.close();

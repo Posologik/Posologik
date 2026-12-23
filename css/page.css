@@ -31,3 +31,9 @@ th{background:var(--bg)}
 .btnp.alt{background:var(--card);color:var(--g);border:1px solid var(--g)}
 .ok{color:var(--gr);font-weight:700}
 nav.sub{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+/* Pages par thème (entrainement/) */
+.fil{margin:20px 0 0;font-size:.9em}.fil a,.ap2 a{display:inline-block;padding:10px 0}.fil+h1{margin-top:4px;text-wrap:balance}
+.card>ul{margin:0}
+.qz h3{font:700 1.02em/1.4 Lexend,system-ui,sans-serif;margin:0 0 8px}.qz ol{margin:0 0 8px;padding-left:1.6em}.qz li{padding:4px 0}.qz li::marker{font-weight:700;color:var(--g)}
+.qz details{margin:8px 0 0;border-radius:12px;background:var(--bg)}.qz summary{padding:10px 16px;font-size:.95em;color:var(--g)}.qz .dc{padding:0 16px 8px}.qz .dc p{margin:6px 0 10px}.tip b{color:light-dark(#08704c,#34d399)}
+.fin h2{margin-top:0}.fin .cta{color:light-dark(#fff,#0b1220)}.ap2{margin:0}

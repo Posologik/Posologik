@@ -374,6 +374,9 @@ def main():
         print(resume(data))
 
     err, avert = verifier(data, flash)
+    if a.cmd == "verifier":
+        import themes  # même dossier
+        avert += [f"{f} ne suit plus questions.json : lancer python3 scripts/themes.py" for f in themes.a_refaire()]
     if avert:
         print(f"\n⚠ {len(avert)} avertissement(s) :", *avert, sep="\n  - ")
     if err:

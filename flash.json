@@ -1,6 +1,24 @@
 {
- "maj": "2026-12-23",
+ "maj": "2026-12-24",
  "items": [
+  {
+   "id": "x20261225",
+   "date": "2026-12-25",
+   "org": "ANSM",
+   "d": "2026-12-23",
+   "t": "Clomipramine : éviter de débuter un traitement",
+   "q": "Clomipramine 25 mg et 75 mg (Anafranil et génériques) sont en tension en ville. Que recommande l'ANSM aux prescripteurs depuis le 23 décembre 2026 ?",
+   "o": [
+    "Éviter autant que possible les nouveaux traitements, quel que soit le dosage, et poursuivre ceux des patients déjà traités",
+    "Éviter les nouveaux traitements par le 25 mg seulement, et débuter directement avec le 75 mg, qui n'est pas concerné",
+    "Remplacer dès maintenant la clomipramine par un autre antidépresseur chez tous les patients, même bien équilibrés",
+    "Réserver les nouveaux traitements aux troubles obsessionnels compulsifs, et arrêter ceux prescrits contre la douleur"
+   ],
+   "w": "Le but est de garder les stocks pour les patients déjà traités ; pour les autres, le prescripteur cherche une alternative adaptée. Le 25 mg est le plus touché : Clomipramine Viatris est en rupture en ville, et la fiche ANSM du 21 décembre indique encore du stock d'Anafranil 25 mg. Retour à la normale estimé à mi-mars 2027. Pour le 75 mg, les stocks devraient couvrir les besoins jusqu'aux livraisons attendues à partir de février 2027. L'hôpital n'est pas concerné. L'ANSM a aussi demandé l'aide des autres pays européens.",
+   "tip": "Repérez vos patients sous clomipramine et anticipez leurs renouvellements. Rappelez-leur de ne jamais arrêter d'un coup, à cause du risque de symptômes de sevrage. Devant une première ordonnance, appelez le prescripteur.",
+   "s": "ANSM, tensions en clomipramine, 23/12/2026, et fiches de disponibilité des 21 et 22/12/2026 ; conseil : RCP d'Anafranil",
+   "u": "https://ansm.sante.fr/actualites/tensions-en-clomipramine-evitez-les-initiations-de-traitement"
+  },
   {
    "id": "x20261224",
    "date": "2026-12-24",

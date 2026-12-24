@@ -32,11 +32,13 @@ CRITÈRES vérifiés (repris de la tâche programmée « questions de la semaine
   - QCM programmés : exactement 4 propositions ;
   - actualités : org ANSM ou HAS, date « d » valide, titre « t » ;
   - lien « u » seulement en https:// ;
+  - la bonne réponse est la plus longue dans 40 % des QCM au plus (25 % au hasard) ;
   - ids : a… = actualité, b… = bonus oui/non, pas deux questions au texte identique.
   avertissements
   - actualités de la semaine plus vieilles que 60 jours, ou déjà programmées ;
   - semaine sans mélange ANSM / HAS ;
-  - question qui parle de posologie sans c:"Posologie".
+  - question qui parle de posologie sans c:"Posologie" ;
+  - bonne réponse nettement plus longue que les autres propositions.
   restent à vérifier à la main : médicaments commercialisés en France,
   exactitude des faits, bonne réponse en premier, question équivalente
   formulée autrement.
@@ -58,6 +60,9 @@ ACTU = "Actualité"
 ORGS = {"ANSM", "HAS"}
 ACTU_MAX_JOURS = 60
 POSO = "Posologie"
+# La longueur ne doit pas trahir la bonne réponse : seuils du contrôle d'équilibre
+ECART_RATIO, ECART_CARACTERES = 1.25, 10
+PART_LONGUE_MAX = 0.40
 
 
 # ---------------------------------------------------------------- utilitaires
@@ -96,6 +101,16 @@ def est_qcm(q):
 
 def est_qcm4(q):
     return isinstance(q.get("o"), list) and len(q["o"]) == 4
+
+
+def ecart_longueur(q):
+    """Longueurs de la bonne réponse et de la plus longue des mauvaises."""
+    return len(q["o"][0]), max(len(o) for o in q["o"][1:])
+
+
+def trop_longue(q):
+    bonne, autre = ecart_longueur(q)
+    return bonne > autre * ECART_RATIO and bonne - autre > ECART_CARACTERES
 
 
 def est_bonus(q):
@@ -153,6 +168,17 @@ def verifier(data, flash=None):
         if (q.get("c") not in (POSO, ACTU) and not q.get("yn")
                 and "posologie" in f"{q.get('q', '')} {q.get('th', '')}".lower()):
             avert.append(f"{qid} : parle de posologie mais c = « {q.get('c')} »")
+
+    # Équilibre des propositions : la bonne réponse ne doit pas se repérer à sa longueur
+    qcm = [q for q in qs if est_qcm(q)] + [x for x in (flash or {}).get("items", []) if est_qcm(x)]
+    for q in qcm:
+        if trop_longue(q):
+            bonne, autre = ecart_longueur(q)
+            avert.append(f"{q.get('id')} : bonne réponse trop longue ({bonne} caractères contre {autre} au plus)")
+    longues = sum(bonne > autre for bonne, autre in map(ecart_longueur, qcm))
+    if qcm and longues / len(qcm) > PART_LONGUE_MAX:
+        err.append(f"la bonne réponse est la plus longue dans {longues / len(qcm):.0%} des QCM "
+                   f"({PART_LONGUE_MAX:.0%} au plus)")
 
     # Lundi et libellé de la semaine
     try:
@@ -348,6 +374,9 @@ def main():
         print(resume(data))
 
     err, avert = verifier(data, flash)
+    if a.cmd == "verifier":
+        import themes  # même dossier
+        avert += [f"{f} ne suit plus questions.json : lancer python3 scripts/themes.py" for f in themes.a_refaire()]
     if avert:
         print(f"\n⚠ {len(avert)} avertissement(s) :", *avert, sep="\n  - ")
     if err:

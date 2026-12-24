@@ -3,14 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://www.google.com https://posologik.goatcounter.com; frame-src https://posologik-49cea.firebaseapp.com https://www.google.com https://recaptcha.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Posologik – Quiz et QCM quotidien sur le médicament</title>
 <meta name="description" content="Le bon conseil, à la bonne dose : 5 questions par jour sur le médicament, avec l’actualité ANSM et HAS.">
 <meta property="og:title" content="Posologik – 5 questions par jour sur le médicament">
 <meta property="og:description" content="Le bon conseil, à la bonne dose : 5 questions par jour sur le médicament.">
 <meta property="og:image" content="https://posologik.fr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Posologik, le quiz quotidien sur le médicament">
 <meta property="og:url" content="https://posologik.fr/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Posologik – 5 questions par jour sur le médicament">
+<meta name="twitter:description" content="Le bon conseil, à la bonne dose : 5 questions par jour sur le médicament.">
+<meta name="twitter:image" content="https://posologik.fr/og.png">
 <link rel="canonical" href="https://posologik.fr/">
 <meta name="google-site-verification" content="-eeK6-yqr9LW6RECSm-2W9ffEk_rGVTe9jw51gCu-cg">
 <meta property="og:site_name" content="Posologik">
@@ -19,7 +27,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://posologik.fr/#site","name":"Posologik","alternateName":["posologik.fr","Poso Logik"],"url":"https://posologik.fr/","inLanguage":"fr-FR","publisher":{"@id":"https://posologik.fr/#org"}},
-{"@type":"Organization","@id":"https://posologik.fr/#org","name":"Posologik","url":"https://posologik.fr/","logo":"https://posologik.fr/favicon.png","description":"Le bon conseil, à la bonne dose : 5 questions par jour sur le médicament, avec l’actualité ANSM et HAS.","sameAs":["https://www.instagram.com/posologik/","https://www.tiktok.com/@posologik"]}
+{"@type":"Organization","@id":"https://posologik.fr/#org","name":"Posologik","url":"https://posologik.fr/","logo":{"@type":"ImageObject","url":"https://posologik.fr/icon-512.png","width":512,"height":512},"image":"https://posologik.fr/og.png","slogan":"Le bon conseil, à la bonne dose","description":"Le bon conseil, à la bonne dose : 5 questions par jour sur le médicament, avec l’actualité ANSM et HAS.","email":"contact.posologik@gmail.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"contact.posologik@gmail.com","availableLanguage":"fr"},"areaServed":{"@type":"Country","name":"France"},"knowsAbout":["médicament","pharmacie d’officine","posologie","dispensation","interactions médicamenteuses"],"sameAs":["https://www.instagram.com/posologik/","https://www.tiktok.com/@posologik","https://www.facebook.com/profile.php?id=61597836922906","https://www.linkedin.com/company/posologik/"]}
 ]}
 </script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -29,8 +37,7 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Cpath d=%27M10 2h28a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H18l-9 7v-7.3A8 8 0 0 1 2 32V10a8 8 0 0 1 8-8z%27 fill=%27%231557b0%27/%3E%3Cg transform=%27rotate(-40 24 21)%27%3E%3Crect x=%2710%27 y=%2715%27 width=%2728%27 height=%2712%27 rx=%276%27 fill=%27%23fff%27/%3E%3Cpath d=%27M24 15h8a6 6 0 0 1 0 12h-8z%27 fill=%27%2334d399%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 </head>
 <body>
 
@@ -43,15 +50,20 @@
  </div>
  <nav class="menu" id="menu" hidden>
   <button class="mi" data-m="s:acc-wk">📅 Ma semaine</button>
-  <button class="mi" data-m="s:acc-th">🎯 S’entraîner par thème</button>
+  <button class="mi" data-m="s:acc-th">💊 S’entraîner par thème</button>
+  <button class="mi" data-m="s:acc-ct">🗂️ S’entraîner par catégorie</button>
+  <button class="mi" data-m="s:acc-dl">📋 Je délivre ?</button>
   <button class="mi" data-m="s:acc-rv">🔁 Réviser</button>
   <button class="mi" data-m="s:acc-nw">📰 L’actu médicament</button>
   <hr class="msep">
   <button class="mi" data-m="rank" id="miRank" hidden>🏆 Classement</button>
-  <button class="mi" data-m="med">🏅 Mes médailles</button>
+  <button class="mi" data-m="med">🎖️ Trophées et grades</button>
   <button class="mi" data-m="err">🔁 Refaire mes questions ratées</button>
   <button class="mi" data-m="seen">📚 Rejouer les questions déjà vues</button>
+  <button class="mi" data-m="invite">👋 Inviter un ami</button>
   <button class="mi" data-m="avis">💬 Donner mon avis</button>
+  <button class="mi" id="miSoutien" data-soutien hidden>💊 Offrir un Doliprane</button>
+  <button class="mi" data-m="priv">🔒 Confidentialité et mes données</button>
   <button class="mi" data-m="legal">⚖️ Mentions légales</button>
   <div class="mrow"><span id="lSize">Taille du texte</span><div class="seg" id="segSize" role="group" aria-labelledby="lSize"><i class="segi" aria-hidden="true"></i><button data-s="1" aria-pressed="true" aria-label="Taille normale">A</button><button data-s="2" aria-pressed="false" aria-label="Grande taille">A+</button><button data-s="3" aria-pressed="false" aria-label="Très grande taille">A++</button></div></div>
   <div class="mrow"><span id="lHc">Contraste élevé</span><button class="sw" id="bHc" aria-pressed="false" aria-labelledby="lHc"><i aria-hidden="true"></i></button></div>
@@ -61,11 +73,12 @@
 
 <main class="wrap" id="app"><p class="mut">Posologik, le quiz quotidien sur le médicament : chargement des questions de la semaine…</p>
 <div class="skel" aria-hidden="true"><i class="sk-t"></i><i class="sk-l"></i><div class="sk-p"><i></i><i></i><i></i><i></i><i></i></div><i class="sk-b"></i><i class="sk-b"></i></div>
-<noscript><h1>Posologik : 5 questions par jour sur le médicament</h1><p>Posologik est un quiz quotidien (QCM) sur le médicament pour les pharmaciens, préparateurs et étudiants en pharmacie : posologie, interactions, délivrance, actualité ANSM et HAS. Activez JavaScript pour jouer, ou découvrez <a href="/a-propos.html">ce qu’est Posologik</a>.</p></noscript></main>
+<noscript><h1>Posologik : 5 questions par jour sur le médicament</h1><p>Posologik est un quiz quotidien (QCM) sur le médicament pour les pharmaciens, préparateurs et étudiants en pharmacie : posologie, interactions, délivrance, actualité ANSM et HAS. Activez JavaScript pour jouer, ou découvrez <a href="/a-propos.html">ce qu’est Posologik</a>. Fiches et QCM corrigés : <a href="/entrainement/avk/">AVK</a>, <a href="/entrainement/contraception/">contraception</a>.</p></noscript></main>
 
 <script src="js/bridge.js"></script>
 <script type="module" src="js/firebase.js"></script>
+<script src="js/delivre.js"></script>
 <script src="js/app.js"></script>
-<script data-goatcounter="https://posologik.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="js/stats.js"></script>
 </body>
 </html>

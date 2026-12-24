@@ -18,6 +18,18 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
+    // Adresse email confirmée (toujours vrai avec Google ; avec email + mot de passe,
+    // seulement après un clic sur le lien reçu). Exigé pour tout ce qui est visible
+    // des autres joueurs (pseudo, classement) : limite les faux comptes jetables.
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Pseudo affiché : 3 à 16 caractères, lettres (accents compris), chiffres, . _ -
+    function pseudoOk(p) {
+      return p is string && p.matches('^[A-Za-z0-9_.\\x{00C0}-\\x{00D6}\\x{00D8}-\\x{00F6}\\x{00F8}-\\x{00FF}-]{3,16}$');
+    }
+
     // Garder cette liste identique à window.PK_EDITORS dans index.html.
     function isEditor() {
       return signedIn()
@@ -99,17 +111,19 @@ service cloud.firestore {
       allow get: if signedIn();
       allow list: if false;
 
-      allow create: if signedIn()
+      allow create: if verified()
         && key.matches('^[a-z0-9]{1,16}$')
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid', 'p', 't'])
-        && str(request.resource.data.p, 16);
+        && pseudoOk(request.resource.data.p)
+        && str(request.resource.data.t, 40);
 
-      allow update: if signedIn()
+      allow update: if verified()
         && resource.data.uid == request.auth.uid
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid', 'p', 't'])
-        && str(request.resource.data.p, 16);
+        && pseudoOk(request.resource.data.p)
+        && str(request.resource.data.t, 40);
 
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
@@ -149,6 +163,7 @@ service cloud.firestore {
       let oj = o.get('j', 0);
       let prev = (n.get('j', -1) == oj) ? o.get('jp', 0) : 0;
       return isOwner(uid)
+        && verified()
         && rankOpen()
         && n.j is int && n.jp is int
         && n.j >= 20801 && n.j >= oj && n.j >= day - 7 && n.j <= day + 1

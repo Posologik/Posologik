@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://www.google.com https://posologik.goatcounter.com; frame-src https://posologik-49cea.firebaseapp.com https://www.google.com https://recaptcha.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>À propos de Posologik – Révisions pharma : QCM et quiz quotidien sur le médicament</title>
 <meta name="description" content="Révisions pharma en 5 minutes : Posologik, c’est 5 questions par jour (QCM) sur le médicament pour les pharmaciens, préparateurs, étudiants en pharmacie et en DEUST préparateur / technicien en pharmacie : posologie, interactions, délivrance, stupéfiants, actualité ANSM et HAS.">
 <link rel="canonical" href="https://posologik.fr/a-propos.html">
 <meta property="og:title" content="À propos de Posologik">
 <meta property="og:description" content="Le quiz quotidien sur le médicament pour les équipes officinales.">
 <meta property="og:image" content="https://posologik.fr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Posologik, le quiz quotidien sur le médicament">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://posologik.fr/a-propos.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Posologik">
@@ -16,34 +22,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0b2545">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f6fa,#0b1220);--card:light-dark(#fff,#121c2e);--ink:light-dark(#0b2545,#e6eef8);--mut:light-dark(#4a5d78,#9fb0c8);--g:light-dark(#1557b0,#6aa6ff);--gr:light-dark(#0e9f6e,#34d399);--bd:light-dark(#dbe3ee,#24324a)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
-.top{background:#0b2545;color:#fff;box-shadow:0 2px 0 var(--gr)}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
-.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
-.top a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px}
-.top b{font:700 1.35em/1.1 Lexend,system-ui,sans-serif}.top b span{color:#4ade80}
-.top small{display:block;font-size:.8em;color:#b9cbe4}
-h1,h2{font-family:Lexend,system-ui,sans-serif;line-height:1.25}
-h1{font-size:1.6em;margin:28px 0 12px}h2{font-size:1.15em;margin:28px 0 8px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 20px;margin:16px 0}
-ul{padding-left:1.2em}li{margin:4px 0}
-a{color:var(--g)}
-.cta{display:inline-block;background:var(--g);color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 22px;margin:8px 0 4px}
-.mut{color:var(--mut);font-size:.88em}
-footer{margin:32px 0 40px;text-align:center}
-details{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin:12px 0}
-summary{font:700 1.05em/1.3 Lexend,system-ui,sans-serif;padding:16px 20px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"▾";color:var(--mut);transition:transform .2s}
-details[open] summary::after{transform:rotate(180deg)}
-.dc{padding:0 20px 12px}.dc .card{border:0;padding:0;margin:0;background:none}
-@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
-</style>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/page.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AboutPage","name":"À propos de Posologik","url":"https://posologik.fr/a-propos.html","inLanguage":"fr-FR","isPartOf":{"@id":"https://posologik.fr/#site"},"about":{"@id":"https://posologik.fr/#org"}}
 </script>
@@ -74,7 +54,8 @@ details[open] summary::after{transform:rotate(180deg)}
 </ul></div></div>
 </details>
 <details><summary>S’entraîner à son rythme</summary>
-<div class="dc"><p>En plus du quiz du jour, on peut s’entraîner par thème, refaire ses erreurs, gagner des XP et débloquer des médailles. Le quiz du jour est gratuit et ouvert à tous, sans installation, sur téléphone comme sur ordinateur.</p></div>
+<div class="dc"><p>En plus du quiz du jour, on peut s’entraîner par thème, vérifier avec « Je délivre ? » si une ordonnance permet la délivrance, refaire ses erreurs, gagner des XP et débloquer des médailles. Le quiz du jour est gratuit et ouvert à tous, sans installation, sur téléphone comme sur ordinateur.</p>
+<p>Des fiches avec l’essentiel et 6 QCM corrigés sont aussi ouvertes à tous : <a href="/entrainement/avk/">AVK</a> et <a href="/entrainement/contraception/">contraception</a>.</p></div>
 </details>
 <details><summary>Suivre Posologik</summary>
 <div class="dc"><p>Retrouvez aussi Posologik sur <a href="https://www.instagram.com/posologik/" rel="noopener">Instagram</a> et sur <a href="https://www.tiktok.com/@posologik" rel="noopener">TikTok</a> pour des conseils et des explications simples sur les traitements.</p></div>
@@ -82,6 +63,6 @@ details[open] summary::after{transform:rotate(180deg)}
 
 <p class="mut">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin.</p>
 </main>
-<footer class="wrap"><a href="/">← Retour au quiz du jour</a></footer>
+<footer class="wrap"><nav class="sub"><a href="/">← Retour au quiz du jour</a><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a></nav></footer>
 </body>
 </html>

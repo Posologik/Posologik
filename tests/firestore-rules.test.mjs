@@ -8,6 +8,8 @@ const a=env.authenticatedContext('A',{email:'a@x.fr',email_verified:true}).fires
 const b=env.authenticatedContext('B',{email:'b@x.fr',email_verified:true}).firestore();
 const c=env.authenticatedContext('C',{email:'c@x.fr',email_verified:false}).firestore();
 const anon=env.unauthenticatedContext().firestore();
+const robot=env.authenticatedContext('R',{email:'robot-errata@posologik.fr',firebase:{sign_in_provider:'password'}}).firestore();
+const robotG=env.authenticatedContext('R2',{email:'robot-errata@posologik.fr',firebase:{sign_in_provider:'google.com'}}).firestore();
 let n=0,f=0;const t=async(name,p)=>{try{await p;n++}catch(e){f++;console.log('ÉCHEC',name,e.message.slice(0,150))}};
 const E={c:'Cat',th:'',dif:'1',q:'Q?',o:['a','b'],w:'',tip:'',s:'',u:''};
 // edits
@@ -26,6 +28,13 @@ await t('membre lit son errata',ok(getDoc(doc(a,'errata/A'))));
 await t('membre lit errata autrui',ko(getDoc(doc(b,'errata/A'))));
 await t('membre liste errata',ko(getDocs(collection(b,'errata'))));
 await t('editeur liste errata',ok(getDocs(collection(ed,'errata'))));
+await t('robot liste errata',ok(getDocs(collection(robot,'errata'))));
+await t('robot liste avis',ok(getDocs(collection(robot,'avis'))));
+await t('robot écrit errata autrui',ko(setDoc(doc(robot,'errata/A'),{items:[],maj:'t'})));
+await t('robot supprime errata',ko(deleteDoc(doc(robot,'errata/A'))));
+await t('robot lit progression',ko(getDoc(doc(robot,'data/users/A/progress'))));
+await t('robot écrit edit',ko(setDoc(doc(robot,'edits/q9'),{...E,by:'R',at:'x'})));
+await t('faux robot (Google)',ko(getDocs(collection(robotG,'errata'))));
 await t('anon écrit errata',ko(setDoc(doc(anon,'errata/A'),{items:[],maj:'t'})));
 // avis
 await t('membre écrit son avis',ok(setDoc(doc(a,'avis/A'),{items:[{x:1}],maj:'t'})));

@@ -24,7 +24,7 @@ function mergeProg(R){if(!R||typeof R!='object')return;const newer=(R.t||0)>(S.t
  S=Object.assign(S,{days,wrong:Array.isArray(A.wrong)?A.wrong:[],seen:[...new Set([...(A.seen||[]),...(B.seen||[])])],flags,t:Math.max(R.t||0,S.t||0),xp:Math.max(A.xp||0,B.xp||0),pseudo:A.pseudo||B.pseudo||'',xpIds:[...new Set([...(A.xpIds||[]),...(B.xpIds||[])])]});
  if(A.im||B.im){const a=A.im||{},b=B.im||{},won=(a.won||[]).slice();(b.won||[]).forEach(x=>{if(!won.some(y=>y.w==x.w))won.push(x)});S.im={n:Math.min(IM_MAX,a.n||0),saved:[...new Set([...(a.saved||[]),...(b.saved||[])])],won}}
  /* Trophées : on garde l'union, avec la date d'obtention la plus ancienne */
- const tr=Object.assign({},B.tr||{});Object.entries(A.tr||{}).forEach(([k,v])=>{tr[k]=tr[k]?Math.min(tr[k],v):v});S.tr=tr;S.wmax=Math.max(A.wmax||0,B.wmax||0);S.tlx=(A.tlx||0)|(B.tlx||0);S.vis=Object.assign({},B.vis||{},A.vis||{})}
+ const tr=Object.assign({},B.tr||{});Object.entries(A.tr||{}).forEach(([k,v])=>{tr[k]=tr[k]?Math.min(tr[k],v):v});S.tr=tr;S.wmax=Math.max(A.wmax||0,B.wmax||0);S.tlx=(A.tlx||0)|(B.tlx||0);S.vis=Object.assign({},B.vis||{},A.vis||{});if(A.don||B.don)S.don=A.don||B.don}
 async function pullCloud(){const r=progRef();if(!r)return;try{const s=await r.get();const v=s&&(typeof s.data=='function'?s.data():s);if(v&&v.s){let R=null;try{R=JSON.parse(v.s)}catch(e){}if(R){R.t=v.t||R.t;mergeProg(R);imCheck()}}CLOUD='ok';try{localStorage.setItem('pharmaj',JSON.stringify(S))}catch(e){}await pushCloud()}catch(e){CLOUD='err'}showCloud()}
 function showCloud(){const el=document.getElementById('cloud');if(el)el.innerHTML=cloudMsg()}
 function cloudMsg(){return CLOUD=='ok'?'☁️ Progression sauvegardée sur votre compte Posologik : retrouvez-la sur tous vos appareils.':CLOUD=='err'?'⚠️ Sauvegarde en ligne indisponible pour le moment : votre progression reste enregistrée sur cet appareil.':'📱 Progression enregistrée sur cet appareil seulement.'}
@@ -165,6 +165,7 @@ function home(){try{acctBtn()}catch(e){}
   <a href="https://www.tiktok.com/@posologik" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur TikTok"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.3c0-3.4 2.8-5.9 6.3-5.6v3.3c-.3-.1-.6-.1-.9-.1-1.5 0-2.6 1.1-2.6 2.5s1.1 2.5 2.5 2.5c1.5 0 2.6-1.1 2.6-2.7V3h3.7z"/></svg><span>TikTok</span></a>
  </div>
  <p class="disc">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin. Actualités issues de l’ANSM et de la HAS, valables pour la France métropolitaine ; dans les DROM-COM, certaines mesures (contingentements, remplacements) peuvent différer, ce qui est précisé quand l’ANSM l’indique. Une erreur ? Utilisez « Signaler une erreur » sous chaque question.</p>
+ ${soutienLigne()}
  <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue,#1557b0)">À propos de Posologik</a><br><a class="lk" href="/mentions-legales.html">Mentions légales</a> · <a class="lk" href="/confidentialite.html">Confidentialité et vos données</a></p>`;
  keep.forEach(k=>{const x=document.getElementById(k)||app.querySelector(`details[data-k="${CSS.escape(k)}"]`);if(x)x.open=true});
  if(wasHome)window.scrollTo(0,sy);else if(focusK){const x=app.querySelector(`details[data-k="${CSS.escape(focusK)}"]`);if(x)setTimeout(()=>x.scrollIntoView({block:'center'}),30)}
@@ -733,7 +734,7 @@ function trophiesView(){window.scrollTo(0,0);S.vis=S.vis||{};if(!S.vis.med){S.vi
  <p class="sm" style="margin:8px 0 0">${['p','o','a','b'].map(t=>{const xs=TR.filter(x=>x.t==t);return `<span class="trc t-${t}">${TT[t][0]} ${xs.filter(got).length}/${xs.length}</span>`}).join(' ')}</p>
  <p class="mut sm" style="margin:8px 0 0">Certains trophées sont cachés : à vous de trouver comment les débloquer. ${isLog()?'Vos trophées vous suivent sur tous vos appareils.':'Créez un compte gratuit pour les garder sur tous vos appareils.'}</p></div>
  ${sect('👑 Platine',vis('p'))}${sect('🥇 Or',vis('o'))}${sect('🥈 Argent',vis('a'))}${sect('🥉 Bronze',vis('b'))}${sect('🧭 Explorer le site',exp)}${sect('🤫 Trophées cachés',hid)}
- <details class="acc tra"><summary><span>🏅 Mes grades <span class="mut sm">${lv+1}/${LV.length}</span></span></summary><p class="mut sm" style="margin:10px 0 0">Chaque grade se gagne avec l’XP des bonnes réponses.</p>${medalGrid()}</details>${imSection()}`;
+ <details class="acc tra"><summary><span>🏅 Mes grades <span class="mut sm">${lv+1}/${LV.length}</span></span></summary><p class="mut sm" style="margin:10px 0 0">Chaque grade se gagne avec l’XP des bonnes réponses.</p>${medalGrid()}</details>${imSection()}${soutienTrophee()}`;
  $('#tb').onclick=home}
 document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href]');if(!l)return;const h=l.getAttribute('href')||'';if(/instagram\.com|tiktok\.com/.test(h))visit('social');else if(/a-propos\.html/.test(h))visit('apropos');else if(/mentions-legales\.html/.test(h))visit('legal')},true);
 /* Easter eggs : 7 touches sur le logo, code Konami */
@@ -764,4 +765,24 @@ Promise.all([loadQ(),getJSON('flash.json',10000).catch(()=>({items:[]}))]).then(
  }).catch(()=>{}).then(goLink);else goLink();
 }).catch(e=>{if(window.PK_LOADED&&DATA){try{console.error(e)}catch(x){}loadFail('Oups, un souci d’affichage','Posologik n’a pas réussi à afficher la page. Réessayez : votre progression est conservée.')}
  else loadFail('Questions indisponibles','Le fichier des questions de la semaine n’a pas pu être chargé, la connexion semble lente ou coupée. Vérifiez votre réseau puis réessayez.')});
+
+/* Soutien volontaire « Offrir un Doliprane » : un lien de paiement Stripe par nombre de boîtes, plus un montant libre.
+   Sans liens, rien ne s'affiche. Après le paiement, Stripe renvoie vers /?merci=1 : simple remerciement, sans vérification. */
+const SOUTIEN={1:'https://buy.stripe.com/bJe14n1uWbBoaxJdUw97G0e',2:'https://buy.stripe.com/9B63cv6PgfRE21ddUw97G02',3:'https://buy.stripe.com/3cIeVd4H8fRE8pB6s497G01',5:'https://buy.stripe.com/6oU00jflMcFsgW7aIk97G03',libre:'https://buy.stripe.com/7sY28r6PggVI35h2bO97G00'};
+function soutienLigne(){return SOUTIEN?'<p class="soul">Le quiz du jour est gratuit et sans publicité.<br><button class="lk" data-soutien>💊 Offrir un Doliprane</button></p>':''}
+function soutienTrophee(){return S.don?'<h2>💊 Trophée des soutiens</h2><div class="tri on t-o"><span style="font-size:36px;flex:none" aria-hidden="true">🏆</span><div><b>« Il est bien bon ! »</b><p class="sm">Merci d’avoir offert un Doliprane à Posologik. Ce trophée est là pour la gloire : il ne compte ni dans l’XP, ni dans le classement.</p></div></div>':''}
+function soutienBoite(html,label){const av=document.activeElement,w=document.createElement('div');w.className='psm';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',label);w.innerHTML=`<div class="card sou">${html}</div>`;
+ const close=()=>{w.remove();if(av&&av.isConnected)av.focus()};w.onclick=e=>{if(e.target===w||e.target.closest('[data-x]'))close()};
+ w.onkeydown=e=>{if(e.key=='Escape')close();if(e.key=='Tab'){const f=[...w.querySelectorAll('a,button')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}};
+ document.body.appendChild(w);const f=w.querySelector('a,button');if(f)f.focus()}
+function soutienView(){const L=(k,ic,t,p)=>`<a href="${esc(SOUTIEN[k])}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><b>${t}</b><small>${p}</small></a>`;
+ soutienBoite(`<div class="soi" aria-hidden="true">💊</div><h2>Offrir un Doliprane</h2>
+ <p>Le quiz du jour est gratuit et sans publicité. S’il vous aide au comptoir, une boîte de Doliprane aide à le faire vivre, sans ordonnance. Merci !</p>
+ <div class="sog">${L(1,'💊','1 boîte','2,18 €')}${L(2,'💊💊','2 boîtes','4,36 €')}${L(3,'💊💊💊','3 boîtes','6,54 €')}${L(5,'💊×5','La pharmacie','5 boîtes · 10,90 €')}</div>
+ <a class="btn alt" href="${esc(SOUTIEN.libre)}" target="_blank" rel="noopener noreferrer">💊 × ? Montant de votre choix</a><button class="lk" data-x>Plus tard</button>
+ <p class="mut sm">Clin d’œil seulement : aucun médicament n’est vendu. Paiement sécurisé par Stripe. Soutien volontaire, qui ne débloque aucun contenu, à part un trophée pour la gloire, et n’ouvre pas droit à une réduction d’impôt. <a href="/mentions-legales.html#soutien">En savoir plus</a></p>`,'Offrir un Doliprane')}
+function soutienMerci(){S.don=S.don||new Date().toISOString();save();
+ soutienBoite('<div class="soi" aria-hidden="true">🏆</div><h2>« Il est bien bon ! »</h2><p>Merci pour votre soutien. Votre trophée vous attend tout en bas de « Trophées et grades ».</p><button class="btn" data-x>Retour au quiz</button>','Merci pour votre soutien')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-soutien]');if(!b)return;$('#menu').hidden=true;$('#bMenu').setAttribute('aria-expanded',false);soutienView()});
+if(SOUTIEN){$('#miSoutien').hidden=false;if(new URLSearchParams(location.search).has('merci')){history.replaceState(null,'',location.pathname);soutienMerci()}}
 }

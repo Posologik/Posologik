@@ -27,6 +27,11 @@ const casBad = cas.filter(c => !c.q || !c.faut || !c.w || !c.tip || !c.m || type
 ok(casBad.length == 0, 'cas « Je délivre ? » complets, avec leur source officielle' + (casBad.length ? ' : ' + casBad.slice(0, 3).map(c => c.q).join(' | ') : ''));
 ok(PK.CATS.every(([k]) => { for (let i = 0; i < 50; i++) { const t = PK.tirer(D.l, D.cas, k); if (t.length != 10 || t.filter(c => c.ans).length != 5 || new Set(t.map(c => c.m)).size != 10) return false; } return true; }), 'parties de 10 cas : autant de oui que de non, jamais deux fois le même médicament');
 
+// Soutien : jamais de lien de paiement de test, ni de mentions légales incomplètes en ligne
+const sou = (fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8').match(/const SOUTIEN=(null|\{[^}]*\})/) || [])[1] || '', liens$ = sou.match(/https:[^']+/g) || [];
+ok(sou == 'null' || (liens$.length == 5 && new Set(liens$).size == 5 && liens$.every(l => /^https:\/\/(buy|donate)\.stripe\.com\/(?!test_)\w+$/.test(l))), 'soutien : 5 liens de paiement réels, ou bouton masqué');
+ok(!/\[[^\]]*(compléter|publication)\]/.test(['mentions-legales.html', 'confidentialite.html'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('')), 'pages légales : aucun champ à compléter');
+
 // 2. Parcours dans un vrai navigateur
 const srv = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';

@@ -4,6 +4,8 @@
   python3 scripts/delivrance.py             télécharge les listes, affiche ce qui a changé, écrit delivrance.json
   python3 scripts/delivrance.py comparer    affiche ce qui a changé sans rien écrire
 
+Après une mise à jour, lancer python3 scripts/themes.py : les pages listes/ suivent ce fichier.
+
 js/delivre.js fabrique les cas « Je délivre ? » à partir de ce fichier. La clé « cas » de delivrance.json
 contient les cas écrits à la main : ils sont gardés tels quels, à relire si leur médicament change.
 

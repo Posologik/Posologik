@@ -282,11 +282,11 @@
    "q": "Pour l’adulte de 65 ans et plus ou à risque, quel vaccin pneumococcique la HAS privilégie-t-elle désormais ?",
    "o": [
     "Capvaxive (vaccin conjugué 21-valent)",
+    "Prevenar 20 (vaccin conjugué 20-valent)",
     "Prevenar 13 seul",
-    "Le vaccin contre le zona",
     "Aucun, la vaccination n’est plus recommandée"
    ],
-   "w": "La HAS a révisé toute sa stratégie pour tenir compte des vaccins couvrant plus de sérotypes et de ceux qui circulent en France.",
+   "w": "La HAS a révisé sa stratégie pour tenir compte des vaccins couvrant plus de sérotypes. Chez l’adulte de 65 ans et plus et l’adulte à risque, Capvaxive est désormais préféré à Prevenar 20, qui était jusque-là recommandé. Prevenar 20 reste le vaccin recommandé chez le nourrisson et l’enfant.",
    "tip": "Profitez d’une vaccination antigrippale pour vérifier le statut pneumocoque des plus de 65 ans.",
    "s": "HAS, 28/07/2026",
    "u": "https://www.has-sante.fr/jcms/p_3601959/fr/revision-de-la-strategie-de-vaccination-contre-les-infections-invasives-a-pneumocoques-place-des-vaccins-a-haute-valence-prevenar-20-chez-les-nourrissons-les-enfants-et-les-adultes-et-capvaxive-chez-les-adultes",
@@ -342,15 +342,15 @@
    "org": "ANSM",
    "d": "2026-12-04",
    "t": "Stylos d’adrénaline Anapen : retour à la normale",
-   "q": "Bonne nouvelle début décembre 2026 : quel stylo d’adrénaline auto-injectable est de nouveau normalement disponible ?",
+   "q": "Stylos Anapen : pendant la tension d’approvisionnement, par quoi le médecin pouvait-il remplacer un Anapen 500 µg ?",
    "o": [
-    "Anapen",
-    "Aucun stylo d’adrénaline",
-    "Uniquement les seringues d’adrénaline à préparer",
-    "Un stylo d’insuline"
+    "Un ou deux stylos de 300 µg (Epipen, Jext ou Anapen)",
+    "Un stylo de 150 µg",
+    "Une ampoule d’adrénaline à préparer à la seringue",
+    "Rien : il fallait attendre le retour d’Anapen 500 µg"
    ],
-   "w": "L’ANSM a annoncé la remise à disposition normale des stylos Anapen après une période de tension.",
-   "tip": "Profitez du renouvellement pour vérifier la date de péremption et rappeler d’avoir toujours deux stylos sur soi.",
+   "w": "Pendant la tension, l’ANSM demandait de prescrire Epipen ou Jext à la place d’Anapen et de remplacer l’Anapen 500 µg par un ou deux stylos de 300 µg, selon la situation clinique. Le 4 décembre 2026, l’ANSM a annoncé que tous les stylos d’adrénaline étaient de nouveau normalement disponibles.",
+   "tip": "Si le patient change de marque, montrez-lui le geste : Anapen, Epipen et Jext ne s’utilisent pas tout à fait pareil. Rappelez d’avoir toujours deux stylos sur soi.",
    "s": "ANSM, mise à jour du 04/12/2026",
    "u": "https://ansm.sante.fr/actualites/tensions-dapprovisionnement-en-stylo-dadrenaline-anapen-recommandations-et-disponibilites-des-autres-stylos",
    "prog": [
@@ -3665,19 +3665,19 @@
   {
    "id": "f48",
    "c": "Posologie",
-   "q": "Azithromycine chez l’enfant : quelle est la dose journalière maximale ?",
+   "q": "Azithromycine buvable (Zithromax 40 mg/mL enfants) : quelle dose par jour pour un enfant de 30 kg ?",
    "o": [
-    "500 mg par jour",
-    "1 g par jour",
+    "500 mg par jour, la dose adulte, qui sert de plafond",
+    "600 mg par jour (20 mg/kg)",
     "250 mg par jour",
-    "40 mg/kg par jour, sans plafond"
+    "1 g par jour"
    ],
-   "w": "À partir de 25 kg, la dose est fixe : 500 mg par jour, la dose adulte, à ne pas dépasser. Sur la seringue, c’est la graduation « 25 kg = dose max/jour ».",
-   "tip": "Pour un grand enfant, vérifiez que la dose prescrite ne dépasse pas 500 mg par jour.",
+   "w": "La posologie est de 20 mg/kg par jour en une prise, pendant 3 jours, sans dépasser la dose adulte de 500 mg par jour. À partir de 25 kg, la dose est donc fixe : 500 mg par jour, soit la graduation « 25 kg = dose max/jour » de la seringue.",
+   "tip": "Pour un enfant de 25 kg ou plus, vérifiez que la dose prescrite ne dépasse pas 500 mg par jour, même si le calcul au poids donne plus.",
    "s": "RCP Zithromax 40 mg/mL enfants (base de données publique des médicaments)",
    "th": "Azithromycine",
    "dif": "Moyen",
-   "u": "https://base-donnees-publique.medicaments.gouv.fr/extrait.php?specid=67287098",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67287098/extrait",
    "res": true
   },
   {

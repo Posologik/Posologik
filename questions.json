@@ -6657,14 +6657,14 @@
    "c": "Posologie",
    "th": "AINS et aspirine",
    "dif": "Facile",
-   "q": "Naproxène sodique 220 mg (Alevetabs) chez l’adulte : quelle dose maximale par jour ?",
+   "q": "Naproxène sodique en comprimés à 220 mg, chez l’adulte : quelle dose maximale par jour ?",
    "o": [
     "3 comprimés, soit 660 mg par jour",
     "4 comprimés, soit 880 mg par jour",
     "6 comprimés, soit 1 320 mg par jour",
     "2 comprimés, soit 440 mg par jour"
    ],
-   "w": "Le RCP prévoit 1 comprimé, à renouveler si besoin toutes les 8 à 12 heures (2 comprimés en une prise si la douleur est intense), sans dépasser 3 comprimés, soit 660 mg par jour. Ne pas confondre avec le naproxène sodique 550 mg (Apranax), qui peut aller jusqu’à 1 100 mg par jour.",
+   "w": "Le RCP prévoit 1 comprimé, à renouveler si besoin toutes les 8 à 12 heures (2 comprimés en une prise si la douleur est intense), sans dépasser 3 comprimés, soit 660 mg par jour. Cette limite est propre au 220 mg, réservé aux douleurs légères à modérées et à la fièvre. Les comprimés à 275 et 550 mg (Apranax) ont d’autres indications et peuvent aller jusqu’à 1 100 mg par jour ; celui à 750 mg se prend une fois par jour. Question reformulée, avec nos excuses : la confusion était énorme, car tout tenait à la marque, Alevetabs (220 mg) ou Apranax (275, 550 et 750 mg).",
    "tip": "Réservé à l’adulte et à l’enfant à partir de 15 ans : rappelez la durée la plus courte possible.",
    "s": "RCP Alevetabs 220 mg (rubrique 4.2)",
    "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62237910/extrait"

@@ -254,7 +254,11 @@ function _startTrain(c,ex,rep){ex=ex||[];const sn=new Set(S.seen||[]),all=ofThem
 function _startErrors(){const qs=S.wrong.map(id=>BYID[id]).filter(Boolean);if(!qs.length){app.innerHTML=`<h1>Aucune erreur à revoir</h1><p class="mut">Tout est acquis pour l’instant.</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=home;return}run={mode:'train',cat:'Mes erreurs',qs:qs.slice(0,5),res:[],picks:[],i:0};quiz()}
 function _startSeen(){const pool=(S.seen||[]).map(id=>BYID[id]).filter(Boolean);if(!pool.length)return home();run={mode:'train',cat:'Questions déjà vues',qs:shuffle(pool,rng(Date.now())).slice(0,5),res:[],picks:[],i:0};quiz()}
 const isLog=()=>!!(window.PKAUTH&&window.PKAUTH.current());
-const gate=fn=>(...x)=>isLog()?fn(...x):lockView();
+/* Comptes pas encore chargés (réseau lent) : on attend jusqu'à 5 s avant de dire « Réservé aux membres »,
+   pour ne pas fermer la porte à un membre déjà connecté. Sans effet si la page a changé entre-temps. */
+let FBOK=!window.PK_FB;if(window.PK_FB)PK_FB.then(()=>{FBOK=true});
+let ATT=0;const gate=fn=>(...x)=>{const go=()=>isLog()?fn(...x):lockView();if(isLog()||FBOK)return go();
+ const n=++ATT,r=run,home0=!!app.querySelector('.week');Promise.race([PK_FB,new Promise(k=>setTimeout(k,5000))]).then(()=>{if(n==ATT&&run===r&&!!app.querySelector('.week')==home0)go()})};
 const startTrain=gate(_startTrain),startErrors=gate((...x)=>{_startErrors(...x);if(run&&run.mode=='train')run.again=()=>S.wrong.length?startErrors():home()}),startSeen=gate((...x)=>{_startSeen(...x);if(run&&run.mode=='train')run.again=()=>startSeen()});
 const startDelivre=gate(k=>{if(!window.PKDELIVRE)return location.reload();run={mode:'delivre'};PKDELIVRE.ouvrir(app,k,()=>openAcc('acc-dl'))});
 function lockView(){window.scrollTo(0,0);app.innerHTML=`<div class="lockv"><div class="lic" aria-hidden="true">🔒</div><h1>Réservé aux membres</h1><p class="mut">L’entraînement est inclus avec ton compte gratuit. Le quiz du jour reste ouvert à tous.</p><ul class="lkl"><li>🎯 S’entraîner par thème et par catégorie, sans limite</li><li>🔁 Refaire tes questions ratées et déjà vues</li><li>🎖️ Garder tes XP, tes grades et tes trophées</li><li>📱 Retrouver ta progression sur tous tes appareils</li></ul><button class="btn" id="lkJoin">Créer mon compte gratuit</button><button class="btn alt" id="lkBack">Retour à l’accueil</button></div>`;$('#lkJoin').onclick=()=>authView();$('#lkBack').onclick=home}
@@ -774,6 +778,8 @@ Promise.all([loadQ(),getJSON('flash.json',10000).catch(()=>({items:[]}))]).then(
  window.PK_LOADED=true;DATA=j;ALL=j.questions||[];DATA.flash={};(fj&&fj.items||[]).forEach(x=>{if(!x||!x.id||!x.date||!Array.isArray(x.o))return;x.c='Actualité';x.flash=true;if(!ALL.some(q=>q.id==x.id))ALL.push(x);DATA.flash[x.date]=x.id});BASE=ALL.slice();rebuild();imCheck();home();if(location.hash=='#themes'){history.replaceState(null,'',location.pathname);openAcc('acc-th')}
  /* Connexion lente ou bloquée : on n'attend pas plus de 4 s pour répondre à un lien d'entraînement. */
  if(location.hash)setTimeout(goLink,4000);
+ /* Comptes : seulement une fois l'accueil réellement à l'écran */
+ if(window.pkLoadFB)requestAnimationFrame(()=>setTimeout(()=>pkLoadFB(),100));
  if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([db,us])=>{acctBtn();if(!db||!us)return;DB=db;try{db.collection('edits').onSnapshot(snap=>{const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const E={};docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;const id=d.id||(v&&v.id);if(id&&v)E[id]=v});EDITS=E;rebuild();refreshView()},()=>{})}catch(e){}
   try{UID=await us.id()}catch(e){refreshView();return}
   try{CANEDIT=!!(await us.canEdit())}catch(e){}

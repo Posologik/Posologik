@@ -68,6 +68,15 @@ const srv = http.createServer((req, res) => {
     ok(n == 5, '5 questions du jour jouées');
     const saved = await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('pharmaj') || '{}').days || {}; return Object.values(d).map(x => (x.res || []).length); });
     ok(saved.some(x => x >= 1), 'réponses enregistrées sur l’appareil');
+    // Fin du quiz sans compte : la création de compte est proposée sous le score, jamais à un joueur connecté
+    await p.evaluate(() => { window.PKAUTH = {current: () => null}; });
+    await p.getByRole('button', {name: 'Voir mon résultat'}).click();
+    ok(/classement/.test(await p.locator('.savec').innerText()), 'fin du quiz sans compte : création de compte proposée');
+    await p.locator('[data-a="save"]').click();
+    ok(await p.getByRole('heading', {name: 'Créer mon compte gratuit'}).isVisible() && await p.locator('#au:not(.alt)').count() == 1, 'le formulaire met la création de compte en premier');
+    await p.locator('#ab').click(); await p.evaluate(() => { window.PKAUTH = {current: () => ({email: 'essai@exemple.fr', verified: true})}; });
+    await p.locator('[data-a="review"]').click();
+    ok(await p.locator('.savec').count() == 0, 'joueur connecté : pas de proposition de compte');
     // Même quiz pour tous : l'historique du joueur ne change pas le tirage, et la semaine suit le planning
     const flashDu = d => (F.items || []).some(x => x.date == d), toutes = qs.map(q => q.id);
     const historiques = [{seen: [], wrong: []}, {seen: toutes, wrong: []}, {seen: toutes.filter((_, i) => i % 2), wrong: toutes.filter((_, i) => i % 4 == 1)}];

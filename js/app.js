@@ -309,12 +309,16 @@ function answer(k,opts,q){const ok=opts[k].ok;
  $('#nx').onclick=()=>{run.i++;run.mode=='bonus'?home():last?result():quiz()};
 }
 
+/* Fin du quiz du jour, joueur sans compte : proposition placée juste sous le score.
+   Les points des 7 derniers jours sont repris au classement une fois le compte créé (pushRank). */
+function compteCard(){if(isLog()||!window.PKAUTH)return '';const p=dayPts(S.days[today()]);
+ return `<div class="card savec"><b class="svt">🏆 Créez votre compte gratuit</b><p>Suivez votre progression et entrez dans le classement.${p?` ${p>1?`Vos ${p} points`:'Votre point'} d’aujourd’hui ${p>1?'compteront':'comptera'}.`:''}</p><button class="btn" data-a="save">Créer mon compte</button><p class="mut sm">Sans compte, votre progression reste sur cet appareil.</p></div>`}
 function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,daily=run.mode!='train',canAg=run.mode=='train'&&run.again&&!(run.cat=='Mes erreurs'&&!S.wrong.length);
  app.innerHTML=`<p style="display:flex;gap:8px;justify-content:space-between;align-items:center"><button class="btn alt sm2" data-a="home">← Accueil</button>${canAg?`<button class="btn sm2" data-a="again" style="margin-left:auto">Continuer →</button>`:''}</p>
  <h1 tabindex="-1">${run.mode=='review'?'Réponses du jour':sc==n?'Bravo : '+sc+'/'+n:'Résultat : '+sc+'/'+n}</h1>
- ${daily?pill(run.res,-1,true):''}
+ ${daily?pill(run.res,-1,true):''}${run.mode=='daily'?compteCard():''}
  ${shareOk()?`<button class="btn share" data-a="share">📤 Partager mon score</button><div class="row shr"><button class="btn alt" data-a="story">📸 Partager en story</button><button class="btn alt" data-a="invite">👋 Inviter un ami</button></div>`:''}
- ${run.mode=='daily'?`<p class="mut">${streak()>1?'🔥 '+streak()+' jours d’affilée, continuez !':'Revenez demain pour 5 nouvelles questions.'}</p>${run.imNew?imReveal():''}${!isLog()&&window.PKAUTH?`<div class="card savec"><b>💾 Sauvegardez votre série</b><p class="mut sm" style="margin:4px 0 8px">Votre progression n’est enregistrée que sur cet appareil. Avec un compte gratuit, vous la retrouvez partout, même si vous changez de téléphone.</p><button class="btn alt" data-a="save">Créer mon compte gratuit</button></div>`:''}${bonusQ(today())&&S.days[today()].bonus===undefined?`<button class="btn" id="bb" style="background:var(--or)">⭐ Question bonus : délivrable sans ordonnance ?</button>`:''}`:''}
+ ${run.mode=='daily'?`<p class="mut">${streak()>1?'🔥 '+streak()+' jours d’affilée, continuez !':'Revenez demain pour 5 nouvelles questions.'}</p>${run.imNew?imReveal():''}${bonusQ(today())&&S.days[today()].bonus===undefined?`<button class="btn" id="bb" style="background:var(--or)">⭐ Question bonus : délivrable sans ordonnance ?</button>`:''}`:''}
  ${run.qs.map((q,i)=>`<div class="card" style="margin:12px 0;border-left:6px solid var(--${run.res[i]?'ok':'ko'})"><span class="tag ${q.c=='Actualité'?'actu':''}">${esc(q.c)}${q.org?' '+esc(q.org):''}</span>
  <p style="font-weight:700;margin:8px 0">${run.res[i]?'✓':'✗'} ${esc(q.q)}</p>${run.res[i]?'':`<p class="sm" style="margin:0 0 6px;color:var(--ko)">Votre réponse : ${esc(run.picks[i]||'')}</p>`}<p style="margin:0 0 6px"><b>Bonne réponse :</b> ${esc(good(q))}</p><p class="mut sm" style="margin:0">${esc(q.w)}</p>${q.tip?`<div class="tip sm"><b>Au comptoir :</b> ${esc(q.tip)}</div>`:''}${srcBox(q)}${editLink(q)}${flagBox(q)}</div>`).join('')}
  ${canAg?`<button class="btn" data-a="again" style="width:100%;margin:6px 0 4px">Continuer → 5 nouvelles questions</button>`:''}<div class="row">${S.wrong.length?`<button class="btn" data-a="errors">Retravailler mes erreurs (${S.wrong.length})</button>`:''}<button class="btn alt" data-a="home">Retour à l’accueil</button></div>`;
@@ -323,7 +327,7 @@ function result(){window.scrollTo(0,0);const sc=score(run.res),n=run.qs.length,d
  app.querySelectorAll('[data-a="again"]').forEach(b=>b.onclick=()=>run.again());
  const bb=$('#bb');if(bb)bb.onclick=startBonus;
  const sh=app.querySelector('[data-a="share"]');if(sh)sh.onclick=shareScore;
- const sv=app.querySelector('[data-a="save"]');if(sv)sv.onclick=()=>authView();
+ const sv=app.querySelector('[data-a="save"]');if(sv)sv.onclick=()=>authView(true);
  run.imNew=false;bindFlags(app);try{app.querySelector('h1').focus({preventScroll:true})}catch(e){}
 }
 
@@ -486,24 +490,25 @@ function bindData(){if(!$('#dataBox'))return;const m=$('#dMsg'),z=$('#dZone'),sa
   try{CLOUD='off';clearTimeout(cloudT);await window.PKAUTH.deleteAccount(pw,wipeCloud);try{localStorage.removeItem('pharmaj');sessionStorage.removeItem('psLater')}catch(e){}
    app.innerHTML=`<h1>Compte supprimé</h1><p>Votre compte et vos données Posologik ont été effacés. Merci d’avoir joué avec nous 💚</p><button class="btn" id="h">Retour à l’accueil</button>`;$('#h').onclick=()=>location.reload()}
   catch(x){b.disabled=false;const c=(x&&x.code)||'';say(c.includes('wrong-password')||c.includes('invalid-credential')?'Mot de passe incorrect.':c.includes('popup')?'La fenêtre de confirmation a été fermée : rien n’a été supprimé.':c.includes('too-many')?'Trop de tentatives : réessayez dans quelques minutes.':'Suppression impossible pour le moment. Réessayez, ou écrivez à contact.posologik@gmail.com.')}}}
-function authView(){window.scrollTo(0,0);if(!window.PKAUTH){home();return}
+/* neuf : on arrive pour créer un compte (fin du quiz), la création passe devant la connexion. */
+function authView(neuf){neuf=neuf===true;window.scrollTo(0,0);if(!window.PKAUTH){home();return}
  const cu=window.PKAUTH.current();
  if(cu){app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
  <div class="card"><p style="margin-top:0">Connecté avec <b>${esc(cu.email)}</b>.</p><p class="mut sm">${CLOUD=='ok'?'☁️ Votre progression est sauvegardée sur votre compte et vous suit sur tous vos appareils.':'Votre progression se synchronise avec votre compte.'}</p>
  <button class="btn alt" id="alo">Se déconnecter</button></div>${verifyBox()}${pseudoBox()}${dataBox()}<button class="btn alt" id="atr">🎖️ Mes trophées et grades (${tCount()}/${TR.length} trophées)</button>`;bindPseudo();bindData();$('#atr').onclick=trophiesView;
  $('#ab').onclick=home;$('#alo').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};return}
- app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>Mon compte Posologik</h1>
- <p class="mut">Facultatif : il sert à retrouver votre progression (série, semaine, erreurs) sur votre téléphone et votre ordinateur.</p>
+ app.innerHTML=`<p><button class="btn alt sm2" id="ab">← Accueil</button></p><h1>${neuf?'Créer mon compte gratuit':'Mon compte Posologik'}</h1>
+ <p class="mut">${neuf?'Votre série, vos points et vos erreurs vous suivent sur tous vos appareils. Choisissez ensuite un pseudo pour apparaître au classement.':'Facultatif : il sert à retrouver votre progression (série, semaine, erreurs) sur votre téléphone et votre ordinateur.'}</p>
  <div class="card edf">
  ${IAB?`<p class="iab">📱 Vous êtes dans le navigateur ${esc(IAB)} : Google y refuse la connexion. Utilisez votre adresse email ci-dessous, ou ouvrez posologik.fr dans Safari ou Chrome (menu ••• puis « Ouvrir dans le navigateur »).</p>`:''}
  <button class="btn" id="ag" style="width:100%">Continuer avec Google</button>
  <p class="sm mut" style="text-align:center;margin:6px 0 0">🔒 Connexion sécurisée par Google : aucun mot de passe à retenir, votre compte est vérifié d’office.</p>
  <p class="mut sm" style="text-align:center;margin:14px 0 4px">ou avec votre adresse email</p>
  <label>Adresse email<input id="ae" type="email" autocomplete="email"></label>
- <label>Mot de passe<input id="ap" type="password" autocomplete="current-password" minlength="6"></label>
+ <label>Mot de passe${neuf?' <span class="mut sm">(8 caractères minimum)</span>':''}<input id="ap" type="password" autocomplete="${neuf?'new-password':'current-password'}" minlength="${neuf?8:6}"></label>
  <p class="mut sm" style="margin:10px 0 6px">📧 En créant un compte par email, vous recevrez un lien pour confirmer votre adresse : il protège votre compte et vos données. Chaque membre du classement est ainsi une vraie personne : pas de faux comptes, des pseudos respectés, une communauté de confiance.</p>
  <p id="am" class="sm" role="status" style="color:var(--ko)"></p>
- <div class="row" style="flex-wrap:wrap"><button class="btn" id="ai">Se connecter</button><button class="btn alt" id="au">Créer mon compte</button></div>
+ <div class="row" style="flex-wrap:wrap">${neuf?'<button class="btn" id="au">Créer mon compte</button><button class="btn alt" id="ai">J’ai déjà un compte</button>':'<button class="btn" id="ai">Se connecter</button><button class="btn alt" id="au">Créer mon compte</button>'}</div>
  <p style="margin-top:10px"><button class="lk" id="ar">Mot de passe oublié ?</button></p>
  </div>
  <p class="sm mut">Nous enregistrons votre adresse email et votre progression dans le quiz, pour synchroniser vos appareils. Aucune donnée de santé, aucune publicité. En créant un compte, vous acceptez les <a href="/mentions-legales.html#cgu">conditions d’utilisation</a> ; détails et droits dans la <a href="/confidentialite.html">politique de confidentialité</a>. Moins de 15 ans : demandez l’accord d’un parent.</p>`;

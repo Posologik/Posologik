@@ -278,3 +278,5 @@ h1[tabindex="-1"]:focus,#qt:focus{outline:none}
 .btn.go{min-height:64px;font-size:clamp(1em,4.8vw,1.15em);padding-inline:12px;color:light-dark(#fff,#0b1220)}
 :root[data-hc="1"] .btn.go{color:light-dark(#fff,#000)}
 .plis{margin-top:40px}.plis>.acc{margin:10px 0}.grp[open]{padding-bottom:8px}.grp>.acc>summary{font-size:1em}.grp>.acc{margin:10px 0 10px 12px}.grp>.tile.rk{margin-top:0}
+/* Proposition de compte à la fin du quiz du jour */
+.savec{border:2px solid var(--g);text-align:center}.savec .svt{font:600 1.15em/1.25 Lexend,system-ui,sans-serif}.savec p{margin:6px 0 10px}.savec p.sm{margin:10px 0 0}.savec .btn{margin:0;color:light-dark(#fff,#0b1220)}

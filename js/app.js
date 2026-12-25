@@ -137,27 +137,38 @@ function home(){try{acctBtn()}catch(e){}
  const bq=bonusQ(d),bd=T?T.bonus:undefined;
  const bonusCard=bq&&done?(bd===undefined?`<div class="card" style="margin-top:12px;border:2px dashed var(--or)"><b>⭐ Question bonus</b><p class="mut sm" style="margin:4px 0 0">Délivrable sans ordonnance : oui ou non ? Elle ne compte pas dans le pilulier.</p><button class="btn" data-a="bonus" style="background:var(--or)">Jouer la question bonus</button></div>`:`<p class="sm" style="margin:10px 0 0">${bd?'⭐ Bonus du jour réussi !':'☆ Bonus du jour manqué : vous ferez mieux demain.'}</p>`):'';
  const news=ALL.filter(q=>q.c=='Actualité').sort((a,b)=>b.d.localeCompare(a.d));
- app.innerHTML=`${hello()}<h1>${done?(sc==5?'Sans faute aujourd’hui !':'C’est fait pour aujourd’hui'):'Vos 5 questions du '+JOURS[wIdx(d)]}</h1>
- <p class="mut">${fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})} · actu, posologie, conseils… · environ 3 minutes</p>
- ${(()=>{const fl=flashId(d),F=fl&&BYID[fl];if(!F)return '';const inDay=dayQs(d).some(q=>q.id==fl);return `<div class="flashb"><span class="z" aria-hidden="true">⚡</span><div><b>L’Actu-Flash</b> <span class="sm mut">· ${esc(F.org||'')} · ${fdate(F.d)}</span><br>${esc(F.t||F.q)}${inDay?'<br><span class="sm mut">Elle ouvre votre quiz du jour.</span>':''}</div>${inDay?'':'<button class="btn sm2" data-a="flash">Jouer</button>'}</div>`})()}
+ /* Premier passage (aucune réponse sur l'appareil, pas de compte connecté) : une phrase, un seul bouton. Le reste est replié plus bas. */
+ const neuf=!tot.length&&!st.length&&!isLog(),serie=streak();
+ const date=fromN(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+ const flashB=`${(()=>{const fl=flashId(d),F=fl&&BYID[fl];if(!F||dayQs(d).some(q=>q.id==fl))return '';return `<div class="flashb"><span class="z" aria-hidden="true">⚡</span><div><b>L’Actu-Flash</b> <span class="sm mut">· ${esc(F.org||'')} · ${fdate(F.d)}</span><br>${esc(F.t||F.q)}</div><button class="btn sm2" data-a="flash">Jouer</button></div>`})()}`;
+ const partage=`<div class="row shr">${tot.length?'<button class="btn alt" data-a="story">📸 Partager en story</button>':''}<button class="btn alt" data-a="invite">👋 Inviter un ami</button></div>`;
+ app.innerHTML=`${neuf?`<section class="hero"><h1>5 questions par jour sur le médicament</h1>
+ <p class="mut">Le quiz de 3 minutes des pharmaciens, préparateurs et étudiants.</p>
+ <div class="pillbox" aria-hidden="true"><div class="pill">${[0,1,2,3,4].map(i=>`<div class="cell">${pillSvg(i,true)}</div>`).join('')}</div></div>
+ <button class="btn go" data-a="start">Commencer le quiz du jour</button>
+ <p class="mut sm">Gratuit, sans inscription. Chaque réponse est expliquée et sourcée.</p>${window.PKAUTH?'<p class="sm"><button class="lk" data-a="acct">J’ai déjà un compte</button></p>':''}</section>`
+ :`${hello()}<h1>${done?(sc==5?'Sans faute aujourd’hui !':'C’est fait pour aujourd’hui'):'Vos 5 questions du '+JOURS[wIdx(d)]}</h1>
+ <p class="mut">${done?'De nouvelles questions vous attendent demain.':date+' · environ 3 minutes'}${serie>1?`<br><b>🔥 ${serie} jours d’affilée</b>`:''}</p>
  ${pill(st,done?-1:st.length,done)}
- ${done?`<div class="row"><button class="btn" data-a="review">Revoir les réponses du jour</button>${S.wrong.length?`<button class="btn alt" data-a="errors">Mes erreurs (${S.wrong.length})</button>`:''}</div>${bonusCard}<p class="mut sm">De nouvelles questions vous attendent demain.</p>`
- :`<button class="btn" data-a="start">${st.length?'Reprendre':'Commencer'}</button>`}
- ${verifyBox()}${!S.newTr&&Date.now()<Date.UTC(2026,11,27,23)?`<div class="card newc"><button class="newx" data-a="newx" aria-label="Masquer la nouveauté">✕</button><b>✨ Nouveauté de la semaine : les trophées !</b><p class="sm" style="margin:4px 0 8px">${TR.length} trophées bronze, argent, or et platine à débloquer en jouant et en explorant Posologik. Certains sont bien cachés… à vous de les trouver !</p><button class="btn sm2" data-a="newgo">🎖️ Voir mes trophées</button></div>`:''}
- ${xpCard()}
- ${tot.length?`<div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>`:''}
- <div class="row shr">${tot.length?'<button class="btn alt" data-a="story">📸 Partager en story</button>':''}<button class="btn alt" data-a="invite">👋 Inviter un ami</button></div>
- ${instCard(done)}
- ${rankOn()?`<button class="tile rk" data-a="rank"><span class="ic">🏆</span><span><b>Classement des meilleurs joueurs</b><span class="s">Top 10 de la semaine, du mois, du trimestre, du semestre et de l’année</span></span></button>`:''}
- <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}
+ ${done?`<div class="row"><button class="btn" data-a="review">Revoir les réponses du jour</button>${S.wrong.length?`<button class="btn alt" data-a="errors">Mes erreurs (${S.wrong.length})</button>`:''}</div>${bonusCard}${partage}`
+ :`<button class="btn go" data-a="start">${st.length?'Reprendre le quiz':'Commencer le quiz du jour'}</button>`}
+ ${verifyBox()}${flashB}${done&&!S.newTr&&Date.now()<Date.UTC(2026,11,27,23)?`<div class="card newc"><button class="newx" data-a="newx" aria-label="Masquer la nouveauté">✕</button><b>✨ Nouveauté de la semaine : les trophées !</b><p class="sm" style="margin:4px 0 8px">${TR.length} trophées bronze, argent, or et platine à débloquer en jouant et en explorant Posologik. Certains sont bien cachés… à vous de les trouver !</p><button class="btn sm2" data-a="newgo">🎖️ Voir mes trophées</button></div>`:''}
+ ${instCard(done)}`}
  ${CANEDIT?`<div class="card edcard"><b>✏️ Espace éditeurs</b><p class="mut sm" style="margin:4px 0 8px">${ALL.filter(q=>Array.isArray(q.o)&&!q.flash).length} questions · ${Object.keys(EDITS).length} modification(s) en ligne. Vos changements sont visibles aussitôt sur le site.</p><button class="btn" data-a="bank">Gérer les questions</button></div>`:''}
- <details class="acc" id="acc-wk"><summary>📅 Ma semaine</summary><div class="card"><div class="week">${wk}</div><div class="legend"><span><i style="background:var(--ok)"></i>5/5</span><span><i style="background:var(--or)"></i>presque (1 à 4)</span><span><i style="background:var(--ko)"></i>0/5</span></div><p class="mut sm" style="margin:10px 0 0">Questions de la semaine ${esc(DATA.semaine)}, mises à jour le ${fdate(DATA.maj)}. Touchez un jour déjà joué pour refaire ses questions.</p></div></details>
- <h2 class="seh">🎯 S’entraîner</h2>
+ <div class="plis"><details class="acc grp" id="acc-tr"><summary>🎯 S’entraîner</summary>
  <details class="acc" id="acc-th"><summary>💊 Par thème</summary><p class="mut sm" style="margin:0 0 12px">L’essentiel et des QCM corrigés, ouverts à tous.</p><div class="cats">${THEMES.map(t=>{const n=ofTheme(t.n).length;return `<a href="/entrainement/${t.s}/">${esc(t.n)}<span>${n} question${n>1?"s":""}</span></a>`}).join('')}</div></details>
  <details class="acc" id="acc-ct"><summary>🗂️ Par catégorie${isLog()?"":" 🔒"}</summary>${isLog()?"":`<p class="lockn">🔒 Réservé aux membres. <button class="lk" data-a="join">Crée ton compte gratuit</button> pour t’entraîner sans limite.</p>`}<div class="cats">${CATS.map(c=>{const qs=ALL.filter(f=>f.c==c),n=qs.length,sn=new Set(S.seen||[]),wr=new Set(S.wrong||[]),vu=qs.filter(f=>sn.has(f.id)).length,ok=qs.filter(f=>sn.has(f.id)&&!wr.has(f.id)).length,p=n?Math.round(ok*100/n):0;return `<button data-c="${esc(c)}" aria-label="${esc(c)} : ${p} % maîtrisé, ${vu} questions vues sur ${n}">${esc(c)}<span>${n} question${n>1?"s":""} · ${vu} vue${vu>1?"s":""}</span><span class="pbar" aria-hidden="true"><i style="width:${p}%"></i></span><span class="pct">${p} % maîtrisé</span></button>`}).join('')}${S.wrong.length?`<button data-c="__err">Mes erreurs<span>${S.wrong.length} à revoir</span></button>`:''}</div></details>
  <details class="acc" id="acc-dl"><summary>📋 Je délivre ?${isLog()?"":" 🔒"}</summary>${isLog()?"":`<p class="lockn">🔒 Réservé aux membres. <button class="lk" data-a="join3">Crée ton compte gratuit</button> pour t’entraîner sans limite.</p>`}<p class="mut sm" style="margin:0 0 12px">Une ordonnance arrive au comptoir : pouvez-vous délivrer ? Dix cas par partie.</p><div class="cats">${window.PKDELIVRE?PKDELIVRE.CATS.map(c=>`<button data-dl="${c[0]}">${esc(c[1])}<span>10 cas</span></button>`).join(''):''}<button data-dl="listes">🔎 Les listes complètes<span>Chercher un médicament</span></button></div><p class="mut sm" style="margin:12px 0 0">Ouvertes à tous : <a class="lk" href="/listes/medicaments-exception/">médicaments d’exception</a>, <a class="lk" href="/listes/ordonnance-securisee/">ordonnance sécurisée</a>, <a class="lk" href="/listes/prescription-initiale-hospitaliere/">prescription initiale hospitalière</a>.</p></details>
  <details class="acc" id="acc-rv"><summary>🔁 Réviser${isLog()?"":" 🔒"}</summary>${isLog()?"":`<p class="lockn">🔒 Réservé aux membres. <button class="lk" data-a="join2">Crée ton compte gratuit</button> pour refaire tes erreurs.</p>`}<div class="tiles"><button class="tile err" data-a="err2" ${S.wrong.length?"":"disabled"}><span class="ic">🔁</span><span><b>Refaire mes questions ratées</b><span class="s">${S.wrong.length?S.wrong.length+" question(s) à retravailler":"Aucune erreur pour le moment"}</span></span></button><button class="tile seen" data-a="seen" ${(S.seen||[]).filter(id=>BYID[id]).length?"":"disabled"}><span class="ic">📚</span><span><b>Rejouer les questions déjà vues</b><span class="s">${(S.seen||[]).filter(id=>BYID[id]).length} question(s) · 5 au hasard</span></span></button></div></details>
- <details class="acc" id="acc-nw"><summary>📰 L’actu médicament</summary><div class="card"><p class="mut sm" style="margin:0 0 4px">Touchez une actu pour la découvrir et ouvrir la source officielle.</p><ul class="news">${news.map(newsItem).join('')}</ul></div></details>
+ </details>
+ <details class="acc grp" id="acc-pg"><summary>🏆 Progression et classement</summary>
+ ${rankOn()?`<button class="tile rk" data-a="rank"><span class="ic">🏆</span><span><b>Classement des meilleurs joueurs</b><span class="s">Top 10 de la semaine, du mois, du trimestre, du semestre et de l’année</span></span></button>`:''}
+ ${xpCard()}
+ ${tot.length?`<div class="stats"><div class="stat"><b>🔥 ${streak()}</b><span class="mut sm">jour(s) d’affilée</span></div><div class="stat"><b>${all?Math.round(good/all*100):0} %</b><span class="mut sm">de bonnes réponses</span></div><div class="stat"><b>${tot.length}</b><span class="mut sm">jour(s) joués</span></div></div>`:''}
+ <details class="acc" id="acc-wk"><summary>📅 Ma semaine</summary><div class="card"><div class="week">${wk}</div><div class="legend"><span><i style="background:var(--ok)"></i>5/5</span><span><i style="background:var(--or)"></i>presque (1 à 4)</span><span><i style="background:var(--ko)"></i>0/5</span></div><p class="mut sm" style="margin:10px 0 0">Questions de la semaine ${esc(DATA.semaine)}, mises à jour le ${fdate(DATA.maj)}. Touchez un jour déjà joué pour refaire ses questions.</p></div></details>
+ ${done?'':partage}
+ <p class="sm mut" id="cloud" style="margin:6px 0 4px">${cloudMsg()}</p>${acctBar()}</details>
+ <details class="acc" id="acc-nw"><summary>📰 L’actu médicament</summary><div class="card"><p class="mut sm" style="margin:0 0 4px">Touchez une actu pour la découvrir et ouvrir la source officielle.</p><ul class="news">${news.map(newsItem).join('')}</ul></div></details></div>
  ${RECEIVED&&RECEIVED.length?`<h2>🚩 Errata reçus (${RECEIVED.length})</h2><div class="card"><p class="mut sm" style="margin-top:0">Visible seulement par vous (propriétaire). Ils sont relus à chaque mise à jour hebdomadaire.</p>${RECEIVED.slice(-30).reverse().map(e=>`<div class="erl"><b>${esc(e.qid)}</b> · <span class="sm mut">${esc(String(e.t).slice(0,10))} · ${esc(e.ps||('membre '+String(e.uid||'').slice(0,6)))}</span><br><span class="sm">${esc(e.q)}</span>${e.note?`<br>« ${esc(e.note)} »`:''}</div>`).join('')}</div>`:''}
  ${AVIS&&AVIS.length?avisSummary():''}
  ${S.flags.length?`<p class="mut sm">Vous avez signalé ${S.flags.length} erreur(s) possible(s). Merci de faire progresser Posologik.</p>`:''}
@@ -182,7 +193,7 @@ function home(){try{acctBtn()}catch(e){}
  if(a('bonus'))a('bonus').onclick=startBonus;
  if(a('avis'))a('avis').onclick=avisView;
  if(a('rank'))a('rank').onclick=()=>rankView();
- if(a('acct'))a('acct').onclick=authView;
+ app.querySelectorAll('[data-a="acct"]').forEach(b=>b.onclick=authView);
  if(a('logout'))a('logout').onclick=async()=>{try{await window.PKAUTH.signOut()}catch(e){}location.reload()};
  if(a('err2'))a('err2').onclick=startErrors;
  if(a('join'))a('join').onclick=()=>authView();if(a('setps'))a('setps').onclick=()=>{authView();setTimeout(()=>{const i=$('#psIn');if(i){i.scrollIntoView({block:'center'});i.focus()}},60)};if(a('join2'))a('join2').onclick=()=>authView();if(a('join3'))a('join3').onclick=()=>authView();
@@ -225,7 +236,9 @@ function avisSummary(){const n=AVIS.length,avg=k=>{const v=AVIS.map(a=>+a[k]).fi
 function startBonus(){const q=bonusQ(today());if(!q)return home();run={mode:'bonus',qs:[q],res:[],picks:[],i:0};quiz()}
 
 function startDaily(){const d=today();S.days[d]=S.days[d]||{res:[],picks:[]};const T=S.days[d];if(!T.ids)T.ids=dayQs(d).map(q=>q.id);run={mode:'daily',qs:dayQs(d),res:T.res,picks:T.picks,i:T.res.length};quiz()}
-function openAcc(id){home();const d=document.getElementById(id);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)}}
+/* Ouvre une rubrique de l'accueil, et le groupe replié qui la contient. */
+function showAcc(id){const d=document.getElementById(id);if(!d)return;const g=d.parentElement.closest('details');if(g)g.open=true;d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)}
+function openAcc(id){home();showAcc(id)}
 /* Liens venant des pages par thème : /#themes ouvre le menu, /#entrainer-avk lance l'entraînement, /#je-delivre ouvre « Je délivre ? ».
    Sans compte, le thème est gardé le temps de l'inscription (la page se recharge juste après). */
 function goLink(){if(location.hash=='#je-delivre'&&!run){history.replaceState(null,'',location.pathname);openAcc('acc-dl');return}
@@ -511,7 +524,7 @@ $('#bAcct').onclick=()=>authView();
 document.querySelectorAll('.gohome').forEach(el=>{el.onclick=()=>{$('#menu').hidden=true;home()};el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();home()}}});
 $('#bMenu').onclick=()=>{const m=$('#menu'),o=m.hidden;m.hidden=!o;$('#bMenu').setAttribute('aria-expanded',o)};
 document.addEventListener('click',ev=>{const m=$('#menu');if(!m.hidden&&!m.contains(ev.target)&&ev.target.id!='bMenu'){m.hidden=true;$('#bMenu').setAttribute('aria-expanded',false)}});
-document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>{$('#menu').hidden=true;const k=b.dataset.m;if(k.startsWith('s:')){if(!document.getElementById(k.slice(2)))home();const d=document.getElementById(k.slice(2));if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),30)}}else if(k=='med')medalsView();else if(k=='tro')trophiesView();else if(k=='err'){if(S.wrong.length)startErrors();else alertMsg('Aucune erreur pour le moment')}else if(k=='seen'){if((S.seen||[]).length)startSeen();else alertMsg('Aucune question vue pour le moment')}else if(k=='avis')avisView();else if(k=='legal')legalView();else if(k=='priv')location.href='/confidentialite.html';else if(k=='rank')rankView()});
+document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>{$('#menu').hidden=true;const k=b.dataset.m;if(k.startsWith('s:')){if(!document.getElementById(k.slice(2)))home();showAcc(k.slice(2))}else if(k=='med')medalsView();else if(k=='tro')trophiesView();else if(k=='err'){if(S.wrong.length)startErrors();else alertMsg('Aucune erreur pour le moment')}else if(k=='seen'){if((S.seen||[]).length)startSeen();else alertMsg('Aucune question vue pour le moment')}else if(k=='avis')avisView();else if(k=='legal')legalView();else if(k=='priv')location.href='/confidentialite.html';else if(k=='rank')rankView()});
 /* Partager son score du jour */
 const shareOk=()=>{const X=S.days[today()];return (run.mode=='daily'||run.mode=='review')&&!!(X&&X.done)};
 function shareTxt(){const d=today(),X=S.days[d],st=streak();

@@ -46,6 +46,7 @@ const srv = http.createServer((req, res) => {
     await p.goto(URL);
     await p.getByRole('button', {name: 'Commencer'}).waitFor({timeout: 10000});
     ok(true, 'accueil : le quiz du jour s’affiche');
+    ok(await p.waitForFunction(() => document.querySelector('script[src="/js/firebase.js"]'), null, {timeout: 6000}).then(() => true, () => false) && !/firebase\.js/.test(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')), 'vitesse : les comptes se chargent après l’accueil');
     await p.setViewportSize({width: 390, height: 664}); const go = await p.locator('[data-a="start"]').boundingBox();
     ok(go.y + go.height < 664 && await p.locator('#app .btn:visible').count() == 1, 'premier passage : un seul bouton, visible sans défiler sur téléphone');
     await p.locator('#bMenu').click(); await p.locator('[data-m="s:acc-wk"]').click();

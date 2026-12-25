@@ -769,6 +769,8 @@ Promise.all([loadQ(),getJSON('flash.json',10000).catch(()=>({items:[]}))]).then(
  window.PK_LOADED=true;DATA=j;ALL=j.questions||[];DATA.flash={};(fj&&fj.items||[]).forEach(x=>{if(!x||!x.id||!x.date||!Array.isArray(x.o))return;x.c='Actualité';x.flash=true;if(!ALL.some(q=>q.id==x.id))ALL.push(x);DATA.flash[x.date]=x.id});BASE=ALL.slice();rebuild();imCheck();home();if(location.hash=='#themes'){history.replaceState(null,'',location.pathname);openAcc('acc-th')}
  /* Connexion lente ou bloquée : on n'attend pas plus de 4 s pour répondre à un lien d'entraînement. */
  if(location.hash)setTimeout(goLink,4000);
+ /* Comptes : seulement une fois l'accueil réellement à l'écran */
+ if(window.pkLoadFB)requestAnimationFrame(()=>setTimeout(()=>pkLoadFB(),100));
  if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user')]).then(async([db,us])=>{acctBtn();if(!db||!us)return;DB=db;try{db.collection('edits').onSnapshot(snap=>{const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const E={};docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;const id=d.id||(v&&v.id);if(id&&v)E[id]=v});EDITS=E;rebuild();refreshView()},()=>{})}catch(e){}
   try{UID=await us.id()}catch(e){refreshView();return}
   try{CANEDIT=!!(await us.canEdit())}catch(e){}

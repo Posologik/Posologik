@@ -46,6 +46,11 @@ const srv = http.createServer((req, res) => {
     await p.goto(URL);
     await p.getByRole('button', {name: 'Commencer'}).waitFor({timeout: 10000});
     ok(true, 'accueil : le quiz du jour s’affiche');
+    await p.setViewportSize({width: 390, height: 664}); const go = await p.locator('[data-a="start"]').boundingBox();
+    ok(go.y + go.height < 664 && await p.locator('#app .btn:visible').count() == 1, 'premier passage : un seul bouton, visible sans défiler sur téléphone');
+    await p.locator('#bMenu').click(); await p.locator('[data-m="s:acc-wk"]').click();
+    ok(await p.locator('#acc-wk .week').isVisible(), 'menu : « Ma semaine » s’ouvre, même rangée dans un groupe');
+    await p.setViewportSize({width: 1280, height: 720}); await p.goto(URL);
     await p.getByRole('button', {name: 'Commencer'}).click();
     let n = 0;
     for (let i = 0; i < 5; i++) {
@@ -97,9 +102,9 @@ const srv = http.createServer((req, res) => {
     await p.getByRole('heading', {name: 'Réservé aux membres'}).waitFor({timeout: 10000});
     ok(!p.url().includes('#'), 'entraînement sur un thème sans compte : compte gratuit proposé');
     // Je délivre ? : réservé aux membres, puis une partie complète et les listes avec un compte simulé
-    await p.goto(URL + 'a-propos.html'); await p.goto(URL); await p.locator('#acc-dl summary').click(); await p.locator('[data-dl="securisee"]').click();
+    await p.goto(URL + 'a-propos.html'); await p.goto(URL); await p.locator('#acc-tr > summary').click(); await p.locator('#acc-dl summary').click(); await p.locator('[data-dl="securisee"]').click();
     ok(await p.getByRole('heading', {name: 'Réservé aux membres'}).isVisible(), '« Je délivre ? » sans compte : compte gratuit proposé');
-    await p.goto(URL); await p.locator('#acc-dl summary').click();
+    await p.goto(URL); await p.locator('#acc-tr > summary').click(); await p.locator('#acc-dl summary').click();
     await p.evaluate(() => { window.PKAUTH = Object.assign({}, window.PKAUTH, {current: () => ({uid: 'essai'})}); });
     await p.locator('[data-dl="exception"]').click();
     for (let i = 0; i < 10; i++) { await p.locator('.opt').nth(i % 2).click(); await p.locator('#nx').click(); }
@@ -112,7 +117,7 @@ const srv = http.createServer((req, res) => {
       const J = [['Zoe',30],['Ana',25],['Ben',25],['Cam',20],['Dan',18],['Eve',15],['Fay',12],['Gus',11],['Hal',10],['Ida',7],['Jo',7],['Kim',7],['Lou',2]].map(([p,n],i) => ({id:'u'+i,p,n}));
       const f = (x,k) => ({id:x.id,p:x.p,[k]:x.n});
       window.__pkfb({use: n => n=='db' ? {collection:()=>({onSnapshot(){}}), top:async(p,k,n)=>J.slice(0,n).map(x=>f(x,k)), same:async(p,k,v)=>J.filter(x=>x.n==v).map(x=>f(x,k))} : {id:async()=>{throw Error('signed-out')}}});`}));
-    await pr.goto(URL); await pr.locator('[data-a="rank"]').first().click(); await pr.locator('.rank li').first().waitFor({timeout: 10000});
+    await pr.goto(URL); await pr.locator('#acc-pg > summary').click(); await pr.locator('[data-a="rank"]').first().click(); await pr.locator('.rank li').first().waitFor({timeout: 10000});
     const rg = await pr.locator('.rank li').evaluateAll(x => x.map(l => l.querySelector('.rpos').getAttribute('aria-label') + ' ' + l.querySelector('.rname b').textContent));
     ok(rg.join() == '1er Zoe,2e ex æquo Ana,2e ex æquo Ben,4e Cam,5e Dan,6e Eve,7e Fay,8e Gus,9e Hal,10e ex æquo Ida,10e ex æquo Jo,10e ex æquo Kim', 'classement : top 10, ex æquo au même rang et tous affichés');
     await pr.close();
@@ -125,7 +130,7 @@ const srv = http.createServer((req, res) => {
         const V = ${confirme}, B = {}; window.ECRITS = [];
         window.PKAUTH = {current: () => ({email: 'essai@exemple.fr', verified: V}), sendVerify: async () => { window.ENVOIS = (window.ENVOIS || 0) + 1; }, refreshVerified: async () => false};
         window.__pkfb({use: n => n=='db' ? {collection:()=>({onSnapshot(){}}), top:async()=>[], doc:p=>({get:async()=>B[p]?{data:()=>B[p]}:null, delete:async()=>{}, set:async v=>{if(!V&&/^(pseudos|classement)/.test(p))throw Error('refus');B[p]=v;if(p.startsWith('classement'))ECRITS.push(v.jp)}})} : {id:async()=>'moi',canEdit:async()=>false}});`}));
-      await pv.goto(URL); await pv.getByText('Connecté :').waitFor({timeout: 10000}); await pv.waitForTimeout(1000);
+      await pv.goto(URL); await pv.getByText('Connecté :').waitFor({state: 'attached', timeout: 10000}); await pv.waitForTimeout(1000);
       const boite = await pv.locator('#app .vfy').count(), fenetre = await pv.locator('.psm .vfy').count(), ecrits = (await pv.evaluate(() => window.ECRITS)).join();
       ok(confirme ? boite == 0 && fenetre == 0 && ecrits == '3,5,5' : boite == 1 && fenetre == 1 && ecrits == '', confirme ? 'email confirmé : les jours déjà joués sont rattrapés au classement' : 'email non confirmé : fenêtre à la connexion et rappel sur l’accueil');
       if (!confirme) {
@@ -133,7 +138,7 @@ const srv = http.createServer((req, res) => {
         await pv.locator('.psm [data-v="send"]').click(); await pv.locator('.psm [data-v="msg"]', {hasText: 'Email envoyé'}).waitFor({timeout: 5000});
         await pv.locator('.psm [data-v="done"]').click(); await pv.locator('.psm [data-v="msg"]', {hasText: 'pas encore confirmée'}).waitFor({timeout: 5000});
         ok(await pv.evaluate(() => window.ENVOIS) == 1, 'fenêtre : le lien est envoyé une fois');
-        await pv.locator('#vfLater').click(); await pv.reload(); await pv.getByText('Connecté :').waitFor({timeout: 10000}); await pv.waitForTimeout(1000);
+        await pv.locator('#vfLater').click(); await pv.reload(); await pv.getByText('Connecté :').waitFor({state: 'attached', timeout: 10000}); await pv.waitForTimeout(1000);
         ok(await pv.locator('.psm').count() == 0, 'fenêtre : « Plus tard » la ferme jusqu’à la prochaine visite');
       }
       await pv.close();

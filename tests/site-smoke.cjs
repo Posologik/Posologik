@@ -104,14 +104,21 @@ const srv = http.createServer((req, res) => {
     ok(!p.url().includes('#'), 'entraînement sur un thème sans compte : compte gratuit proposé');
     // Je délivre ? : réservé aux membres, puis une partie complète et les listes avec un compte simulé
     await p.goto(URL + 'a-propos.html'); await p.goto(URL); await p.locator('#acc-tr > summary').click(); await p.locator('#acc-dl summary').click(); await p.locator('[data-dl="securisee"]').click();
-    ok(await p.getByRole('heading', {name: 'Réservé aux membres'}).isVisible(), '« Je délivre ? » sans compte : compte gratuit proposé');
+    ok(await p.getByRole('heading', {name: 'Réservé aux membres'}).waitFor({timeout: 10000}).then(() => true, () => false), '« Je délivre ? » sans compte : compte gratuit proposé');
     await p.goto(URL); await p.locator('#acc-tr > summary').click(); await p.locator('#acc-dl summary').click();
-    await p.evaluate(() => { window.PKAUTH = Object.assign({}, window.PKAUTH, {current: () => ({uid: 'essai'})}); });
+    // Compte simulé posé une fois les comptes chargés (sinon le vrai Firebase le remplacerait), sans le thème Lithium laissé en attente plus haut
+    await p.evaluate(async () => { sessionStorage.removeItem('pkTheme'); await window.PK_FB; window.PKAUTH = Object.assign({}, window.PKAUTH, {current: () => ({uid: 'essai'})}); });
     await p.locator('[data-dl="exception"]').click();
     for (let i = 0; i < 10; i++) { await p.locator('.opt').nth(i % 2).click(); await p.locator('#nx').click(); }
     ok(await p.locator('.dll li').count() == 10, '« Je délivre ? » : partie de 10 cas jouée, bilan affiché');
     await p.locator('#dlL').click(); await p.locator('#dlC').fill('pregabaline');
     ok(/Ordonnance sécurisée/.test(await p.locator('#dlO').innerText()), 'listes complètes : recherche d’un médicament');
+    // Membre qui clique avant que son compte soit chargé : la partie s'ouvre, sans « Réservé aux membres »
+    const pl = await b.newPage(); pl.on('pageerror', e => errs.push(e.message));
+    await pl.route('**/js/firebase.js', async r => { await new Promise(s => setTimeout(s, 1500)); await r.fulfill({contentType: 'text/javascript', body: `window.PKAUTH = {current: () => ({email: 'essai@exemple.fr', verified: true})}; window.__pkfb({use: () => null});`}); });
+    await pl.goto(URL, {waitUntil: 'commit'}); await pl.locator('#acc-tr > summary').click(); await pl.locator('#acc-dl summary').click(); await pl.locator('[data-dl="exception"]').click();
+    ok(!await pl.evaluate(() => !!window.PKAUTH) && await pl.locator('.opt').first().waitFor({timeout: 8000}).then(() => true, () => false), 'comptes lents : un membre qui clique tôt accède à sa partie');
+    await pl.close();
     // Classement : 10 places, même rang pour les ex æquo, y compris au-delà de la 10e ligne (base simulée)
     const pr = await b.newPage(); pr.on('pageerror', e => errs.push(e.message));
     await pr.route('**/js/firebase.js', r => r.fulfill({contentType: 'text/javascript', body: `

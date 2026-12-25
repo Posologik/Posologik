@@ -1,6 +1,24 @@
 {
- "maj": "2026-12-24",
+ "maj": "2026-12-25",
  "items": [
+  {
+   "id": "x20261226",
+   "date": "2026-12-26",
+   "org": "ANSM",
+   "d": "2026-12-24",
+   "t": "Paxlovid : en tension en ville, en rupture à l'hôpital",
+   "q": "Le Covid-19 circule et une ordonnance de Paxlovid arrive au comptoir. Quelle est la situation, selon la fiche ANSM du 24 décembre 2026 ?",
+   "o": [
+    "Tension en ville, avec des quantités limitées et un stock de dépannage d'urgence ; rupture à l'hôpital ; retour prévu fin janvier 2027",
+    "Rupture en ville, sans aucun stock de dépannage possible ; approvisionnement normal à l'hôpital ; retour prévu fin janvier 2027",
+    "Tension en ville, avec une délivrance réservée aux patients de 65 ans et plus ; rupture à l'hôpital ; retour prévu début janvier 2027",
+    "Arrêt de commercialisation en ville, une fois les derniers stocks écoulés ; maintien à l'hôpital seulement ; aucun retour prévu"
+   ],
+   "w": "La fiche explique la tension par une hausse des ventes. En ville, le laboratoire Pfizer limite les quantités livrées ; à l'hôpital, la distribution est restreinte. Un stock de dépannage d'urgence existe pour les deux circuits, et les grossistes-répartiteurs n'ont pas le droit d'exporter. Le retour est annoncé pour fin janvier 2027 au niveau du laboratoire, puis il faut compter de quelques jours à plusieurs semaines avant l'arrivée en pharmacie. La fiche ne cite aucune alternative et ne réserve pas la délivrance à certains patients.",
+   "tip": "Le traitement doit commencer dans les 5 jours après le début des symptômes : vérifiez le stock dès la réception de l'ordonnance et, si la boîte manque, appelez le prescripteur sans attendre. Contrôlez aussi la fonction rénale et les interactions (colchicine, simvastatine, millepertuis…).",
+   "s": "ANSM, disponibilité de Paxlovid, fiche du 24/12/2026 ; conseil : RCP de Paxlovid (EMA)",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/paxlovid-150-mg-100-mg-comprime-pellicule-nirmatrelvir-ritonavir"
+  },
   {
    "id": "x20261225",
    "date": "2026-12-25",

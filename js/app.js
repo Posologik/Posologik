@@ -423,8 +423,8 @@ async function pushRank(){if(!DB||!UID||!S.pseudo||rankBusy)return;const t=today
    const n=Object.assign({},o,{p:S.pseudo,k:psKey(S.pseudo),j:d,jp:prev+delta});Object.values(perKeys(d)).forEach(x=>n[x]=(o[x]||0)+delta);
    await ref.set(n);o=n}
   RANKC={}}catch(e){}finally{rankBusy=false}}
-async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v;if(!DB||!DB.top)throw Error('hors');let v=(await DB.top('classement',f,10)).filter(x=>x.p&&x[f]>0);
- if(v.length==10&&DB.same)try{const e=await DB.same('classement',f,v[9][f]);v=v.concat(e.filter(x=>x.p&&!v.some(y=>y.id===x.id)))}catch(e){}
+async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v;const db=DB||(window.claude&&claude.use?await claude.use('db'):null);if(!db||!db.top)throw Error('hors');let v=(await db.top('classement',f,10)).filter(x=>x.p&&x[f]>0);
+ if(v.length==10&&db.same)try{const e=await db.same('classement',f,v[9][f]);v=v.concat(e.filter(x=>x.p&&!v.some(y=>y.id===x.id)))}catch(e){}
  v.sort((a,b)=>b[f]-a[f]||a.p.localeCompare(b.p,'fr'));v.forEach(x=>{x.r=1+v.filter(y=>y[f]>x[f]).length;x.ex=v.some(y=>y!==x&&y[f]===x[f])});RANKC[f]={t:Date.now(),v};return v}
 function rankView(per){window.scrollTo(0,0);visit('rank');per=per||'w';const d=today(),K=perKeys(d),f=K[per],log=isLog();
  app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1 class="rh">🏆 Top 10 <select id="rsel" class="rsel" aria-label="Période du classement">${RK.map(([k,l])=>`<option value="${k}"${k==per?' selected':''}>${l}</option>`).join('')}</select></h1>
@@ -795,7 +795,7 @@ Promise.all([loadQ(),getJSON('flash.json',10000).catch(()=>({items:[]}))]).then(
   if(S.pseudo){claimPseudo(S.pseudo).then(r=>{if(r=='ok')pushRank();if(r=='pris'){S.pseudo='';save();try{sessionStorage.removeItem('psLater')}catch(e){}try{refreshView();askPseudo()}catch(e){}}})}
   if(CANEDIT)try{const snap=await db.collection('errata').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(Object.assign({uid:d.id},x)))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));RECEIVED=out.filter((x,i)=>i==0||flagKey(x)!==flagKey(out[i-1]))}catch(e){}
   if(CANEDIT)try{const snap=await db.collection('avis').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));AVIS=out}catch(e){}
-  if(!run&&!$('#f_send'))home();
+  if($('#rsel'))rankView($('#rsel').value);else if(!run&&!$('#f_send'))home();
  }).catch(()=>{}).then(goLink);else goLink();
 }).catch(e=>{if(window.PK_LOADED&&DATA){try{console.error(e)}catch(x){}loadFail('Oups, un souci d’affichage','Posologik n’a pas réussi à afficher la page. Réessayez : votre progression est conservée.')}
  else loadFail('Questions indisponibles','Le fichier des questions de la semaine n’a pas pu être chargé, la connexion semble lente ou coupée. Vérifiez votre réseau puis réessayez.')});

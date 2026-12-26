@@ -175,11 +175,12 @@ function home(){try{acctBtn()}catch(e){}
  <div class="soc"><span class="sm mut">Suivez Posologik</span>
   <a href="https://www.instagram.com/posologik/" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur Instagram"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
   <a href="https://www.tiktok.com/@posologik" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur TikTok"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.3c0-3.4 2.8-5.9 6.3-5.6v3.3c-.3-.1-.6-.1-.9-.1-1.5 0-2.6 1.1-2.6 2.5s1.1 2.5 2.5 2.5c1.5 0 2.6-1.1 2.6-2.7V3h3.7z"/></svg><span>TikTok</span></a>
+  <a href="https://www.linkedin.com/company/posologik/" target="_blank" rel="noopener noreferrer" aria-label="Posologik sur LinkedIn"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 7.8v.1M12 16v-5M12 13.2c0-1.4 1-2.2 2.1-2.2S16 11.8 16 13.2V16"/></svg><span>LinkedIn</span></a>
  </div>
  <p class="disc">Posologik est un quiz gratuit de pharmacie : 5 QCM par jour, corrigés et sourcés, pour les pharmaciens, les préparateurs et les étudiants. <a class="lk" href="/entrainement/">Voir tous les QCM corrigés et les listes de délivrance</a>.</p>
  <div data-nosnippet><p class="disc" style="margin-top:12px">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin. Actualités issues de l’ANSM et de la HAS, valables pour la France métropolitaine ; dans les DROM-COM, certaines mesures (contingentements, remplacements) peuvent différer, ce qui est précisé quand l’ANSM l’indique. Une erreur ? Utilisez « Signaler une erreur » sous chaque question.</p></div>
  ${soutienLigne()}
- <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue,#1557b0)">À propos de Posologik</a><br><a class="lk" href="/mentions-legales.html">Mentions légales</a> · <a class="lk" href="/confidentialite.html">Confidentialité et vos données</a></p>`;
+ <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--g)">À propos de Posologik</a><br><a class="lk" href="/mentions-legales.html">Mentions légales</a> · <a class="lk" href="/confidentialite.html">Confidentialité et vos données</a></p>`;
  keep.forEach(k=>{const x=document.getElementById(k)||app.querySelector(`details[data-k="${CSS.escape(k)}"]`);if(x)x.open=true});
  if(wasHome)window.scrollTo(0,sy);else if(focusK){const x=app.querySelector(`details[data-k="${CSS.escape(focusK)}"]`);if(x)setTimeout(()=>x.scrollIntoView({block:'center'}),30)}
  app.querySelectorAll('[data-nq]').forEach(b=>b.onclick=()=>{const q=BYID[b.dataset.nq];if(!q)return;REOPEN=['acc-nw',q.id];run={mode:'train',cat:'L’actu médicament',qs:[q],res:[],picks:[],i:0};quiz()});
@@ -422,8 +423,8 @@ async function pushRank(){if(!DB||!UID||!S.pseudo||rankBusy)return;const t=today
    const n=Object.assign({},o,{p:S.pseudo,k:psKey(S.pseudo),j:d,jp:prev+delta});Object.values(perKeys(d)).forEach(x=>n[x]=(o[x]||0)+delta);
    await ref.set(n);o=n}
   RANKC={}}catch(e){}finally{rankBusy=false}}
-async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v;if(!DB||!DB.top)throw Error('hors');let v=(await DB.top('classement',f,10)).filter(x=>x.p&&x[f]>0);
- if(v.length==10&&DB.same)try{const e=await DB.same('classement',f,v[9][f]);v=v.concat(e.filter(x=>x.p&&!v.some(y=>y.id===x.id)))}catch(e){}
+async function rankTop(f){const c=RANKC[f];if(c&&Date.now()-c.t<60000)return c.v;const db=DB||(window.claude&&claude.use?await claude.use('db'):null);if(!db||!db.top)throw Error('hors');let v=(await db.top('classement',f,10)).filter(x=>x.p&&x[f]>0);
+ if(v.length==10&&db.same)try{const e=await db.same('classement',f,v[9][f]);v=v.concat(e.filter(x=>x.p&&!v.some(y=>y.id===x.id)))}catch(e){}
  v.sort((a,b)=>b[f]-a[f]||a.p.localeCompare(b.p,'fr'));v.forEach(x=>{x.r=1+v.filter(y=>y[f]>x[f]).length;x.ex=v.some(y=>y!==x&&y[f]===x[f])});RANKC[f]={t:Date.now(),v};return v}
 function rankView(per){window.scrollTo(0,0);visit('rank');per=per||'w';const d=today(),K=perKeys(d),f=K[per],log=isLog();
  app.innerHTML=`<p><button class="btn alt sm2" data-a="home">← Accueil</button></p><h1 class="rh">🏆 Top 10 <select id="rsel" class="rsel" aria-label="Période du classement">${RK.map(([k,l])=>`<option value="${k}"${k==per?' selected':''}>${l}</option>`).join('')}</select></h1>
@@ -510,7 +511,7 @@ function authView(neuf){neuf=neuf===true;window.scrollTo(0,0);if(!window.PKAUTH)
  <p class="mut sm" style="text-align:center;margin:14px 0 4px">ou avec votre adresse email</p>
  <label>Adresse email<input id="ae" type="email" autocomplete="email"></label>
  <label>Mot de passe${neuf?' <span class="mut sm">(8 caractères minimum)</span>':''}<input id="ap" type="password" autocomplete="${neuf?'new-password':'current-password'}" minlength="${neuf?8:6}"></label>
- <p class="mut sm" style="margin:10px 0 6px">📧 En créant un compte par email, vous recevrez un lien pour confirmer votre adresse : il protège votre compte et vos données. Chaque membre du classement est ainsi une vraie personne : pas de faux comptes, des pseudos respectés, une communauté de confiance.</p>
+ <p class="mut sm" style="margin:10px 0 6px">📧 En créant un compte par email, vous recevrez un lien pour confirmer votre adresse : il protège votre compte et limite les faux comptes dans le classement.</p>
  <p id="am" class="sm" role="status" style="color:var(--ko)"></p>
  <div class="row" style="flex-wrap:wrap">${neuf?'<button class="btn" id="au">Créer mon compte</button><button class="btn alt" id="ai">J’ai déjà un compte</button>':'<button class="btn" id="ai">Se connecter</button><button class="btn alt" id="au">Créer mon compte</button>'}</div>
  <p style="margin-top:10px"><button class="lk" id="ar">Mot de passe oublié ?</button></p>
@@ -532,6 +533,12 @@ function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=wind
 $('#bAcct').onclick=()=>authView();
 document.querySelectorAll('.gohome').forEach(el=>{el.onclick=()=>{$('#menu').hidden=true;home()};el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();home()}}});
 $('#bMenu').onclick=()=>{const m=$('#menu'),o=m.hidden;m.hidden=!o;$('#bMenu').setAttribute('aria-expanded',o)};
+/* Clavier : Échap ferme le menu ou la fenêtre ouverte, Tab reste dans la fenêtre */
+document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.key!='Escape'&&e.key!='Tab')return;const w=[...document.querySelectorAll('.psm')].pop();
+ if(!w){const m=$('#menu');if(e.key=='Escape'&&!m.hidden){m.hidden=true;$('#bMenu').setAttribute('aria-expanded',false);$('#bMenu').focus()}return}
+ if(e.key=='Escape'){const l=w.querySelector('#psLater');if(l)l.click();return}
+ const f=[...w.querySelectorAll('a[href],button,input,textarea')].filter(x=>!x.disabled&&x.offsetParent),a=f[0],z=f[f.length-1],c=document.activeElement;if(!a)return;
+ if(!w.contains(c)||(e.shiftKey?c==a:c==z)){e.preventDefault();(e.shiftKey?z:a).focus()}});
 document.addEventListener('click',ev=>{const m=$('#menu');if(!m.hidden&&!m.contains(ev.target)&&ev.target.id!='bMenu'){m.hidden=true;$('#bMenu').setAttribute('aria-expanded',false)}});
 document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>{$('#menu').hidden=true;const k=b.dataset.m;if(k.startsWith('s:')){if(!document.getElementById(k.slice(2)))home();showAcc(k.slice(2))}else if(k=='med')medalsView();else if(k=='tro')trophiesView();else if(k=='err'){if(S.wrong.length)startErrors();else alertMsg('Aucune erreur pour le moment')}else if(k=='seen'){if((S.seen||[]).length)startSeen();else alertMsg('Aucune question vue pour le moment')}else if(k=='avis')avisView();else if(k=='legal')legalView();else if(k=='priv')location.href='/confidentialite.html';else if(k=='rank')rankView()});
 /* Partager son score du jour */
@@ -743,7 +750,7 @@ let TSHOW=false;
 function tShow(){if(TSHOW||!TQ.length)return;let html,len=3600;
  if(TQ.length>3){const n=TQ.length,best=TQ.map(i=>TRB[i]).sort((a,b)=>'poab'.indexOf(a.t)-'poab'.indexOf(b.t))[0];TQ=[];html=`${cup(best,true,40)}<span><small>🏆 ${n} trophées débloqués</small><b>Dont « ${esc(best.n)} »</b><span>Retrouvez-les dans Trophées et grades</span></span>`;len=4600}
  else{const x=TRB[TQ.shift()];html=`${cup(x,true,40)}<span><small>🏆 Trophée débloqué${x.h?' · caché':''}</small><b>${esc(x.n)}</b><span>${TT[x.t][0]} · ${rarL(x.r)}</span></span>`;if(x.t=='p')pillRain()}
- TSHOW=true;const el=document.createElement('button');el.className='trt';el.setAttribute('role','status');el.innerHTML=html;el.onclick=()=>{el.remove();trophiesView()};document.body.appendChild(el);
+ TSHOW=true;const el=document.createElement('button');el.className='trt';el.setAttribute('aria-live','polite');el.innerHTML=html;el.onclick=()=>{el.remove();trophiesView()};document.body.appendChild(el);
  setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();TSHOW=false;tShow()},350)},len)}
 function pillRain(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='prain';box.setAttribute('aria-hidden','true');
  for(let i=0;i<28;i++){const s=document.createElement('span');s.textContent=['💊','💊','🏆','⭐','💚'][i%5];s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*1.2)+'s';s.style.fontSize=(18+Math.random()*18)+'px';box.appendChild(s)}
@@ -788,26 +795,26 @@ Promise.all([loadQ(),getJSON('flash.json',10000).catch(()=>({items:[]}))]).then(
   if(S.pseudo){claimPseudo(S.pseudo).then(r=>{if(r=='ok')pushRank();if(r=='pris'){S.pseudo='';save();try{sessionStorage.removeItem('psLater')}catch(e){}try{refreshView();askPseudo()}catch(e){}}})}
   if(CANEDIT)try{const snap=await db.collection('errata').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(Object.assign({uid:d.id},x)))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));RECEIVED=out.filter((x,i)=>i==0||flagKey(x)!==flagKey(out[i-1]))}catch(e){}
   if(CANEDIT)try{const snap=await db.collection('avis').get();const docs=(snap&&snap.docs)||(Array.isArray(snap)?snap:[]);const out=[];docs.forEach(d=>{const v=typeof d.data=='function'?d.data():d;(v&&v.items||[]).forEach(x=>out.push(x))});out.sort((a,b)=>String(a.t).localeCompare(String(b.t)));AVIS=out}catch(e){}
-  if(!run&&!$('#f_send'))home();
+  if($('#rsel'))rankView($('#rsel').value);else if(!run&&!$('#f_send'))home();
  }).catch(()=>{}).then(goLink);else goLink();
 }).catch(e=>{if(window.PK_LOADED&&DATA){try{console.error(e)}catch(x){}loadFail('Oups, un souci d’affichage','Posologik n’a pas réussi à afficher la page. Réessayez : votre progression est conservée.')}
  else loadFail('Questions indisponibles','Le fichier des questions de la semaine n’a pas pu être chargé, la connexion semble lente ou coupée. Vérifiez votre réseau puis réessayez.')});
 
-/* Soutien volontaire « Offrir un Doliprane » : un lien de paiement Stripe par nombre de boîtes, plus un montant libre.
+/* Soutien volontaire « Offrir un placebo » : un lien de paiement Stripe par nombre de boîtes, plus un montant libre.
    Sans liens, rien ne s'affiche. Après le paiement, Stripe renvoie vers /?merci=1 : simple remerciement, sans vérification. */
 const SOUTIEN={1:'https://buy.stripe.com/bJe14n1uWbBoaxJdUw97G0e',2:'https://buy.stripe.com/9B63cv6PgfRE21ddUw97G02',3:'https://buy.stripe.com/3cIeVd4H8fRE8pB6s497G01',5:'https://buy.stripe.com/6oU00jflMcFsgW7aIk97G03',libre:'https://buy.stripe.com/7sY28r6PggVI35h2bO97G00'};
-function soutienLigne(){return SOUTIEN?'<p class="soul">Le quiz du jour est gratuit et sans publicité.<br><button class="lk" data-soutien>💊 Offrir un Doliprane</button></p>':''}
-function soutienTrophee(){return S.don?'<h2>💊 Trophée des soutiens</h2><div class="tri on t-o"><span style="font-size:36px;flex:none" aria-hidden="true">🏆</span><div><b>« Il est bien bon ! »</b><p class="sm">Merci d’avoir offert un Doliprane à Posologik. Ce trophée est là pour la gloire : il ne compte ni dans l’XP, ni dans le classement.</p></div></div>':''}
+function soutienLigne(){return SOUTIEN?'<p class="soul">Le quiz du jour est gratuit et sans publicité.<br><button class="lk" data-soutien>💊 Offrir un placebo</button></p>':''}
+function soutienTrophee(){return S.don?'<h2>💊 Trophée des soutiens</h2><div class="tri on t-o"><span style="font-size:36px;flex:none" aria-hidden="true">🏆</span><div><b>« Il est bien bon ! »</b><p class="sm">Merci d’avoir offert un placebo à Posologik : il va déjà mieux. Ce trophée est là pour la gloire : il ne compte ni dans l’XP, ni dans le classement.</p></div></div>':''}
 function soutienBoite(html,label){const av=document.activeElement,w=document.createElement('div');w.className='psm';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',label);w.innerHTML=`<div class="card sou">${html}</div>`;
  const close=()=>{w.remove();if(av&&av.isConnected)av.focus()};w.onclick=e=>{if(e.target===w||e.target.closest('[data-x]'))close()};
  w.onkeydown=e=>{if(e.key=='Escape')close();if(e.key=='Tab'){const f=[...w.querySelectorAll('a,button')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}};
  document.body.appendChild(w);const f=w.querySelector('a,button');if(f)f.focus()}
 function soutienView(){const L=(k,ic,t,p)=>`<a href="${esc(SOUTIEN[k])}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><b>${t}</b><small>${p}</small></a>`;
- soutienBoite(`<div class="soi" aria-hidden="true">💊</div><h2>Offrir un Doliprane</h2>
- <p>Le quiz du jour est gratuit et sans publicité. S’il vous aide au comptoir, une boîte de Doliprane aide à le faire vivre, sans ordonnance. Merci !</p>
+ soutienBoite(`<div class="soi" aria-hidden="true">💊</div><h2>Offrir un placebo</h2>
+ <p>Le quiz du jour est gratuit et sans publicité. S’il vous aide au comptoir, offrez-lui un placebo : aucun effet sur votre score, mais Posologik se sent tout de suite mieux. Merci !</p>
  <div class="sog">${L(1,'💊','1 boîte','2,18 €')}${L(2,'💊💊','2 boîtes','4,36 €')}${L(3,'💊💊💊','3 boîtes','6,54 €')}${L(5,'💊×5','La pharmacie','5 boîtes · 10,90 €')}</div>
  <a class="btn alt" href="${esc(SOUTIEN.libre)}" target="_blank" rel="noopener noreferrer">💊 × ? Montant de votre choix</a><button class="lk" data-x>Plus tard</button>
- <p class="mut sm">Clin d’œil seulement : aucun médicament n’est vendu. Paiement sécurisé par Stripe. Soutien volontaire, qui ne débloque aucun contenu, à part un trophée pour la gloire, et n’ouvre pas droit à une réduction d’impôt. <a href="/mentions-legales.html#soutien">En savoir plus</a></p>`,'Offrir un Doliprane')}
+ <p class="mut sm">Clin d’œil seulement : ni médicament ni placebo n’est vendu. Paiement sécurisé par Stripe. Soutien volontaire, qui ne débloque aucun contenu, à part un trophée pour la gloire, et n’ouvre pas droit à une réduction d’impôt. <a href="/mentions-legales.html#soutien">En savoir plus</a></p>`,'Offrir un placebo')}
 function soutienMerci(){S.don=S.don||new Date().toISOString();save();
  soutienBoite('<div class="soi" aria-hidden="true">🏆</div><h2>« Il est bien bon ! »</h2><p>Merci pour votre soutien. Votre trophée vous attend tout en bas de « Trophées et grades ».</p><button class="btn" data-x>Retour au quiz</button>','Merci pour votre soutien')}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-soutien]');if(!b)return;$('#menu').hidden=true;$('#bMenu').setAttribute('aria-expanded',false);soutienView()});

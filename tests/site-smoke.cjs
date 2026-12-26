@@ -97,6 +97,19 @@ const srv = http.createServer((req, res) => {
     ok(pareil, 'même quiz du jour quel que soit l’historique du joueur');
     ok(cinq, '5 questions différentes chaque jour, même hors planning');
     ok(suit, 'le quiz du jour suit le planning de la semaine');
+    // Référencement : chaque page du plan du site porte ses balises, sans titre ni description en double
+    const adresses = [...fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/posologik\.fr(.*?)<\/loc>/g)].map(m => m[1]), titres = new Set(), textes = new Set(), manque = [];
+    for (const a of adresses) {
+      const h = fs.readFileSync(path.join(ROOT, a.endsWith('/') ? a + 'index.html' : a), 'utf8'), lit = r => (h.match(r) || [])[1];
+      titres.add(lit(/<title>(.+?)<\/title>/)); textes.add(lit(/<meta name="description" content="(.+?)">/));
+      if (lit(/<link rel="canonical" href="(.+?)">/) != 'https://posologik.fr' + a) manque.push(a + ' canonique');
+      for (const o of ['title', 'description', 'image', 'url']) if (!lit(new RegExp(`<meta property="og:${o}" content="(.+?)">`))) manque.push(a + ' og:' + o);
+      if (!h.includes('href="/favicon.png"')) manque.push(a + ' favicon');
+      if (/<img(?![^>]*\salt=)/.test(h)) manque.push(a + ' alt');
+    }
+    ok(!manque.length && ![...titres, ...textes].includes(undefined) && titres.size == adresses.length && textes.size == adresses.length, `référencement : ${adresses.length} pages avec titre et description uniques, adresse canonique, aperçu de partage et favicon ${manque.join(', ')}`);
+    const accueil = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    ok(adresses.filter(a => /^\/(entrainement|listes)\//.test(a)).every(a => accueil.includes(`href="${a}"`)), 'accueil sans JavaScript : liens vers toutes les pages publiques');
     await p.goto(URL + 'a-propos.html'); ok((await p.title()).length > 0, 'page À propos');
     // S'entraîner : deux menus, et des pages par thème ouvertes à tous
     await p.goto(URL + '#themes'); await p.locator('#acc-th[open]').waitFor({timeout: 10000});

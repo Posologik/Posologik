@@ -49,6 +49,8 @@ const srv = http.createServer((req, res) => {
     ok(await p.waitForFunction(() => document.querySelector('script[src="/js/firebase.js"]'), null, {timeout: 6000}).then(() => true, () => false) && !/firebase\.js/.test(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')), 'vitesse : les comptes se chargent après l’accueil');
     await p.setViewportSize({width: 390, height: 664}); const go = await p.locator('[data-a="start"]').boundingBox();
     ok(go.y + go.height < 664 && await p.locator('#app .btn:visible').count() == 1, 'premier passage : un seul bouton, visible sans défiler sur téléphone');
+    await p.locator('#bMenu').click(); await p.keyboard.press('Escape');
+    ok(await p.locator('#menu').isHidden() && await p.evaluate(() => document.activeElement.id == 'bMenu'), 'clavier : Échap ferme le menu et rend le focus au bouton');
     await p.locator('#bMenu').click(); await p.locator('[data-m="s:acc-wk"]').click();
     ok(await p.locator('#acc-wk .week').isVisible(), 'menu : « Ma semaine » s’ouvre, même rangée dans un groupe');
     await p.setViewportSize({width: 1280, height: 720}); await p.goto(URL);

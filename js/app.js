@@ -179,7 +179,7 @@ function home(){try{acctBtn()}catch(e){}
  <p class="disc">Posologik est un quiz gratuit de pharmacie : 5 QCM par jour, corrigés et sourcés, pour les pharmaciens, les préparateurs et les étudiants. <a class="lk" href="/entrainement/">Voir tous les QCM corrigés et les listes de délivrance</a>.</p>
  <div data-nosnippet><p class="disc" style="margin-top:12px">Posologik est un outil de révision pour les équipes officinales. Il ne remplace ni le RCP, ni la notice, ni l’avis du pharmacien ou du médecin. Actualités issues de l’ANSM et de la HAS, valables pour la France métropolitaine ; dans les DROM-COM, certaines mesures (contingentements, remplacements) peuvent différer, ce qui est précisé quand l’ANSM l’indique. Une erreur ? Utilisez « Signaler une erreur » sous chaque question.</p></div>
  ${soutienLigne()}
- <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue,#1557b0)">À propos de Posologik</a><br><a class="lk" href="/mentions-legales.html">Mentions légales</a> · <a class="lk" href="/confidentialite.html">Confidentialité et vos données</a></p>`;
+ <p class="legal"><a class="lk" href="/a-propos.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--g)">À propos de Posologik</a><br><a class="lk" href="/mentions-legales.html">Mentions légales</a> · <a class="lk" href="/confidentialite.html">Confidentialité et vos données</a></p>`;
  keep.forEach(k=>{const x=document.getElementById(k)||app.querySelector(`details[data-k="${CSS.escape(k)}"]`);if(x)x.open=true});
  if(wasHome)window.scrollTo(0,sy);else if(focusK){const x=app.querySelector(`details[data-k="${CSS.escape(focusK)}"]`);if(x)setTimeout(()=>x.scrollIntoView({block:'center'}),30)}
  app.querySelectorAll('[data-nq]').forEach(b=>b.onclick=()=>{const q=BYID[b.dataset.nq];if(!q)return;REOPEN=['acc-nw',q.id];run={mode:'train',cat:'L’actu médicament',qs:[q],res:[],picks:[],i:0};quiz()});
@@ -510,7 +510,7 @@ function authView(neuf){neuf=neuf===true;window.scrollTo(0,0);if(!window.PKAUTH)
  <p class="mut sm" style="text-align:center;margin:14px 0 4px">ou avec votre adresse email</p>
  <label>Adresse email<input id="ae" type="email" autocomplete="email"></label>
  <label>Mot de passe${neuf?' <span class="mut sm">(8 caractères minimum)</span>':''}<input id="ap" type="password" autocomplete="${neuf?'new-password':'current-password'}" minlength="${neuf?8:6}"></label>
- <p class="mut sm" style="margin:10px 0 6px">📧 En créant un compte par email, vous recevrez un lien pour confirmer votre adresse : il protège votre compte et vos données. Chaque membre du classement est ainsi une vraie personne : pas de faux comptes, des pseudos respectés, une communauté de confiance.</p>
+ <p class="mut sm" style="margin:10px 0 6px">📧 En créant un compte par email, vous recevrez un lien pour confirmer votre adresse : il protège votre compte et limite les faux comptes dans le classement.</p>
  <p id="am" class="sm" role="status" style="color:var(--ko)"></p>
  <div class="row" style="flex-wrap:wrap">${neuf?'<button class="btn" id="au">Créer mon compte</button><button class="btn alt" id="ai">J’ai déjà un compte</button>':'<button class="btn" id="ai">Se connecter</button><button class="btn alt" id="au">Créer mon compte</button>'}</div>
  <p style="margin-top:10px"><button class="lk" id="ar">Mot de passe oublié ?</button></p>
@@ -532,6 +532,12 @@ function acctBtn(){const b=$('#bAcct');if(!b||!window.PKAUTH)return;const u=wind
 $('#bAcct').onclick=()=>authView();
 document.querySelectorAll('.gohome').forEach(el=>{el.onclick=()=>{$('#menu').hidden=true;home()};el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();home()}}});
 $('#bMenu').onclick=()=>{const m=$('#menu'),o=m.hidden;m.hidden=!o;$('#bMenu').setAttribute('aria-expanded',o)};
+/* Clavier : Échap ferme le menu ou la fenêtre ouverte, Tab reste dans la fenêtre */
+document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.key!='Escape'&&e.key!='Tab')return;const w=[...document.querySelectorAll('.psm')].pop();
+ if(!w){const m=$('#menu');if(e.key=='Escape'&&!m.hidden){m.hidden=true;$('#bMenu').setAttribute('aria-expanded',false);$('#bMenu').focus()}return}
+ if(e.key=='Escape'){const l=w.querySelector('#psLater');if(l)l.click();return}
+ const f=[...w.querySelectorAll('a[href],button,input,textarea')].filter(x=>!x.disabled&&x.offsetParent),a=f[0],z=f[f.length-1],c=document.activeElement;if(!a)return;
+ if(!w.contains(c)||(e.shiftKey?c==a:c==z)){e.preventDefault();(e.shiftKey?z:a).focus()}});
 document.addEventListener('click',ev=>{const m=$('#menu');if(!m.hidden&&!m.contains(ev.target)&&ev.target.id!='bMenu'){m.hidden=true;$('#bMenu').setAttribute('aria-expanded',false)}});
 document.querySelectorAll('#menu [data-m]').forEach(b=>b.onclick=()=>{$('#menu').hidden=true;const k=b.dataset.m;if(k.startsWith('s:')){if(!document.getElementById(k.slice(2)))home();showAcc(k.slice(2))}else if(k=='med')medalsView();else if(k=='tro')trophiesView();else if(k=='err'){if(S.wrong.length)startErrors();else alertMsg('Aucune erreur pour le moment')}else if(k=='seen'){if((S.seen||[]).length)startSeen();else alertMsg('Aucune question vue pour le moment')}else if(k=='avis')avisView();else if(k=='legal')legalView();else if(k=='priv')location.href='/confidentialite.html';else if(k=='rank')rankView()});
 /* Partager son score du jour */
@@ -743,7 +749,7 @@ let TSHOW=false;
 function tShow(){if(TSHOW||!TQ.length)return;let html,len=3600;
  if(TQ.length>3){const n=TQ.length,best=TQ.map(i=>TRB[i]).sort((a,b)=>'poab'.indexOf(a.t)-'poab'.indexOf(b.t))[0];TQ=[];html=`${cup(best,true,40)}<span><small>🏆 ${n} trophées débloqués</small><b>Dont « ${esc(best.n)} »</b><span>Retrouvez-les dans Trophées et grades</span></span>`;len=4600}
  else{const x=TRB[TQ.shift()];html=`${cup(x,true,40)}<span><small>🏆 Trophée débloqué${x.h?' · caché':''}</small><b>${esc(x.n)}</b><span>${TT[x.t][0]} · ${rarL(x.r)}</span></span>`;if(x.t=='p')pillRain()}
- TSHOW=true;const el=document.createElement('button');el.className='trt';el.setAttribute('role','status');el.innerHTML=html;el.onclick=()=>{el.remove();trophiesView()};document.body.appendChild(el);
+ TSHOW=true;const el=document.createElement('button');el.className='trt';el.setAttribute('aria-live','polite');el.innerHTML=html;el.onclick=()=>{el.remove();trophiesView()};document.body.appendChild(el);
  setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();TSHOW=false;tShow()},350)},len)}
 function pillRain(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='prain';box.setAttribute('aria-hidden','true');
  for(let i=0;i<28;i++){const s=document.createElement('span');s.textContent=['💊','💊','🏆','⭐','💚'][i%5];s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*1.2)+'s';s.style.fontSize=(18+Math.random()*18)+'px';box.appendChild(s)}

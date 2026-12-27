@@ -1,66 +1,66 @@
 {
- "semaine": "du lundi 21 au dimanche 27 décembre 2026",
- "lundi": "2026-12-21",
- "maj": "2026-12-19",
+ "semaine": "du lundi 28 décembre 2026 au dimanche 3 janvier 2027",
+ "lundi": "2026-12-28",
+ "maj": "2026-12-26",
  "jours": [
   [
-   "a29",
-   "a40",
-   "f216",
-   "f222",
-   "f29"
+   "a45",
+   "a53",
+   "f482",
+   "f489",
+   "m116"
   ],
   [
-   "a30",
-   "a41",
-   "f217",
-   "f221",
-   "f226"
+   "a43",
+   "a54",
+   "f480",
+   "f492",
+   "m8"
   ],
   [
-   "a36",
-   "a33",
-   "f218",
-   "f220",
-   "f229"
+   "a48",
+   "a56",
+   "f483",
+   "f495",
+   "m136"
   ],
   [
-   "a31",
-   "a42",
-   "f219",
-   "f223",
-   "f53"
+   "a47",
+   "a50",
+   "f485",
+   "f497",
+   "m60"
   ],
   [
-   "a35",
-   "a32",
-   "f134",
-   "f224",
-   "f227"
+   "a46",
+   "a55",
+   "f484",
+   "f487",
+   "m148"
   ],
   [
-   "a37",
-   "a34",
-   "f51",
-   "f225",
-   "f37"
+   "a44",
+   "a51",
+   "f481",
+   "f500",
+   "m44"
   ],
   [
-   "a38",
-   "a39",
-   "f153",
-   "f228",
-   "f141"
+   "a49",
+   "a52",
+   "f486",
+   "f496",
+   "m128"
   ]
  ],
  "bonus": [
-  "b17",
-  "b16",
-  "b19",
-  "b20",
-  "b21",
-  "b18",
-  "b15"
+  "b22",
+  "b24",
+  "b25",
+  "b23",
+  "b27",
+  "b26",
+  "b28"
  ],
  "questions": [
   {
@@ -1034,7 +1034,10 @@
    "s": "ANSM – Clozapine, surveillance des PNN (sept. 2025)",
    "th": "Clozapine",
    "dif": "Moyen",
-   "u": "https://ansm.sante.fr/informations-de-securite/clozapine-leponex-et-ses-generiques-mise-a-jour-des-recommandations-de-surveillance-de-la-numeration-formule-leucocytaire-nfl-pour-le-risque-dagranulocytose"
+   "u": "https://ansm.sante.fr/informations-de-securite/clozapine-leponex-et-ses-generiques-mise-a-jour-des-recommandations-de-surveillance-de-la-numeration-formule-leucocytaire-nfl-pour-le-risque-dagranulocytose",
+   "prog": [
+    "2026-12-28"
+   ]
   },
   {
    "id": "m9",
@@ -1610,7 +1613,10 @@
    "s": "ANSM – Brochure de bon usage de l'oxybate de sodium",
    "th": "Stupéfiants – par molécule",
    "dif": "Moyen",
-   "u": "https://ansm.sante.fr/uploads/2024/11/25/20241125-marr-oxybate-brochure-bonusage-oxybate.pdf"
+   "u": "https://ansm.sante.fr/uploads/2024/11/25/20241125-marr-oxybate-brochure-bonusage-oxybate.pdf",
+   "prog": [
+    "2026-12-28"
+   ]
   },
   {
    "id": "m45",
@@ -1866,7 +1872,10 @@
    "s": "ANSM – Conditions de prescription et délivrance des stupéfiants et assimilés",
    "th": "Assimilés stupéfiants",
    "dif": "Difficile",
-   "u": "https://archive.ansm.sante.fr/content/download/44990/583885/version/2/file/Conditions+de+prescription+et+de+d%C3%A9livrance+des+m%C3%A9dicaments+assimil%C3%A9s+stup%C3%A9fiants.pdf"
+   "u": "https://archive.ansm.sante.fr/content/download/44990/583885/version/2/file/Conditions+de+prescription+et+de+d%C3%A9livrance+des+m%C3%A9dicaments+assimil%C3%A9s+stup%C3%A9fiants.pdf",
+   "prog": [
+    "2026-12-28"
+   ]
   },
   {
    "id": "m61",
@@ -2765,7 +2774,10 @@
    "s": "Vidal – Anticoagulants en pratique",
    "th": "AVK",
    "dif": "Facile",
-   "u": "https://www.vidal.fr/medicaments/utilisation/bon-usage/anticoagulants/en-pratique.html"
+   "u": "https://www.vidal.fr/medicaments/utilisation/bon-usage/anticoagulants/en-pratique.html",
+   "prog": [
+    "2026-12-28"
+   ]
   },
   {
    "id": "m117",
@@ -2957,7 +2969,10 @@
    "s": "Base de données publique des médicaments – Téralithe LP 400 mg",
    "th": "Lithium",
    "dif": "Moyen",
-   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67292476/extrait"
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67292476/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
   },
   {
    "id": "m129",
@@ -3085,7 +3100,10 @@
    "s": "ANSM – Lettre aux professionnels, erreurs de prise du méthotrexate (2020)",
    "th": "Méthotrexate",
    "dif": "Facile",
-   "u": "https://ansm.sante.fr/uploads/2021/04/07/20200409-dhpc-methotrexate.pdf"
+   "u": "https://ansm.sante.fr/uploads/2021/04/07/20200409-dhpc-methotrexate.pdf",
+   "prog": [
+    "2026-12-28"
+   ]
   },
   {
    "id": "m137",
@@ -3277,7 +3295,10 @@
    "s": "Vidal – Médicaments à prescription restreinte",
    "th": "Prescription restreinte",
    "dif": "Difficile",
-   "u": "https://www.vidal.fr/infos-pratiques/id14185.htm"
+   "u": "https://www.vidal.fr/infos-pratiques/id14185.htm",
+   "prog": [
+    "2026-12-28"
+   ]
   },
   {
    "id": "m149",
@@ -12006,6 +12027,825 @@
    "tip": "Crampes, faiblesse ou palpitations doivent faire consulter.",
    "s": "RCP Furosémide EG 40 mg, comprimé sécable (rubrique 4.4)",
    "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63076303/extrait"
+  },
+  {
+   "id": "a43",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-23",
+   "t": "Clomipramine : le 25 mg manque plus que le 75 mg",
+   "th": "Ruptures et tensions",
+   "dif": "Moyen",
+   "q": "Clomipramine en tension en ville : quelle différence l’ANSM fait-elle entre les deux dosages le 23 décembre 2026 ?",
+   "o": [
+    "Le 25 mg est le plus touché (retour estimé à mi-mars 2027) ; pour le 75 mg, les stocks devraient tenir jusqu’aux livraisons de février",
+    "Le 75 mg est le plus touché (retour estimé à mi-mars 2027) ; pour le 25 mg, les stocks devraient tenir jusqu’aux livraisons de février",
+    "Les deux dosages sont définitivement arrêtés en ville ; seules les pharmacies hospitalières pourront encore en obtenir en février",
+    "Seul le 25 mg est en tension ; le 75 mg n’a aucune difficulté et peut servir à débuter de nouveaux traitements dès maintenant"
+   ],
+   "w": "L’ANSM signale une tension sur les deux dosages, surtout sur le 25 mg. Elle demande d’éviter autant que possible les nouveaux traitements, quel que soit le dosage, pour préserver ceux des patients déjà traités. L’hôpital n’est pas concerné.",
+   "tip": "Anticipez les renouvellements des patients sous clomipramine et rappelez-leur de ne jamais arrêter d’un coup sans avis médical.",
+   "s": "ANSM, 23/12/2026",
+   "u": "https://ansm.sante.fr/actualites/tensions-en-clomipramine-evitez-les-initiations-de-traitement",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a44",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-22",
+   "t": "Fluoxétine 20 mg : fin de la restriction",
+   "th": "Ruptures et tensions",
+   "dif": "Moyen",
+   "q": "Pendant la tension sur la fluoxétine 20 mg, l’ANSM réservait les débuts de traitement à certains jeunes patients déprimés. Pourquoi eux ?",
+   "o": [
+    "C’est le seul antidépresseur indiqué dans certains épisodes dépressifs de l’enfant dès 8 ans",
+    "C’est le seul antidépresseur disponible en gélule, donc le seul que l’enfant peut avaler",
+    "C’est le seul antidépresseur remboursé avant 18 ans, les autres étant à la charge des parents",
+    "C’est le seul antidépresseur que l’on peut arrêter d’un coup sans surveillance chez l’enfant"
+   ],
+   "w": "La priorité allait aux épisodes dépressifs de l’enfant à partir de 8 ans et de l’adolescent. Le 22 décembre 2026, l’ANSM a levé cette restriction : la disponibilité s’améliore et un retour à la normale est attendu dans les prochaines semaines.",
+   "tip": "Les nouveaux traitements chez l’adulte sont de nouveau possibles, mais votre grossiste peut mettre encore quelques jours à plusieurs semaines à être livré.",
+   "s": "ANSM, mise à jour du 22/12/2026",
+   "u": "https://ansm.sante.fr/actualites/point-de-situation-sur-les-tensions-en-fluoxetine-20-mg",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a45",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-22",
+   "t": "Téralithe LP 400 : Priadel importé en relais",
+   "th": "Lithium",
+   "dif": "Moyen",
+   "q": "Téralithe LP 400 mg manque et le patient reçoit du Priadel 400 mg importé. Quand contrôler la lithiémie après le changement ?",
+   "o": [
+    "5 à 7 jours après, avec une prise de sang 12 heures après la dernière prise",
+    "24 heures après, avec une prise de sang juste après la première prise",
+    "3 mois après, avec une prise de sang à n’importe quel moment de la journée",
+    "Aucun contrôle n’est utile, puisque la dose reste la même en milligrammes"
+   ],
+   "w": "Priadel est importé à titre exceptionnel depuis le 21 décembre 2026. Le passage se fait à la même dose quotidienne, sans interruption ni chevauchement, avec un bilan : lithiémie, fonction rénale, TSH, calcémie, natrémie et kaliémie. Le retour de Téralithe LP 400 est annoncé pour fin janvier 2027.",
+   "tip": "Prévenez le patient : comprimé rond, boîte de 100, pas de pictogramme. Il ne doit jamais prendre les deux médicaments ensemble.",
+   "s": "ANSM, fiche Téralithe LP 400 mg et courrier Delbert, 22/12/2026",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/teralithe-lp-400-mg-comprime-secable-a-liberation-prolongee-lithium-carbonate-de",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a46",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-23",
+   "t": "Fludrocortisone Acetlab : deux lots rappelés",
+   "th": "Rappels de lots",
+   "dif": "Moyen",
+   "q": "Fludrocortisone Acetlab 50 µg : pourquoi les lots M009 et M010 sont-ils rappelés le 23 décembre 2026 ?",
+   "o": [
+    "Certains blisters sont mal scellés, ce qui pourrait altérer la qualité des comprimés",
+    "Certains comprimés sont deux fois trop dosés, ce qui expose à un surdosage",
+    "Certaines boîtes contiennent un autre corticoïde, rangé là par erreur",
+    "Certaines notices indiquent une mauvaise posologie chez le jeune enfant"
+   ],
+   "w": "Le défaut d’étanchéité de certains blisters pourrait nuire à la conservation des comprimés. Le rappel est fait par précaution, dans les officines, les établissements de santé et le circuit de distribution. Les autres lots ne sont pas concernés et la disponibilité n’est pas affectée.",
+   "tip": "Isolez les boîtes des lots M009 (06/2027) et M010 (09/2027). Un patient ne doit jamais interrompre seul sa fludrocortisone.",
+   "s": "ANSM, rappel de produit, 23/12/2026",
+   "u": "https://ansm.sante.fr/informations-de-securite/fludrocortisone-acetlab-50-microgrammes-comprime-secable-laboratoire-mitem-pharma",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a47",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-21",
+   "t": "Tamiflu buvable : retour repoussé à mars 2027",
+   "th": "Ruptures et tensions",
+   "dif": "Moyen",
+   "q": "Tamiflu 6 mg/ml suspension buvable : que dit la fiche ANSM mise à jour le 21 décembre 2026 ?",
+   "o": [
+    "Tension en ville, retour prévu début mars 2027 ; les DROM-COM ne sont pas concernés par le contingentement",
+    "Tension en ville, retour prévu début mars 2027 ; seuls les DROM-COM sont concernés par le contingentement",
+    "Rupture à l’hôpital seulement, retour prévu fin décembre 2026 ; la ville est livrée normalement partout",
+    "Arrêt définitif de la suspension en ville comme à l’hôpital ; seules les gélules seront encore fabriquées"
+   ],
+   "w": "Le retour, d’abord annoncé pour mi-décembre 2026, est repoussé à début mars 2027 chez le laboratoire. La cause est une capacité de production insuffisante. La suspension reste à réserver, si possible, aux enfants de moins de 1 an ou de moins de 10 kg.",
+   "tip": "Pour les autres patients qui avalent mal, voyez avec le prescripteur les gélules à 30, 45 ou 75 mg, que l’on peut ouvrir dans un peu d’aliment sucré.",
+   "s": "ANSM, fiche Tamiflu 6 mg/ml, 21/12/2026",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/tamiflu-6-mg-ml-poudre-pour-suspension-buvable-oseltamivir-phosphate-d-maj-action-requise",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a48",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-18",
+   "t": "Xarelto buvable 250 ml : tension jusqu’en 2028",
+   "th": "Ruptures et tensions",
+   "dif": "Moyen",
+   "q": "Xarelto 1 mg/ml granulés, flacon de 250 ml, est en tension jusqu’à début 2028. Peut-on se reporter sur le flacon de 100 ml ?",
+   "o": [
+    "Non, l’ANSM ne recommande pas ce report, compte tenu du stock disponible",
+    "Oui, l’ANSM le recommande chez tous les patients, enfants comme adultes",
+    "Oui, à condition de doubler la dose, car le flacon de 100 ml est moins concentré",
+    "Non, car le flacon de 100 ml est un autre anticoagulant que le rivaroxaban"
+   ],
+   "w": "La tension touche la ville et l’hôpital, à cause d’une capacité de production insuffisante. L’exportation par les grossistes est interdite et les quantités livrées sont limitées. Le retour est annoncé pour début 2028 au niveau du laboratoire.",
+   "tip": "Un anticoagulant ne s’interrompt pas : repérez les familles concernées et contactez le prescripteur avant la fin du flacon.",
+   "s": "ANSM, fiche Xarelto 1 mg/ml flacon de 250 ml, 18/12/2026",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/xarelto-1-mg-ml-granules-pour-supension-buvable-flacon-de-250-ml-rivaroxaban",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a49",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-18",
+   "t": "Olanzapine 20 mg orodispersible en rupture",
+   "th": "Ruptures et tensions",
+   "dif": "Moyen",
+   "q": "Olanzapine 20 mg orodispersible (Arrow et Viatris) : quelle est la situation selon la fiche ANSM du 18 décembre 2026 ?",
+   "o": [
+    "Rupture en ville et à l’hôpital, avec un retour prévu d’ici fin mars 2027 et un stock de dépannage d’urgence",
+    "Rupture à l’hôpital seulement, avec un retour prévu début janvier 2027 et des livraisons normales en ville",
+    "Arrêt définitif de tous les dosages d’olanzapine, avec un passage obligatoire à la forme injectable",
+    "Rappel de tous les lots distribués en ville, avec un retour des boîtes déjà délivrées aux patients"
+   ],
+   "w": "La rupture a commencé le 9 décembre 2026. Elle s’explique par une hausse des ventes et des difficultés d’approvisionnement en matière première. Les grossistes-répartiteurs n’ont pas le droit d’exporter ces comprimés.",
+   "tip": "Appelez le prescripteur avant la fin de la boîte : un arrêt brutal d’antipsychotique expose à une rechute.",
+   "s": "ANSM, fiche olanzapine 20 mg orodispersible, 18/12/2026",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/olanzapine-20-mg-comprime-orodispersible-olanzapine",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a50",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-17",
+   "t": "Kaleorid LP : quantités limitées en ville",
+   "th": "Ruptures et tensions",
+   "dif": "Moyen",
+   "q": "Kaleorid LP 600 mg et 1000 mg (chlorure de potassium) : que change la mise à jour ANSM du 17 décembre 2026 ?",
+   "o": [
+    "Les quantités livrées en ville sont désormais limitées, sans date de retour connue",
+    "Les deux dosages sont de nouveau livrés sans aucune limite, en ville et à l’hôpital",
+    "Le dosage à 600 mg est arrêté définitivement, seul le dosage à 1000 mg reste vendu",
+    "La délivrance est désormais réservée aux seules pharmacies hospitalières"
+   ],
+   "w": "La tension, due à un problème de fabrication, touche la ville mais pas l’hôpital. Un contingentement s’ajoute à l’interdiction d’exporter faite aux grossistes-répartiteurs.",
+   "tip": "Repérez les patients sous diurétique hypokaliémiant qui en dépendent et prévenez le prescripteur assez tôt : une hypokaliémie peut provoquer des troubles du rythme.",
+   "s": "ANSM, fiche Kaleorid LP, 17/12/2026",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/kaleorid-lp-600-mg-et-1000-mg-comprimes-a-liberation-prolongee-potassium-chlorure-de",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a51",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-21",
+   "t": "Apidra SoloStar : de nouveau disponible",
+   "th": "Insulines",
+   "dif": "Moyen",
+   "q": "Apidra SoloStar est remis à disposition par le laboratoire depuis le 18 décembre 2026. De quel type d’insuline s’agit-il ?",
+   "o": [
+    "Une insuline rapide (glulisine), à injecter peu avant ou juste après le repas",
+    "Une insuline lente (glargine), à injecter une fois par jour à heure fixe",
+    "Une insuline intermédiaire (NPH), à remettre en suspension avant l’injection",
+    "Un mélange d’insulines rapide et lente, à injecter avant le petit déjeuner"
+   ],
+   "w": "L’insuline glulisine est un analogue rapide, utilisé au moment des repas. Le stylo était en tension en ville. L’ANSM précise que quelques jours à plusieurs semaines peuvent passer avant que toutes les pharmacies soient réapprovisionnées.",
+   "tip": "Un patient passé à une autre insuline rapide pendant la tension ne revient pas à Apidra de lui-même : c’est au prescripteur d’en décider.",
+   "s": "ANSM, fiche Apidra SoloStar, 21/12/2026",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/apidra-solostar-100-unites-ml-solution-injectable-en-stylo-prerempli-insuline-glulisine-bacterie-escherichia-coli",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a52",
+   "c": "Actualité",
+   "org": "ANSM",
+   "d": "2026-12-21",
+   "t": "Sectral buvable : tension jusqu’à fin janvier",
+   "th": "Ruptures et tensions",
+   "dif": "Moyen",
+   "q": "Sectral 40 mg/ml solution buvable (acébutolol) : que prévoit la fiche ANSM du 21 décembre 2026 ?",
+   "o": [
+    "Une tension en ville seulement, avec un retour prévu fin janvier 2027 chez le laboratoire",
+    "Une tension à l’hôpital seulement, avec un retour prévu fin juin 2027 chez le laboratoire",
+    "Un arrêt définitif de la solution buvable, avec un report conseillé vers les comprimés",
+    "Un rappel des flacons déjà délivrés, à cause d’une seringue doseuse mal graduée"
+   ],
+   "w": "Un problème de fabrication est en cause. Les quantités livrées en ville sont limitées et les grossistes-répartiteurs n’ont pas le droit d’exporter. L’hôpital n’est pas concerné.",
+   "tip": "Un bêtabloquant ne s’arrête jamais d’un coup : vérifiez ce qu’il reste dans le flacon et appelez le prescripteur si le relais n’est pas assuré.",
+   "s": "ANSM, fiche Sectral 40 mg/ml, 21/12/2026",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/sectral-40-mg-ml-solution-buvable-en-flacon-acebutolol-chlorhydrate-d",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a53",
+   "c": "Actualité",
+   "org": "HAS",
+   "d": "2026-11-19",
+   "t": "Statines : pas de cible chiffrée de LDL",
+   "th": "Prévention cardiovasculaire",
+   "dif": "Moyen",
+   "q": "Recommandations HAS 2026 sur le risque cardiovasculaire : que disent-elles d’un objectif chiffré de LDL-cholestérol sous statine ?",
+   "o": [
+    "Les données sont insuffisantes pour recommander de viser un chiffre plutôt qu’une dose fixe",
+    "Il faut viser moins de 0,55 g/l chez tous les patients, même sans antécédent cardiaque",
+    "Il faut viser moins de 1,6 g/l, puis arrêter la statine dès que ce chiffre est atteint",
+    "Il faut doser le LDL-cholestérol tous les mois et ajuster la statine à chaque prise de sang"
+   ],
+   "w": "La HAS privilégie la baisse des infarctus, des AVC et de la mortalité plutôt que celle d’un chiffre biologique. La statine est fortement recommandée après un événement cardiovasculaire ; sans antécédent, elle se discute selon le niveau de risque.",
+   "tip": "Un patient qui veut arrêter sa statine « parce que le cholestérol est redevenu normal » doit d’abord en parler à son médecin : son but est de réduire le risque.",
+   "s": "HAS, risque cardiovasculaire global, 19/11/2026",
+   "u": "https://www.has-sante.fr/upload/docs/application/pdf/2026-11/dir2/recommandation_risque_cardiovasculaire_premier_recours.pdf",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a54",
+   "c": "Actualité",
+   "org": "HAS",
+   "d": "2026-11-19",
+   "t": "Oméga-3 : pas en prévention cardiovasculaire",
+   "th": "Prévention cardiovasculaire",
+   "dif": "Moyen",
+   "q": "Un client sans antécédent cardiaque veut des oméga-3 (EPA/DHA) pour « protéger son cœur ». Que recommande la HAS depuis novembre 2026 ?",
+   "o": [
+    "De ne pas les utiliser dans ce but, car la balance bénéfices/risques peut être défavorable",
+    "De les prendre tous les jours dès 50 ans, car ils réduisent le risque d’infarctus",
+    "De les prendre à la place de la statine, en cas de douleurs musculaires gênantes",
+    "De les associer à de l’aspirine à faible dose, pour renforcer l’effet protecteur"
+   ],
+   "w": "En prévention primaire, la HAS recommande fortement de ne pas utiliser les oméga-3 pour réduire le risque cardiovasculaire, avec un niveau de preuve élevé. Elle déconseille aussi l’aspirine chez ces personnes.",
+   "tip": "Orientez la conversation vers ce qui marche : arrêt du tabac, activité physique, alimentation de type méditerranéen et contrôle de la tension.",
+   "s": "HAS, risque cardiovasculaire global, 19/11/2026",
+   "u": "https://www.has-sante.fr/upload/docs/application/pdf/2026-11/dir2/recommandation_risque_cardiovasculaire_premier_recours.pdf",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a55",
+   "c": "Actualité",
+   "org": "HAS",
+   "d": "2026-11-19",
+   "t": "Après un infarctus : l’aspirine garde sa place",
+   "th": "Prévention cardiovasculaire",
+   "dif": "Moyen",
+   "q": "Aspirine à faible dose (75 à 100 mg par jour) : chez qui la HAS la recommande-t-elle fortement en novembre 2026 ?",
+   "o": [
+    "Après un infarctus ou un AVC ischémique, pour éviter une récidive",
+    "Chez tout adulte de plus de 50 ans, même sans antécédent",
+    "Chez les personnes diabétiques sans maladie cardiovasculaire",
+    "Chez les fumeurs sans antécédent, tant que dure le tabagisme"
+   ],
+   "w": "En prévention secondaire, l’aspirine à faible dose est fortement recommandée. En prévention primaire, la HAS recommande au contraire de ne pas la prescrire, car ses effets néfastes contrebalancent son efficacité.",
+   "tip": "Un patient qui a fait un infarctus ne doit jamais arrêter son aspirine de lui-même, même avant des soins dentaires : c’est au médecin d’en décider.",
+   "s": "HAS, risque cardiovasculaire global, 19/11/2026",
+   "u": "https://www.has-sante.fr/upload/docs/application/pdf/2026-11/dir2/recommandation_risque_cardiovasculaire_premier_recours.pdf",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "a56",
+   "c": "Actualité",
+   "org": "HAS",
+   "d": "2026-12-03",
+   "t": "Encéphalite à tiques : le rythme des rappels",
+   "th": "Vaccination",
+   "dif": "Moyen",
+   "q": "Vaccin contre l’encéphalite à tiques : quel rythme de rappel la HAS juge-t-elle acceptable chez un adulte de 40 ans immunocompétent ?",
+   "o": [
+    "Tous les 10 ans, contre environ 3 ans à partir de 60 ans ou en cas d’immunodépression",
+    "Tous les 3 ans, contre environ 10 ans à partir de 60 ans ou en cas d’immunodépression",
+    "Tous les ans au printemps, comme pour la grippe, quels que soient l’âge et l’état immunitaire",
+    "Aucun rappel n’est utile : les trois doses de départ protègent toute la vie à cet âge"
+   ],
+   "w": "La HAS a adopté cette stratégie le 3 décembre 2026. Elle vise les personnes très exposées aux piqûres de tiques en Grand Est, Auvergne-Rhône-Alpes et Bourgogne-Franche-Comté. Hors cadre professionnel, le vaccin peut être proposé dès 3 ans, après évaluation individuelle du risque.",
+   "tip": "La primovaccination compte trois doses, idéalement en fin d’hiver ou au début du printemps : c’est bientôt le moment d’en parler.",
+   "s": "HAS, stratégie vaccinale contre l’encéphalite à tiques, 03/12/2026",
+   "u": "https://www.has-sante.fr/upload/docs/application/pdf/2026-12/dir1/elaboration_dune_strategie_vaccinale_contre_lencephalite_a_tiques_tbe_chez_les_sujets_a_risque_dexposition_au_virus_de_lence.pdf",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f480",
+   "c": "Posologie",
+   "th": "Antiviraux",
+   "dif": "Moyen",
+   "q": "Zona chez un adulte immunocompétent : quelle posologie de valaciclovir prévoit le RCP, si la fonction rénale est normale ?",
+   "o": [
+    "1000 mg 3 fois par jour pendant 7 jours",
+    "500 mg 2 fois par jour pendant 7 jours",
+    "1000 mg 1 fois par jour pendant 14 jours",
+    "2000 mg 2 fois par jour pendant 1 jour"
+   ],
+   "w": "Cela fait 3000 mg par jour, soit 6 comprimés à 500 mg. La dose doit être diminuée selon la clairance de la créatinine. Le RCP précise qu’il n’existe pas de données pour un traitement commencé plus de 72 heures après l’éruption.",
+   "tip": "Éruption douloureuse d’un seul côté du corps ? Orientez vite vers un médecin, dans la journée si le zona touche l’œil ou le front.",
+   "s": "RCP Zelitrex 500 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67396382/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f481",
+   "c": "Posologie",
+   "th": "Antiviraux",
+   "dif": "Moyen",
+   "q": "Bouton de fièvre : quel schéma de valaciclovir prévoit le RCP chez l’adulte et l’adolescent dès 12 ans ?",
+   "o": [
+    "2000 mg 2 fois dans la même journée, puis arrêt",
+    "500 mg 2 fois par jour pendant 10 jours entiers",
+    "1000 mg 3 fois par jour pendant 7 jours entiers",
+    "2000 mg 1 fois par jour pendant 5 jours entiers"
+   ],
+   "w": "La seconde dose se prend environ 12 heures après la première, jamais moins de 6 heures après. Prolonger au-delà d’un jour n’apporte aucun bénéfice supplémentaire. La dose est à réduire en cas d’insuffisance rénale.",
+   "tip": "Le traitement se prend dès les tout premiers signes : picotement, démangeaison ou brûlure.",
+   "s": "RCP Zelitrex 500 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67396382/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f482",
+   "c": "Posologie",
+   "th": "Antiviraux",
+   "dif": "Facile",
+   "q": "Grippe chez un adulte : quelle posologie d’oseltamivir en traitement curatif, si la fonction rénale est normale ?",
+   "o": [
+    "75 mg 2 fois par jour pendant 5 jours",
+    "75 mg 1 fois par jour pendant 10 jours",
+    "150 mg 2 fois par jour pendant 5 jours",
+    "30 mg 1 fois par jour pendant 6 semaines"
+   ],
+   "w": "Le traitement doit débuter dans les deux premiers jours suivant le début des symptômes. Chez l’adulte immunodéprimé, la durée recommandée passe à 10 jours.",
+   "tip": "Ordonnance d’oseltamivir : demandez quand les symptômes ont commencé et délivrez sans attendre.",
+   "s": "RCP Oseltamivir Zentiva 75 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65545895/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f483",
+   "c": "Posologie",
+   "th": "Antiviraux",
+   "dif": "Difficile",
+   "q": "Oseltamivir pour éviter la grippe après un contact étroit avec un malade : quelle posologie chez un adulte immunocompétent ?",
+   "o": [
+    "75 mg 1 fois par jour pendant 10 jours",
+    "75 mg 2 fois par jour pendant 5 jours",
+    "75 mg en une seule prise, sans suite",
+    "45 mg 2 fois par jour pendant 10 jours"
+   ],
+   "w": "En prévention après contact, une seule prise par jour suffit, mais pendant 10 jours. En curatif, c’est l’inverse : deux prises par jour pendant 5 jours. Le traitement débute dans les deux jours suivant le contact.",
+   "tip": "Vérifiez l’indication sur l’ordonnance : curatif et préventif n’ont ni le même rythme ni la même durée.",
+   "s": "RCP Oseltamivir Zentiva 75 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65545895/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f484",
+   "c": "Posologie",
+   "th": "Myorelaxants",
+   "dif": "Moyen",
+   "q": "Thiocolchicoside par voie orale chez l’adulte : quelles sont la dose et la durée maximales ?",
+   "o": [
+    "8 mg toutes les 12 heures, pendant 7 jours au plus",
+    "8 mg toutes les 6 heures, pendant 30 jours au plus",
+    "16 mg toutes les 12 heures, pendant 7 jours au plus",
+    "4 mg toutes les 12 heures, sans limite de durée"
+   ],
+   "w": "La dose recommandée est aussi la dose maximale : 16 mg par jour. Le thiocolchicoside est contre-indiqué pendant la grossesse et l’allaitement, et ne doit pas être utilisé avant 16 ans.",
+   "tip": "Rappelez la contraception efficace : pendant le traitement et 1 mois après chez la femme, 3 mois après chez l’homme.",
+   "s": "RCP Thiocolchicoside Almus 4 mg (rubriques 4.2 et 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67730031/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f485",
+   "c": "Posologie",
+   "th": "Diabète",
+   "dif": "Moyen",
+   "q": "Hypoglycémie sévère chez un enfant diabétique de 20 kg : quelle dose de glucagon injectable (GlucaGen Kit) ?",
+   "o": [
+    "0,5 mg, soit la moitié de la dose adulte",
+    "1 mg, soit la même dose que l’adulte",
+    "2 mg, soit le double de la dose adulte",
+    "0,1 mg, à renouveler toutes les heures"
+   ],
+   "w": "La dose est de 0,5 mg pour un enfant de moins de 25 kg (ou de moins de 6 à 8 ans), et de 1 mg au-delà et chez l’adulte. L’injection est sous-cutanée ou intramusculaire. Le patient réagit normalement dans les 10 minutes.",
+   "tip": "Dès que l’enfant est réveillé et peut avaler, il doit prendre du sucre pour éviter une rechute. Vérifiez que l’entourage sait préparer la seringue.",
+   "s": "RCP GlucaGen Kit 1 mg/ml (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69301034/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f486",
+   "c": "Posologie",
+   "th": "Asthme et BPCO",
+   "dif": "Facile",
+   "q": "Salbutamol inhalé 100 µg (Airomir Autohaler) : combien de bouffées par jour ne faut-il habituellement pas dépasser ?",
+   "o": [
+    "8 bouffées par 24 heures",
+    "4 bouffées par 24 heures",
+    "16 bouffées par 24 heures",
+    "30 bouffées par 24 heures"
+   ],
+   "w": "En cas de crise, la dose est de 1 à 2 bouffées, à renouveler quelques minutes plus tard si les symptômes persistent. Au-delà de 8 bouffées par jour, une consultation est nécessaire pour réévaluer le traitement.",
+   "tip": "Un patient qui vide vite son inhalateur de secours a peut-être un asthme mal contrôlé : parlez du traitement de fond et orientez-le.",
+   "s": "RCP Airomir Autohaler 100 µg/dose (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66086181/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f487",
+   "c": "Bon usage",
+   "th": "Conseils de prise",
+   "dif": "Facile",
+   "q": "Collyre au latanoprost (Xalatan) chez un porteur de lentilles : quel conseil donner ?",
+   "o": [
+    "Retirer les lentilles avant la goutte, et attendre 15 minutes pour les remettre",
+    "Garder les lentilles pendant la goutte, et les retirer 15 minutes plus tard",
+    "Retirer les lentilles avant la goutte, et les remettre tout de suite après",
+    "Garder les lentilles, mais mettre deux gouttes au lieu d’une dans chaque œil"
+   ],
+   "w": "Le RCP demande de retirer les lentilles avant l’instillation et d’attendre 15 minutes avant de les remettre. Avec plusieurs collyres, il faut espacer les gouttes d’au moins 5 minutes.",
+   "tip": "Conseillez une goutte le soir, puis une pression d’une minute au coin interne de l’œil pour limiter le passage dans le sang.",
+   "s": "RCP Xalatan 50 µg/ml (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60047271/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f488",
+   "c": "Bon usage",
+   "th": "Oubli et vomissement",
+   "dif": "Moyen",
+   "q": "Une patiente a oublié sa goutte de latanoprost (Xalatan) hier soir. Que faire ?",
+   "o": [
+    "Reprendre une goutte ce soir à l’heure habituelle, sans doubler",
+    "Mettre deux gouttes ce soir, pour rattraper la dose manquée",
+    "Mettre une goutte matin et soir pendant une semaine entière",
+    "Arrêter le collyre et attendre le prochain rendez-vous médical"
+   ],
+   "w": "Une seule goutte par jour : en mettre plus souvent diminue l’effet sur la pression de l’œil. En cas d’oubli, on reprend simplement à l’instillation prévue ensuite.",
+   "tip": "Le glaucome ne fait pas mal : associez la goutte à un geste du soir, comme le brossage des dents, pour limiter les oublis.",
+   "s": "RCP Xalatan 50 µg/ml (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60047271/extrait"
+  },
+  {
+   "id": "f489",
+   "c": "Bon usage",
+   "th": "Conseils de prise",
+   "dif": "Difficile",
+   "q": "Actonel 35 mg gastro-résistant (risédronate) : à quel moment prendre le comprimé hebdomadaire ?",
+   "o": [
+    "Le matin, juste après le petit déjeuner, avec un grand verre d’eau plate",
+    "Le matin à jeun, au moins 30 minutes avant le petit déjeuner, avec de l’eau",
+    "Le soir au coucher, en position allongée, avec un grand verre de lait",
+    "Au milieu du dîner, comprimé croqué, avec une eau riche en calcium"
+   ],
+   "w": "Le piège : contrairement à l’alendronate, cette forme gastro-résistante se prend après le petit déjeuner. À jeun, elle expose davantage aux douleurs du haut du ventre. Le comprimé s’avale entier, assis ou debout.",
+   "tip": "Vérifiez toujours quel bisphosphonate est délivré avant de donner le conseil de prise : la règle « à jeun » n’est pas valable pour tous.",
+   "s": "RCP Actonel 35 mg gastro-résistant (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64392560/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f490",
+   "c": "Bon usage",
+   "th": "Conseils de prise",
+   "dif": "Moyen",
+   "q": "Seringue préremplie d’énoxaparine : que faire de la bulle d’air avant l’injection d’une dose complète ?",
+   "o": [
+    "La laisser dans la seringue, pour ne pas perdre de médicament",
+    "La chasser vers le haut, pour ne pas injecter d’air sous la peau",
+    "La chasser, puis compléter le volume avec du sérum physiologique",
+    "Secouer la seringue jusqu’à ce que la bulle d’air ait disparu"
+   ],
+   "w": "Chasser la bulle ferait perdre une partie de la dose. L’injection se fait dans le ventre, aiguille verticale, dans un pli de peau maintenu jusqu’à la fin, en alternant côté droit et côté gauche.",
+   "tip": "Ajoutez : ne pas frotter après l’injection, et jeter la seringue dans une boîte à aiguilles.",
+   "s": "RCP Énoxaparine Arrow (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66760541/extrait"
+  },
+  {
+   "id": "f491",
+   "c": "Bon usage",
+   "th": "Conseils de prise",
+   "dif": "Moyen",
+   "q": "Scopoderm TTS contre le mal des transports : quand et où coller le patch ?",
+   "o": [
+    "Derrière l’oreille, 6 à 12 heures avant le départ",
+    "Sur le ventre, au moment de monter en voiture",
+    "Derrière l’oreille, dès les premières nausées",
+    "Sur le bras, trois jours entiers avant le départ"
+   ],
+   "w": "Le patch se pose sur une peau sèche, saine et sans cheveux, par exemple la veille au soir pour un départ matinal. Il agit 72 heures et se retire à la fin du voyage. Il est contre-indiqué avant 15 ans et en cas de risque de glaucome à angle fermé ou de rétention urinaire.",
+   "tip": "Il ne faut ni le couper ni le plier. Déconseillez l’alcool pendant le traitement.",
+   "s": "RCP Scopoderm TTS 1 mg/72 heures (rubriques 4.2 et 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63958849/extrait"
+  },
+  {
+   "id": "f492",
+   "c": "Délivrance",
+   "th": "Conditions de prescription",
+   "dif": "Moyen",
+   "q": "Finastéride 1 mg (chute de cheveux) : quel document vérifier avant toute délivrance ?",
+   "o": [
+    "L’attestation d’information annuelle, signée par le médecin et le patient",
+    "Le carnet de suivi trimestriel, rempli par un dermatologue hospitalier",
+    "L’ordonnance sécurisée, avec la dose et la durée écrites en toutes lettres",
+    "Le compte rendu d’un dosage de PSA, réalisé il y a moins de trois mois"
+   ],
+   "w": "Le finastéride 1 mg est sur liste I. La prescription nécessite une attestation d’information valable un an, signée par le médecin et le patient, et la délivrance se fait après vérification de ce document. En cause : dépression, idées suicidaires et troubles sexuels.",
+   "tip": "Demandez au patient comment va son moral. En cas de changement d’humeur, il doit arrêter le traitement et consulter.",
+   "s": "Base de données publique des médicaments, Finastéride Arrow Lab 1 mg (conditions de délivrance, rubrique 4.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62120177/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f493",
+   "c": "Délivrance",
+   "th": "Conditions de prescription",
+   "dif": "Difficile",
+   "q": "Prograf (tacrolimus) en gélules : quelle est sa condition de prescription ?",
+   "o": [
+    "Prescription initiale hospitalière, à refaire à l’hôpital tous les six mois",
+    "Prescription libre par tout médecin de ville, renouvelable pendant un an",
+    "Prescription réservée à l’hôpital, avec une délivrance interdite en ville",
+    "Prescription sur ordonnance sécurisée, limitée à vingt-huit jours"
+   ],
+   "w": "Prograf est sur liste I, à prescription initiale hospitalière semestrielle. Entre-temps, un médecin de ville peut renouveler le traitement, sur présentation de l’ordonnance hospitalière de moins de six mois.",
+   "tip": "Demandez les deux ordonnances et vérifiez la date de celle de l’hôpital. Ne laissez jamais un patient greffé sans traitement.",
+   "s": "Base de données publique des médicaments, Prograf 0,5 mg (conditions de délivrance)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68330403/extrait"
+  },
+  {
+   "id": "f494",
+   "c": "Conservation",
+   "th": "Diabète",
+   "dif": "Difficile",
+   "q": "GlucaGen Kit (glucagon) : peut-on le garder hors du réfrigérateur ?",
+   "o": [
+    "Oui, jusqu’à 18 mois à 25 °C au plus, sans dépasser la date de péremption",
+    "Oui, sans limite de durée, tant que la poudre n’a pas changé de couleur",
+    "Oui, mais seulement 24 heures, comme un vaccin sorti du réfrigérateur",
+    "Non, il doit rester congelé jusqu’au moment de préparer l’injection"
+   ],
+   "w": "Le kit se conserve entre 2 et 8 °C, ou jusqu’à 18 mois sans dépasser 25 °C, à l’abri de la lumière. Il ne faut pas le congeler. Une fois la solution préparée, elle s’utilise immédiatement.",
+   "tip": "Faites noter sur la boîte la date de sortie du réfrigérateur, et vérifiez la péremption à chaque renouvellement d’insuline.",
+   "s": "RCP GlucaGen Kit 1 mg/ml (rubriques 6.3 et 6.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69301034/extrait"
+  },
+  {
+   "id": "f495",
+   "c": "Contre-indication",
+   "th": "Glaucome",
+   "dif": "Moyen",
+   "q": "Collyre au timolol (Timoptol) : chez quel patient est-il contre-indiqué, même s’il s’agit d’une simple goutte ?",
+   "o": [
+    "Un patient asthmatique",
+    "Un patient diabétique",
+    "Un patient hypothyroïdien",
+    "Un patient migraineux"
+   ],
+   "w": "Le timolol est un bêtabloquant : une partie passe dans le sang et peut provoquer un bronchospasme. Il est aussi contre-indiqué, entre autres, en cas de BPCO sévère, de bradycardie sinusale ou d’insuffisance cardiaque confirmée.",
+   "tip": "Devant tout collyre bêtabloquant, posez la question : « Avez-vous de l’asthme ou un problème cardiaque ? »",
+   "s": "RCP Timoptol 0,50 % (rubrique 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/61417407/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f496",
+   "c": "Contre-indication",
+   "th": "Antibiotiques",
+   "dif": "Difficile",
+   "q": "Pyostacine 500 mg (pristinamycine) : laquelle de ces situations est une contre-indication ?",
+   "o": [
+    "Un traitement en cours par colchicine",
+    "Un traitement en cours par paracétamol",
+    "Une allergie connue à la pénicilline",
+    "Une insuffisance rénale modérée"
+   ],
+   "w": "L’association augmente les effets indésirables de la colchicine, avec des conséquences potentiellement fatales. L’allergie au blé (hors maladie cœliaque) et un antécédent d’éruption grave sous pristinamycine sont aussi des contre-indications.",
+   "tip": "Pyostacine et crise de goutte : appelez le prescripteur avant de délivrer. L’antibiotique se prend au moment des repas.",
+   "s": "RCP Pyostacine 500 mg (rubriques 4.3 et 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63728481/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f497",
+   "c": "Interaction",
+   "th": "Interactions médicamenteuses",
+   "dif": "Difficile",
+   "q": "Patiente sous Plaquenil (hydroxychloroquine) avec une ordonnance d’escitalopram : que dit le RCP de Plaquenil ?",
+   "o": [
+    "Association contre-indiquée : risque de troubles du rythme graves, dont des torsades de pointes",
+    "Association possible sans précaution : aucun risque particulier n’est décrit entre les deux",
+    "Association possible en espaçant les prises de 4 heures, pour garder une bonne absorption",
+    "Association contre-indiquée : risque de saignement digestif et de baisse des plaquettes"
+   ],
+   "w": "Le RCP contre-indique aussi l’association de l’hydroxychloroquine avec le citalopram, l’hydroxyzine, la dompéridone et la pipéraquine, pour la même raison.",
+   "tip": "Pensez-y aussi pour l’hydroxyzine et la dompéridone, souvent prescrites ponctuellement. Appelez le prescripteur avant de délivrer.",
+   "s": "RCP Plaquenil 200 mg (rubriques 4.3 et 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67767535/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "f498",
+   "c": "Interaction",
+   "th": "Interactions médicamenteuses",
+   "dif": "Moyen",
+   "q": "Patient sous digoxine qui prend déjà du millepertuis de lui-même : que prévoit le RCP ?",
+   "o": [
+    "Association contre-indiquée, mais ne pas arrêter le millepertuis d’un coup : contrôler la digoxine avant et après l’arrêt",
+    "Association contre-indiquée : arrêter la digoxine le jour même, puis garder le millepertuis seul pendant un mois",
+    "Association sans risque, à condition de prendre les deux à deux heures d’intervalle, avec un grand verre d’eau",
+    "Association conseillée : le millepertuis renforce l’effet de la digoxine et permet d’en diminuer la dose"
+   ],
+   "w": "Le millepertuis fait baisser la concentration de digoxine, ce qui peut aggraver une insuffisance cardiaque. À l’arrêt, elle peut remonter : d’où les contrôles avant et après.",
+   "tip": "Demandez toujours au patient ce qu’il prend en plus de l’ordonnance, tisanes et compléments compris, et prévenez le médecin.",
+   "s": "RCP Digoxine Nativelle 0,25 mg (rubriques 4.3 et 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67681303/extrait"
+  },
+  {
+   "id": "f499",
+   "c": "Effet indésirable",
+   "th": "Antiangineux",
+   "dif": "Difficile",
+   "q": "Patient sous nicorandil depuis des mois, avec des aphtes ou une plaie qui ne guérit pas. Que suspecter ?",
+   "o": [
+    "Une ulcération due au nicorandil, qui impose son arrêt définitif sur avis médical",
+    "Une carence en fer due au nicorandil, qui impose une cure de fer de trois mois",
+    "Une mycose sans lien avec le nicorandil, qui se traite par un simple bain de bouche",
+    "Une allergie passagère au nicorandil, qui disparaît en divisant la dose par deux"
+   ],
+   "w": "Le nicorandil peut provoquer des ulcérations de la bouche, du tube digestif, de la peau et des muqueuses. Elles résistent aux traitements et ne guérissent en général qu’à l’arrêt du médicament. Elles peuvent apparaître tôt ou après plusieurs années.",
+   "tip": "Aphtes à répétition chez un patient cardiaque : regardez l’ordonnance avant de vendre un gel buccal, et appelez le médecin. Le patient ne doit pas arrêter seul.",
+   "s": "RCP Nicorandil Almus 10 mg (rubrique 4.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66925249/extrait"
+  },
+  {
+   "id": "f500",
+   "c": "Bon usage",
+   "th": "Formes à libération prolongée",
+   "dif": "Facile",
+   "q": "Un patient sous Kaleorid LP retrouve un comprimé entier dans ses selles. Que lui répondre ?",
+   "o": [
+    "C’est normal : c’est le support vide du comprimé, le potassium a été libéré",
+    "C’est un échec du traitement : il faut reprendre un comprimé tout de suite",
+    "C’est un signe de diarrhée grave : il faut arrêter le potassium et consulter",
+    "C’est un défaut du lot : il faut rapporter la boîte entière à la pharmacie"
+   ],
+   "w": "La matrice du comprimé, insoluble, permet la libération prolongée du potassium puis s’élimine sous sa forme d’origine. Le RCP précise qu’il n’y a pas lieu de s’en inquiéter.",
+   "tip": "Rappelez la bonne prise : comprimé avalé entier, jamais croqué ni écrasé, avec un verre d’eau, de préférence à la fin du repas.",
+   "s": "RCP Kaleorid LP 1000 mg (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63382862/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "b22",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": true,
+   "q": "Activir 5 % crème (aciclovir) pour un bouton de fièvre chez l’adulte : délivrable sans ordonnance ?",
+   "w": "Oui. Activir n’est inscrit sur aucune liste et s’utilise dans l’herpès labial localisé, chez l’adulte et l’enfant de plus de 6 ans. Attention : Zovirax 5 % crème, indiqué dans l’herpès génital, contient aussi de l’aciclovir mais est sur liste I.",
+   "tip": "À appliquer dès les premiers picotements, avec les mains propres avant et après. Orientez vers un médecin si l’œil est touché.",
+   "s": "Base de données publique des médicaments, Activir 5 % crème",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68933636/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "b23",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": false,
+   "q": "Valaciclovir 500 mg en comprimés pour un bouton de fièvre : délivrable sans ordonnance ?",
+   "w": "Non. Le valaciclovir par voie orale est sur liste I : il faut une ordonnance, même pour un simple bouton de fièvre. En revanche, une crème à l’aciclovir comme Activir est délivrable sans ordonnance.",
+   "tip": "Boutons de fièvre très fréquents, étendus ou chez une personne immunodéprimée : orientez vers un médecin.",
+   "s": "Base de données publique des médicaments, Zelitrex 500 mg",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67396382/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "b24",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": false,
+   "q": "Scopoderm TTS (patch de scopolamine) contre le mal des transports : délivrable sans ordonnance ?",
+   "w": "Non. Scopoderm TTS est sur liste I. C’est un piège fréquent avant les vacances, car d’autres médicaments du mal des transports se délivrent sans ordonnance.",
+   "tip": "Le patch est contre-indiqué avant 15 ans, et en cas de risque de glaucome à angle fermé ou de rétention urinaire.",
+   "s": "Base de données publique des médicaments, Scopoderm TTS",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63958849/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "b25",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": true,
+   "q": "Pevaryl 1 % crème (éconazole) pour une mycose entre les orteils : délivrable sans ordonnance ?",
+   "w": "Oui. Pevaryl 1 % crème n’est inscrit sur aucune liste. Le RCP prévoit 2 à 3 applications par jour, pendant 2 à 4 semaines.",
+   "tip": "Conseillez de bien sécher entre les orteils et de respecter la durée. Orientez vers un médecin en cas de diabète, de plaie ou d’atteinte de l’ongle.",
+   "s": "Base de données publique des médicaments, Pevaryl 1 % crème",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/61685323/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "b26",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": false,
+   "q": "Fucidine 2 % pommade (acide fusidique) pour un impétigo : délivrable sans ordonnance ?",
+   "w": "Non. Cet antibiotique local est sur liste I : il faut une ordonnance, même si le patient en a déjà un tube à la maison.",
+   "tip": "L’impétigo est contagieux : orientez vers un médecin, conseillez de laver les lésions à l’eau et au savon et de garder le linge de toilette pour une seule personne.",
+   "s": "Base de données publique des médicaments, Fucidine 2 % pommade",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62345035/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "b27",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": true,
+   "q": "Cortapaisyl 0,5 % crème (hydrocortisone) pour une piqûre d’insecte chez l’adulte : délivrable sans ordonnance ?",
+   "w": "Oui. Cette crème à l’hydrocortisone n’est inscrite sur aucune liste. Elle est indiquée dès 6 ans pour les piqûres d’insectes ou d’orties et les coups de soleil localisés. La plupart des autres dermocorticoïdes, comme Betneval, sont sur liste I.",
+   "tip": "Usage court, sur une petite surface et sur une peau non infectée. Une rougeur qui s’étend ou de la fièvre doivent faire consulter.",
+   "s": "Base de données publique des médicaments, Cortapaisyl 0,5 % crème",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67981927/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "b28",
+   "c": "Délivrance",
+   "yn": true,
+   "ans": true,
+   "q": "Bisacodyl 5 mg en boîte conseil, pour une constipation occasionnelle de l’adulte : délivrable sans ordonnance ?",
+   "w": "Oui. Ce laxatif stimulant n’est inscrit sur aucune liste. Le RCP prévoit 1 à 2 comprimés par jour chez l’adulte, avalés sans les croquer, de préférence le soir, pendant 8 à 10 jours au plus.",
+   "tip": "Commencez par l’hygiène de vie : fibres, eau, activité physique. Attention au risque de baisse du potassium avec un diurétique ou la digoxine.",
+   "s": "Base de données publique des médicaments, Bisacodyl Arrow Conseil 5 mg",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62128430/extrait",
+   "prog": [
+    "2026-12-28"
+   ]
   }
  ]
 }

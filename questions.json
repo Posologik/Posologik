@@ -12846,6 +12846,533 @@
    "prog": [
     "2026-12-28"
    ]
+  },
+  {
+   "id": "f501",
+   "c": "Indication",
+   "th": "Obésité",
+   "dif": "Moyen",
+   "q": "Wegovy (sémaglutide) dans la gestion du poids chez l’adulte : à partir de quel IMC est-il indiqué ?",
+   "o": [
+    "IMC ≥ 30 kg/m², ou ≥ 27 kg/m² avec au moins une comorbidité liée au poids",
+    "IMC ≥ 25 kg/m², ou ≥ 23 kg/m² avec au moins une comorbidité liée au poids",
+    "IMC ≥ 40 kg/m² uniquement, sans tenir compte des comorbidités",
+    "Quel que soit l’IMC, dès qu’un régime seul a échoué"
+   ],
+   "w": "Le RCP indique Wegovy chez l’adulte avec un IMC initial ≥ 30 kg/m², ou entre 27 et 30 kg/m² en présence d’au moins une comorbidité liée au poids, en complément d’un régime hypocalorique et d’une activité physique. Il est aussi indiqué chez l’adolescent de 12 ans et plus obèse pesant plus de 60 kg.",
+   "tip": "Rappelez que le traitement s’accompagne toujours de mesures diététiques et d’activité physique.",
+   "s": "RCP Wegovy (EMA) (rubrique 4.1)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information/wegovy-epar-product-information_fr.pdf"
+  },
+  {
+   "id": "f502",
+   "c": "Posologie",
+   "th": "Obésité",
+   "dif": "Moyen",
+   "q": "Wegovy : comment se fait la montée de dose jusqu’à la dose d’entretien ?",
+   "o": [
+    "0,25 mg par semaine pendant 4 semaines, puis 0,5, 1 et 1,7 mg toutes les 4 semaines, jusqu’à 2,4 mg par semaine",
+    "2,4 mg par semaine dès la première injection, sans montée de dose, pour un effet plus rapide sur le poids",
+    "0,25 mg par jour pendant un mois, puis 0,5 mg par jour jusqu’à atteindre 2,4 mg par jour en 3 mois",
+    "1 mg par semaine, sans augmentation"
+   ],
+   "w": "Le RCP prévoit une injection par semaine : 0,25 mg les semaines 1 à 4, 0,5 mg les semaines 5 à 8, 1 mg les semaines 9 à 12, 1,7 mg les semaines 13 à 16, puis 2,4 mg en dose d’entretien. Cette escalade limite les troubles digestifs.",
+   "tip": "Vérifiez que le dosage délivré correspond bien au palier en cours.",
+   "s": "RCP Wegovy (EMA) (rubrique 4.2)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information/wegovy-epar-product-information_fr.pdf"
+  },
+  {
+   "id": "f503",
+   "c": "Posologie",
+   "th": "Obésité",
+   "dif": "Moyen",
+   "q": "Un patient a oublié son injection hebdomadaire de Wegovy il y a 3 jours. Que faire ?",
+   "o": [
+    "L’injecter dès que possible, car l’oubli date de moins de 5 jours",
+    "Ne pas la faire et doubler la dose à l’injection suivante prévue",
+    "Faire deux injections le même jour pour rattraper le retard",
+    "Arrêter le traitement"
+   ],
+   "w": "Une dose oubliée doit être injectée dès que possible, dans les 5 jours suivant l’oubli. Au-delà de 5 jours, on ne la fait pas et on reprend à la date habituelle.",
+   "tip": "L’injection se fait une fois par semaine, à n’importe quel moment de la journée, pendant ou en dehors des repas.",
+   "s": "RCP Wegovy (EMA) (rubrique 4.2)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information/wegovy-epar-product-information_fr.pdf"
+  },
+  {
+   "id": "f504",
+   "c": "Conservation",
+   "th": "Obésité",
+   "dif": "Facile",
+   "q": "Stylo Wegovy FlexTouch déjà entamé : combien de temps peut-on l’utiliser ?",
+   "o": [
+    "6 semaines, à 30 °C maximum ou au réfrigérateur",
+    "3 jours, au réfrigérateur uniquement",
+    "1 an à température ambiante",
+    "24 heures après la première injection"
+   ],
+   "w": "Après la première utilisation, le stylo se conserve 6 semaines, à une température ne dépassant pas 30 °C ou au réfrigérateur (entre 2 et 8 °C).",
+   "tip": "Avant la première utilisation, le stylo se garde au réfrigérateur.",
+   "s": "RCP Wegovy (EMA) (rubrique 6.3)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information/wegovy-epar-product-information_fr.pdf"
+  },
+  {
+   "id": "f505",
+   "c": "Contre-indication",
+   "th": "Grossesse",
+   "dif": "Moyen",
+   "q": "Une patiente sous Wegovy a un projet de grossesse. Que prévoit le RCP ?",
+   "o": [
+    "Arrêter le sémaglutide au moins 2 mois avant la conception",
+    "Poursuivre sans changement jusqu’au test de grossesse positif",
+    "Arrêter le jour de la conception, sans délai préalable",
+    "Doubler la dose pendant la grossesse"
+   ],
+   "w": "En raison de sa longue demi-vie, le sémaglutide doit être arrêté au moins 2 mois avant un projet de grossesse.",
+   "tip": "Orientez la patiente vers son médecin dès qu’un projet de grossesse se dessine.",
+   "s": "RCP Wegovy (EMA) (rubrique 4.6)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information/wegovy-epar-product-information_fr.pdf"
+  },
+  {
+   "id": "f506",
+   "c": "Délivrance",
+   "th": "Conditions de prescription",
+   "dif": "Difficile",
+   "q": "Wegovy et Mounjaro remboursés dans l’obésité depuis le 15 juin 2026 : pour quels patients ?",
+   "o": [
+    "IMC ≥ 40 kg/m², ou ≥ 35 kg/m² avec au moins une comorbidité liée au poids",
+    "Tout patient avec un IMC ≥ 27 kg/m², avec ou sans comorbidité liée au poids",
+    "Uniquement les patients diabétiques de type 2, quel que soit leur IMC",
+    "Tous les adolescents en surpoids"
+   ],
+   "w": "Selon les arrêtés publiés au Journal officiel du 12 juin 2026, le remboursement concerne les patients avec un IMC ≥ 40 kg/m², ou ≥ 35 kg/m² avec au moins une comorbidité liée au poids. La prescription initiale remboursable est réservée à certains spécialistes de centres spécialisés de l’obésité ; le suivi et le renouvellement peuvent être faits par le médecin traitant.",
+   "tip": "Une prescription initiale faite hors de ce cadre reste possible, mais sans remboursement.",
+   "s": "Vidal, « Obésité : le cadre de prescription de Wegovy et Mounjaro précisé pour le remboursement » (juin 2026)",
+   "u": "https://www.vidal.fr/actualites/37934-obesite-le-cadre-de-prescription-de-wegovy-et-mounjaro-precise-pour-le-remboursement.html"
+  },
+  {
+   "id": "f507",
+   "c": "Posologie",
+   "th": "Obésité",
+   "dif": "Moyen",
+   "q": "Mounjaro (tirzépatide) : quelle dose initiale, et comment l’augmenter ?",
+   "o": [
+    "2,5 mg une fois par semaine, puis paliers de 2,5 mg après au moins 4 semaines, jusqu’à 15 mg au maximum",
+    "5 mg une fois par semaine, puis paliers de 5 mg toutes les 2 semaines, jusqu’à 30 mg au maximum",
+    "2,5 mg une fois par jour, puis paliers de 2,5 mg chaque semaine, jusqu’à 15 mg par jour",
+    "15 mg par semaine d’emblée"
+   ],
+   "w": "La dose initiale est de 2,5 mg une fois par semaine. La dose peut ensuite être augmentée par paliers de 2,5 mg, après au moins 4 semaines à chaque dose. Les doses d’entretien recommandées sont de 5, 10 et 15 mg, avec un maximum de 15 mg par semaine.",
+   "tip": "La dose de 2,5 mg sert à démarrer : ce n’est pas une dose d’entretien.",
+   "s": "RCP Mounjaro (EMA) (rubrique 4.2)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information-tracked-changes/mounjaro-epar-product-information-tracked-changes_fr.doc"
+  },
+  {
+   "id": "f508",
+   "c": "Bon usage",
+   "th": "Obésité",
+   "dif": "Moyen",
+   "q": "Oubli d’une injection de Mounjaro : dans quel délai peut-on encore la faire ?",
+   "o": [
+    "Dans les 4 jours qui suivent la date prévue",
+    "Dans les 10 jours",
+    "Jamais, il faut attendre la semaine suivante",
+    "Le jour même uniquement"
+   ],
+   "w": "Le RCP indique de faire la dose oubliée le plus rapidement possible, dans les 4 jours suivant l’oubli. Au-delà, on la saute et on reprend à la date habituelle.",
+   "tip": "Attention : le délai est de 4 jours pour Mounjaro, mais de 5 jours pour Wegovy.",
+   "s": "RCP Mounjaro (EMA) (rubrique 4.2)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information-tracked-changes/mounjaro-epar-product-information-tracked-changes_fr.doc"
+  },
+  {
+   "id": "f509",
+   "c": "Conservation",
+   "th": "Obésité",
+   "dif": "Facile",
+   "q": "Stylo Mounjaro KwikPen entamé : comment le conserver ?",
+   "o": [
+    "Hors du réfrigérateur, sous 30 °C, et le jeter 30 jours après la première utilisation",
+    "Au réfrigérateur uniquement, sans limite de durée jusqu’à la date de péremption",
+    "À température ambiante pendant 6 mois après la première utilisation",
+    "Au congélateur"
+   ],
+   "w": "Après la première utilisation, le stylo KwikPen se conserve hors du réfrigérateur, à une température inférieure à 30 °C, et doit être jeté 30 jours après la première utilisation.",
+   "tip": "Notez la date de la première injection sur la boîte pour respecter ce délai.",
+   "s": "RCP Mounjaro (EMA) (rubrique 6.3)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information-tracked-changes/mounjaro-epar-product-information-tracked-changes_fr.doc"
+  },
+  {
+   "id": "f510",
+   "c": "Effet indésirable",
+   "th": "Obésité",
+   "dif": "Moyen",
+   "q": "Patient sous tirzépatide avec des vomissements et une diarrhée importants. Quel risque le RCP signale-t-il ?",
+   "o": [
+    "Une déshydratation pouvant aller jusqu’à une insuffisance rénale aiguë",
+    "Une hypertension artérielle sévère par rétention d’eau et de sel",
+    "Une prise de poids rapide par stockage de l’eau dans les tissus",
+    "Aucun risque particulier"
+   ],
+   "w": "Les troubles digestifs (nausées, vomissements, diarrhée) peuvent entraîner une déshydratation, qui peut conduire à une insuffisance rénale aiguë. Les patients doivent être informés de ce risque et prendre des précautions pour éviter la déshydratation.",
+   "tip": "Conseillez de bien s’hydrater et de consulter si les vomissements empêchent de boire.",
+   "s": "RCP Mounjaro (EMA) (rubrique 4.4)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information-tracked-changes/mounjaro-epar-product-information-tracked-changes_fr.doc"
+  },
+  {
+   "id": "f511",
+   "c": "Bon usage",
+   "th": "Obésité",
+   "dif": "Difficile",
+   "q": "Patient sous Mounjaro qui doit passer une anesthésie générale. Quelle information transmettre ?",
+   "o": [
+    "Qu’il prend un agoniste du GLP-1 : risque d’inhalation lié à un contenu gastrique résiduel",
+    "Qu’il doit doubler sa dose la veille pour éviter un déséquilibre du diabète",
+    "Qu’il doit prendre un laxatif avant l’intervention pour vider l’intestin",
+    "Aucune, ce traitement est sans rapport"
+   ],
+   "w": "Le RCP signale des cas d’inhalation pulmonaire chez des patients sous agonistes du récepteur du GLP-1 lors d’une anesthésie générale ou d’une sédation profonde. Le risque lié à un contenu gastrique résiduel doit être pris en compte avant ces actes.",
+   "tip": "Conseillez au patient de signaler son traitement à l’anesthésiste.",
+   "s": "RCP Mounjaro (EMA) (rubrique 4.4)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information-tracked-changes/mounjaro-epar-product-information-tracked-changes_fr.doc"
+  },
+  {
+   "id": "f512",
+   "c": "Contre-indication",
+   "th": "Grossesse",
+   "dif": "Moyen",
+   "q": "Une patiente sous Mounjaro planifie une grossesse. Combien de temps avant faut-il l’arrêter ?",
+   "o": [
+    "Au moins 1 mois avant",
+    "Au moins 1 an avant",
+    "La veille de la conception",
+    "Ce n’est pas nécessaire"
+   ],
+   "w": "En raison de sa longue demi-vie, le tirzépatide doit être arrêté au moins 1 mois avant un projet de grossesse. Une contraception est recommandée chez la femme en âge de procréer traitée.",
+   "tip": "Le délai est d’au moins 2 mois pour le sémaglutide (Wegovy) : ne pas confondre.",
+   "s": "RCP Mounjaro (EMA) (rubrique 4.6)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information-tracked-changes/mounjaro-epar-product-information-tracked-changes_fr.doc"
+  },
+  {
+   "id": "f513",
+   "c": "Posologie",
+   "th": "Ophtalmologie",
+   "dif": "Facile",
+   "q": "Vevizye (ciclosporine 0,1 % collyre) : quelle posologie ?",
+   "o": [
+    "1 goutte dans chaque œil, 2 fois par jour, à environ 12 heures d’intervalle",
+    "4 gouttes par jour dans un seul œil, en alternant l’œil chaque semaine",
+    "1 goutte dans chaque œil le soir uniquement, au coucher",
+    "1 goutte par semaine"
+   ],
+   "w": "Le RCP prévoit une goutte dans chaque œil deux fois par jour, à environ 12 heures d’intervalle.",
+   "tip": "Vevizye est indiqué chez l’adulte dans la kératoconjonctivite sèche modérée à sévère.",
+   "s": "RCP Vevizye (EMA) (rubrique 4.2)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information/vevizye-epar-product-information_fr.pdf"
+  },
+  {
+   "id": "f514",
+   "c": "Bon usage",
+   "th": "Ophtalmologie",
+   "dif": "Moyen",
+   "q": "Vevizye et un autre collyre : quel délai respecter entre les deux ?",
+   "o": [
+    "Au moins 15 minutes",
+    "Aucun délai",
+    "1 minute",
+    "24 heures"
+   ],
+   "w": "Le RCP demande d’espacer d’au moins 15 minutes l’administration de Vevizye et celle d’un autre médicament ophtalmique.",
+   "tip": "Ce délai est plus long que les 5 minutes habituelles entre deux collyres.",
+   "s": "RCP Vevizye (EMA) (rubrique 4.2)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information/vevizye-epar-product-information_fr.pdf"
+  },
+  {
+   "id": "f515",
+   "c": "Bon usage",
+   "th": "Ophtalmologie",
+   "dif": "Moyen",
+   "q": "Patient porteur de lentilles de contact sous Vevizye : quel conseil ?",
+   "o": [
+    "Retirer les lentilles avant l’instillation et attendre 15 minutes avant de les remettre",
+    "Instiller par-dessus les lentilles, sans les retirer, pour protéger la cornée",
+    "Retirer les lentilles et les remettre immédiatement après l’instillation",
+    "Ne plus jamais porter de lentilles"
+   ],
+   "w": "Vevizye ne doit pas être administré avec des lentilles en place : il faut les retirer avant l’instillation. Elles peuvent être remises 15 minutes après.",
+   "tip": "Après ouverture, le flacon se garde 4 semaines.",
+   "s": "RCP Vevizye (EMA) (rubriques 4.4 et 6.3)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information/vevizye-epar-product-information_fr.pdf"
+  },
+  {
+   "id": "f516",
+   "c": "Contre-indication",
+   "th": "Ophtalmologie",
+   "dif": "Moyen",
+   "q": "Vevizye : laquelle de ces situations est une contre-indication ?",
+   "o": [
+    "Une infection oculaire active ou suspectée",
+    "Une myopie supérieure à 3 dioptries",
+    "Le port de lunettes",
+    "Un âge de plus de 65 ans"
+   ],
+   "w": "Le RCP contre-indique Vevizye en cas d’hypersensibilité, de tumeur maligne ou de lésion précancéreuse oculaire ou périoculaire, et d’infection oculaire ou périoculaire active ou suspectée.",
+   "tip": "La sensation de brûlure à l’instillation est l’effet indésirable fréquent signalé par le RCP.",
+   "s": "RCP Vevizye (EMA) (rubrique 4.3)",
+   "u": "https://www.ema.europa.eu/fr/documents/product-information/vevizye-epar-product-information_fr.pdf"
+  },
+  {
+   "id": "f517",
+   "c": "Délivrance",
+   "th": "Conditions de prescription",
+   "dif": "Moyen",
+   "q": "Vevizye : quelles conditions de prescription ?",
+   "o": [
+    "Liste I, prescription réservée aux spécialistes en ophtalmologie",
+    "Liste II, prescription possible par tout médecin, sans restriction",
+    "Médicament en vente libre, sans ordonnance",
+    "Stupéfiant, ordonnance sécurisée de 28 jours"
+   ],
+   "w": "Vevizye est sur liste I, avec une prescription réservée aux spécialistes en ophtalmologie. Il est remboursable à 15 % et s’utilise en deuxième intention, quand les substituts lacrymaux ne suffisent pas.",
+   "tip": "Une ordonnance de généraliste ne permet pas la délivrance.",
+   "s": "Vidal, « Vevizye, nouveau collyre à base de ciclosporine » (02/09/2026)",
+   "u": "https://www.vidal.fr/actualites/38246-keratoconjonctivite-seche-vevizye-nouveau-collyre-a-base-de-ciclosporine.html"
+  },
+  {
+   "id": "f518",
+   "c": "Indication",
+   "th": "Pédiatrie",
+   "dif": "Moyen",
+   "q": "Adaflex (mélatonine) : dans quelles indications est-il autorisé ?",
+   "o": [
+    "L’insomnie de l’enfant de 6 à 17 ans avec TDAH, et le décalage horaire (jet lag) de l’adulte",
+    "Toute insomnie de l’adulte, et les troubles du sommeil de l’enfant à partir de 2 ans",
+    "Les terreurs nocturnes du nourrisson",
+    "L’épilepsie"
+   ],
+   "w": "Adaflex est indiqué dans l’insomnie de l’enfant et de l’adolescent de 6 à 17 ans avec TDAH, quand les mesures d’hygiène du sommeil ne suffisent pas, et dans le traitement à court terme du décalage horaire chez l’adulte.",
+   "tip": "Dans le TDAH, le traitement est instauré par un médecin expérimenté dans le TDAH ou la médecine du sommeil de l’enfant.",
+   "s": "RCP Adaflex (base de données publique des médicaments) (rubriques 4.1 et 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65769968/extrait"
+  },
+  {
+   "id": "f519",
+   "c": "Posologie",
+   "th": "Pédiatrie",
+   "dif": "Moyen",
+   "q": "Adaflex chez un enfant avec TDAH : quelle dose de départ, et quel maximum ?",
+   "o": [
+    "0,5 à 2 mg une fois par jour, 30 à 60 minutes avant le coucher, jusqu’à 5 mg au maximum",
+    "10 mg au réveil, une fois par jour, pour recaler l’horloge interne de l’enfant",
+    "5 mg matin et soir, puis jusqu’à 20 mg par jour au maximum",
+    "20 mg par jour d’emblée"
+   ],
+   "w": "Le RCP prévoit une dose initiale de 0,5 à 2 mg une fois par jour, 30 à 60 minutes avant le coucher, augmentée si besoin chaque semaine, sans dépasser 5 mg par jour. Le traitement est réévalué après au moins 3 mois.",
+   "tip": "Le comprimé peut être écrasé et dispersé dans de l’eau juste avant la prise.",
+   "s": "RCP Adaflex (base de données publique des médicaments) (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65769968/extrait"
+  },
+  {
+   "id": "f520",
+   "c": "Posologie",
+   "th": "Voyage",
+   "dif": "Difficile",
+   "q": "Adaflex contre le décalage horaire chez l’adulte : quel schéma ?",
+   "o": [
+    "3 mg au coucher, heure locale d’arrivée, pendant 5 jours au maximum, ni avant 20 h ni après 4 h",
+    "10 mg dans l’avion au décollage, puis 10 mg chaque matin pendant 3 semaines après l’arrivée",
+    "1 comprimé chaque matin pendant un mois, à l’heure du pays de départ",
+    "3 mg toutes les 4 heures"
+   ],
+   "w": "La dose standard est de 3 mg par jour (ajustable de 0,5 à 5 mg), à l’heure habituelle du coucher à l’heure locale d’arrivée, pendant 5 jours au maximum. Elle ne doit pas être prise avant 20 h ni après 4 h, heure de destination, et pas plus de 16 fois par an.",
+   "tip": "Rappelez de ne pas conduire après la prise.",
+   "s": "RCP Adaflex (base de données publique des médicaments) (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65769968/extrait"
+  },
+  {
+   "id": "f521",
+   "c": "Bon usage",
+   "th": "Conseils de prise",
+   "dif": "Moyen",
+   "q": "Adaflex : quel conseil donner sur les repas ?",
+   "o": [
+    "Éviter de manger dans les 2 heures avant et après la prise",
+    "Le prendre avec un repas riche en sucres pour une meilleure absorption",
+    "Le prendre à jeun le matin, avant le petit-déjeuner",
+    "Aucune précaution"
+   ],
+   "w": "Le RCP demande d’éviter la nourriture de 2 heures avant à 2 heures après la prise. Un repas riche en glucides peut aussi modifier la glycémie pendant plusieurs heures.",
+   "tip": "La prise se fait 30 à 60 minutes avant le coucher dans le TDAH.",
+   "s": "RCP Adaflex (base de données publique des médicaments) (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65769968/extrait"
+  },
+  {
+   "id": "f522",
+   "c": "Interaction",
+   "th": "Interactions médicamenteuses",
+   "dif": "Difficile",
+   "q": "Adaflex et fluvoxamine : que dit le RCP ?",
+   "o": [
+    "Association à éviter : la fluvoxamine multiplie l’exposition à la mélatonine environ par 17",
+    "La fluvoxamine rend la mélatonine inefficace : il faut alors doubler la dose d’Adaflex",
+    "Association recommandée : la fluvoxamine renforce l’effet sur le sommeil",
+    "Aucune interaction"
+   ],
+   "w": "La fluvoxamine inhibe le métabolisme de la mélatonine et augmente son exposition d’un facteur 17 : l’association doit être évitée. Le RCP déconseille aussi l’alcool, qui réduit l’effet sur le sommeil.",
+   "tip": "Le tabac, à l’inverse, divise environ par deux l’exposition à la mélatonine.",
+   "s": "RCP Adaflex (base de données publique des médicaments) (rubrique 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65769968/extrait"
+  },
+  {
+   "id": "f523",
+   "c": "Délivrance",
+   "th": "Conditions de prescription",
+   "dif": "Facile",
+   "q": "Adaflex (mélatonine) : quel statut ?",
+   "o": [
+    "Liste II, sur ordonnance",
+    "Complément alimentaire en vente libre",
+    "Stupéfiant",
+    "Médicament réservé à l’hôpital"
+   ],
+   "w": "Adaflex est un médicament sur liste II, délivré sur ordonnance, remboursable à 30 %. Il ne faut pas le confondre avec les compléments alimentaires à base de mélatonine.",
+   "tip": "Pour un enfant avec TDAH, vérifiez que la prescription vient d’un médecin expérimenté dans ce trouble ou dans le sommeil de l’enfant.",
+   "s": "RCP Adaflex (base de données publique des médicaments) (conditions de prescription)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65769968/extrait"
+  },
+  {
+   "id": "f524",
+   "c": "Indication",
+   "th": "Urologie",
+   "dif": "Moyen",
+   "q": "Vecalmys (solifénacine + tamsulosine) : dans quelle situation est-il indiqué ?",
+   "o": [
+    "Symptômes urinaires modérés à sévères de l’adénome de la prostate, après une réponse insuffisante à une monothérapie",
+    "En première intention dans toute envie fréquente d’uriner, chez l’homme comme chez la femme, sans traitement préalable",
+    "Chez la femme avec une incontinence d’effort, après échec de la rééducation du périnée",
+    "Chez l’enfant énurétique"
+   ],
+   "w": "Vecalmys est indiqué chez l’homme dans les symptômes modérés à sévères de remplissage et de vidange liés à l’hypertrophie bénigne de la prostate, quand une monothérapie ne suffit pas.",
+   "tip": "C’est une association fixe : le patient ne doit pas prendre en plus de la tamsulosine seule.",
+   "s": "RCP Vecalmys 6 mg/0,4 mg (base de données publique des médicaments) (rubrique 4.1)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67179877/extrait"
+  },
+  {
+   "id": "f525",
+   "c": "Posologie",
+   "th": "Urologie",
+   "dif": "Facile",
+   "q": "Vecalmys 6 mg/0,4 mg : comment le prendre ?",
+   "o": [
+    "1 comprimé par jour, avalé entier sans le croquer, avec ou sans nourriture",
+    "1 comprimé matin et soir, croqué ou écrasé, au milieu des repas",
+    "2 comprimés le soir au coucher, avalés avec un grand verre d’eau",
+    "1 comprimé par semaine"
+   ],
+   "w": "Le RCP prévoit un comprimé par jour au maximum, avalé entier, sans être croqué, mâché ni écrasé, avec ou sans nourriture.",
+   "tip": "Le comprimé est à libération modifiée : l’écraser modifierait sa libération.",
+   "s": "RCP Vecalmys 6 mg/0,4 mg (base de données publique des médicaments) (rubrique 4.2)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67179877/extrait"
+  },
+  {
+   "id": "f526",
+   "c": "Contre-indication",
+   "th": "Urologie",
+   "dif": "Difficile",
+   "q": "Vecalmys : laquelle de ces situations est une contre-indication ?",
+   "o": [
+    "Un glaucome à angle étroit",
+    "Une hypertension bien équilibrée",
+    "Un diabète de type 2",
+    "Une arthrose"
+   ],
+   "w": "Le RCP contre-indique Vecalmys notamment en cas de glaucome à angle étroit, de myasthénie, d’affection digestive sévère (dont mégacôlon toxique), d’antécédent d’hypotension orthostatique, d’hémodialyse et d’insuffisance hépatique sévère.",
+   "tip": "Le risque de rétention urinaire aiguë est l’effet indésirable le plus grave signalé.",
+   "s": "RCP Vecalmys 6 mg/0,4 mg (base de données publique des médicaments) (rubrique 4.3)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67179877/extrait"
+  },
+  {
+   "id": "f527",
+   "c": "Bon usage",
+   "th": "Urologie",
+   "dif": "Moyen",
+   "q": "Patient sous Vecalmys qui doit être opéré de la cataracte : que prévoit le RCP ?",
+   "o": [
+    "Informer le chirurgien : risque de syndrome de l’iris flasque peropératoire",
+    "Arrêter le traitement 6 mois avant l’opération, sans prévenir le chirurgien",
+    "Rien de particulier : ce traitement n’a aucun lien avec l’œil",
+    "Doubler la dose la veille"
+   ],
+   "w": "Un syndrome de pupille étroite peropératoire (iris flasque) a été observé avec la tamsulosine. Il n’est pas conseillé de débuter Vecalmys si une chirurgie de la cataracte ou du glaucome est prévue, et le chirurgien doit être informé du traitement.",
+   "tip": "Prévenez aussi le patient du risque d’hypotension orthostatique : s’asseoir ou s’allonger dès les premiers signes.",
+   "s": "RCP Vecalmys 6 mg/0,4 mg (base de données publique des médicaments) (rubrique 4.4)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67179877/extrait"
+  },
+  {
+   "id": "f528",
+   "c": "Interaction",
+   "th": "Interactions médicamenteuses",
+   "dif": "Difficile",
+   "q": "Vecalmys et kétoconazole (inhibiteur puissant du CYP3A4) : que dit le RCP ?",
+   "o": [
+    "Prudence, 1 comprimé par jour au maximum, et contre-indiqué en cas d’insuffisance rénale sévère ou hépatique modérée",
+    "Aucune interaction : le kétoconazole n’agit ni sur la solifénacine ni sur la tamsulosine, aucune adaptation",
+    "Doubler la dose de Vecalmys, car le kétoconazole accélère fortement son élimination par le foie",
+    "Association toujours recommandée"
+   ],
+   "w": "Le kétoconazole augmente nettement l’exposition à la tamsulosine. Le RCP demande la prudence, limite la dose à un comprimé par jour et contre-indique l’association en cas d’insuffisance rénale sévère ou d’insuffisance hépatique modérée. Elle est aussi à éviter avec un inhibiteur puissant du CYP2D6 (ex. paroxétine).",
+   "tip": "Vérifiez les antifongiques et antirétroviraux associés.",
+   "s": "RCP Vecalmys 6 mg/0,4 mg (base de données publique des médicaments) (rubriques 4.3 et 4.5)",
+   "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67179877/extrait"
+  },
+  {
+   "id": "f529",
+   "c": "Posologie",
+   "th": "Ophtalmologie",
+   "dif": "Facile",
+   "q": "Roclanda (latanoprost + nétarsudil) : quelle posologie ?",
+   "o": [
+    "1 goutte dans l’œil atteint, 1 fois par jour, le soir",
+    "1 goutte dans chaque œil, 3 fois par jour, matin, midi et soir",
+    "2 gouttes dans l’œil atteint le matin",
+    "1 goutte par semaine"
+   ],
+   "w": "La posologie est d’une goutte dans le ou les yeux atteints, une fois par jour, le soir. Il ne faut pas dépasser cette dose.",
+   "tip": "Roclanda s’utilise quand une prostaglandine ou le nétarsudil seul ne suffit pas.",
+   "s": "Vidal, « Collyre Roclanda » (05/06/2025)",
+   "u": "https://www.vidal.fr/actualites/31410-collyre-roclanda-nouvelle-association-pour-reduire-la-pression-intraoculaire.html"
+  },
+  {
+   "id": "f530",
+   "c": "Conservation",
+   "th": "Ophtalmologie",
+   "dif": "Moyen",
+   "q": "Roclanda : comment conserver le flacon ?",
+   "o": [
+    "Au réfrigérateur avant ouverture, puis 4 semaines à température ambiante après ouverture",
+    "À température ambiante avant ouverture, puis au réfrigérateur pendant 1 an après ouverture",
+    "À température ambiante sans limite, à l’abri de la lumière",
+    "Au congélateur"
+   ],
+   "w": "Avant ouverture, le flacon se conserve au réfrigérateur. Après ouverture, il se garde 4 semaines à température ambiante.",
+   "tip": "Notez la date d’ouverture sur le flacon.",
+   "s": "Vidal, « Collyre Roclanda » (05/06/2025)",
+   "u": "https://www.vidal.fr/actualites/31410-collyre-roclanda-nouvelle-association-pour-reduire-la-pression-intraoculaire.html"
+  },
+  {
+   "id": "f531",
+   "c": "Bon usage",
+   "th": "Ophtalmologie",
+   "dif": "Moyen",
+   "q": "Roclanda et un autre collyre : dans quel ordre les instiller ?",
+   "o": [
+    "Les autres collyres d’abord, Roclanda ensuite, avec au moins 5 minutes d’écart ; les pommades en dernier",
+    "Roclanda en premier, puis les autres collyres immédiatement après, sans délai entre les deux",
+    "Mélanger les deux collyres dans le même flacon pour une seule instillation",
+    "Toujours à 24 heures d’intervalle"
+   ],
+   "w": "Il faut espacer d’au moins 5 minutes les instillations. Les autres collyres sont administrés avant Roclanda, et les pommades ophtalmiques en dernier.",
+   "tip": "Roclanda est sur liste I, avec une prescription réservée aux ophtalmologistes.",
+   "s": "Vidal, « Collyre Roclanda » (05/06/2025)",
+   "u": "https://www.vidal.fr/actualites/31410-collyre-roclanda-nouvelle-association-pour-reduire-la-pression-intraoculaire.html"
   }
  ]
 }

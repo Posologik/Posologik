@@ -1,6 +1,24 @@
 {
- "maj": "2026-12-25",
+ "maj": "2026-12-30",
  "items": [
+  {
+   "id": "x20261230",
+   "date": "2026-12-30",
+   "org": "ANSM",
+   "d": "2026-12-29",
+   "t": "Céfixime enfants : en tension en ville",
+   "q": "Un parent présente une ordonnance de céfixime enfants 100 mg/5 ml en suspension buvable (Oroken ou Cefixime Arrow). Quelle est la situation, selon la fiche ANSM du 29 décembre 2026 ?",
+   "o": [
+    "Tension en ville, avec des quantités limitées ; hôpital non touché ; retour prévu chez les laboratoires début mars 2027",
+    "Tension à l'hôpital, avec des quantités limitées ; ville non touchée ; retour prévu chez les laboratoires début mars 2027",
+    "Rupture en ville et à l'hôpital, sans aucune livraison ; retour prévu chez les laboratoires dès la mi-janvier 2027",
+    "Arrêt de commercialisation des deux spécialités en ville ; maintien à l'hôpital seulement ; aucun retour prévu"
+   ],
+   "w": "La fiche explique la tension par une hausse des ventes et une capacité de production insuffisante. Elle concerne les deux flacons pour enfants, Oroken et Cefixime Arrow. Les quantités livrées en ville sont limitées et les grossistes-répartiteurs n'ont pas le droit d'exporter. Après le retour chez les laboratoires, annoncé pour début mars 2027, il faut compter de quelques jours à plusieurs semaines avant l'arrivée en pharmacie. La fiche ne cite aucune alternative.",
+   "tip": "Vérifiez le stock dès la réception de l'ordonnance et, si aucun des deux flacons n'est disponible, appelez le prescripteur sans attendre : c'est à lui de choisir un autre antibiotique. Si vous délivrez, rappelez que la suspension reconstituée de Cefixime Arrow se garde 14 jours au maximum, à 25 °C au plus.",
+   "s": "ANSM, disponibilité du céfixime enfants 100 mg/5 ml, fiche du 29/12/2026 ; conseil : RCP de Cefixime Arrow enfants",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/specialites-a-base-de-cefixime-enfants-100-mg-5-ml-poudre-pour-suspension-buvable-en-flacon-cefixime"
+  },
   {
    "id": "x20261226",
    "date": "2026-12-26",

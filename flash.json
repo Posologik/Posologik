@@ -1,6 +1,24 @@
 {
- "maj": "2026-12-30",
+ "maj": "2026-12-31",
  "items": [
+  {
+   "id": "x20261231",
+   "date": "2026-12-31",
+   "org": "ANSM",
+   "d": "2026-12-29",
+   "t": "Xurta 20 et 40 mg : retour prévu en février",
+   "q": "Xurta (lisdexamfétamine) 20 mg et 40 mg est en tension en ville, selon la fiche ANSM mise à jour le 29 décembre 2026. Vous n’avez plus de 20 mg pour un patient, mais il vous reste du 40 mg. Que faites-vous ?",
+   "o": [
+    "Je ne délivre pas le 40 mg à la place : je cherche du 20 mg et, à défaut, j’appelle le prescripteur",
+    "Je délivre le 40 mg et j’explique au patient comment ouvrir la gélule pour n’en prendre que la moitié",
+    "Je délivre le 40 mg à prendre un jour sur deux, avec une note sur l’ordonnance pour le prescripteur",
+    "Je délivre le 40 mg en une prise par jour, car l’ANSM autorise ce remplacement pendant la tension"
+   ],
+   "w": "Le RCP interdit de fractionner une gélule de Xurta : on peut l’ouvrir et mélanger la poudre à un yaourt, de l’eau ou du jus d’orange, mais tout le contenu doit être pris aussitôt. La prise est quotidienne et la fiche ANSM ne prévoit aucun remplacement. Elle annonce un retour chez le laboratoire en février 2027, puis un délai de quelques jours à plusieurs semaines avant l’arrivée en pharmacie. La tension, due à une hausse des ventes, touche la ville et non l’hôpital. Les quantités sont contingentées et les grossistes-répartiteurs n’ont pas le droit d’exporter.",
+   "tip": "Repérez dès maintenant vos patients sous 20 ou 40 mg pour anticiper leur prochaine délivrance : la fiche ANSM mentionne un stock de dépannage d’urgence en ville. Si le médecin change le dosage, il faut une nouvelle ordonnance sécurisée, car Xurta est un stupéfiant.",
+   "s": "ANSM, disponibilité de Xurta 20 mg et 40 mg, fiche du 29/12/2026 ; conseil : RCP de Xurta",
+   "u": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/xurta-20-mg-et-40-mg-gelule-lisdexamfetamine-dimesilate-de"
+  },
   {
    "id": "x20261230",
    "date": "2026-12-30",

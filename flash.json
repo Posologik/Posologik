@@ -1,6 +1,24 @@
 {
- "maj": "2026-12-31",
+ "maj": "2027-01-01",
  "items": [
+  {
+   "id": "x20270101",
+   "date": "2027-01-01",
+   "org": "ANSM",
+   "d": "2026-12-29",
+   "t": "Bosentan 125 mg : fin du remplacement par deux 62,5 mg",
+   "q": "Pendant la pénurie de bosentan 125 mg, l’ANSM conseillait de donner deux comprimés de 62,5 mg à la place d’un 125 mg. À la pharmacie de l’hôpital, que faites-vous depuis son point du 29 décembre 2026 ?",
+   "o": [
+    "Je redonne un comprimé de 125 mg, car les stocks de ce dosage couvrent de nouveau les besoins",
+    "Je continue avec deux comprimés de 62,5 mg, car ce dosage est le seul encore disponible",
+    "Je donne quatre comprimés de 32 mg, car ce dosage remplace désormais le 125 mg chez l’adulte",
+    "Je donne un seul comprimé de 62,5 mg par prise, pour faire durer les stocks de l’hôpital"
+   ],
+   "w": "L’ANSM indique que les besoins en 125 mg sont de nouveau couverts : remplacer un comprimé de 125 mg par deux de 62,5 mg n’est plus à privilégier. Le 62,5 mg peut d’ailleurs manquer ponctuellement, avec des livraisons attendues début janvier 2027. Le 32 mg reste réservé aux enfants. La situation n’est pas encore normale : Viatris a toujours des difficultés sur les deux dosages. Le bosentan traite l’hypertension artérielle pulmonaire et limite les ulcères des doigts dans la sclérodermie systémique. Seules les pharmacies hospitalières le délivrent, y compris aux patients qui vivent chez eux.",
+   "tip": "En ville aussi, demandez à vos patientes si elles prennent un traitement délivré par l’hôpital : le bosentan peut rendre inefficace une contraception hormonale (pilule, patch, implant, injection), qui ne doit jamais être la seule méthode utilisée.",
+   "s": "ANSM, tensions en bosentan, 29/12/2026 ; conseil : RCP du bosentan",
+   "u": "https://ansm.sante.fr/actualites/tensions-en-bosentan-amelioration-de-la-disponibilite-du-125-mg"
+  },
   {
    "id": "x20261231",
    "date": "2026-12-31",
